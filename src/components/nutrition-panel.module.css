@@ -299,6 +299,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
+  max-height: 9.5rem;
+  overflow-y: auto;
+  padding-right: 0.2rem;
 }
 
 .quickChip {

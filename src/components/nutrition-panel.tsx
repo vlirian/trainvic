@@ -68,13 +68,33 @@ const DEFAULT_SETTINGS: NutritionSettings = {
   fatTargetG: 75,
 };
 
+// Valores aproximados (g por racion indicada). Edita o usa el formulario
+// personalizado para tus alimentos exactos.
 const QUICK_FOODS: FoodEntry[] = [
+  // Proteina principal
   { id: "preset-pollo", name: "Pechuga pollo 150 g", proteinG: 46, carbsG: 0, fatG: 5 },
-  { id: "preset-arroz", name: "Arroz cocido 200 g", proteinG: 5, carbsG: 56, fatG: 1 },
-  { id: "preset-huevos", name: "3 huevos", proteinG: 19, carbsG: 1, fatG: 15 },
-  { id: "preset-avena", name: "Avena 80 g", proteinG: 11, carbsG: 49, fatG: 6 },
-  { id: "preset-shake", name: "Batido proteina", proteinG: 25, carbsG: 3, fatG: 2 },
+  { id: "preset-pavo", name: "Pavo 150 g", proteinG: 46, carbsG: 0, fatG: 3 },
+  { id: "preset-ternera", name: "Ternera magra 150 g", proteinG: 38, carbsG: 0, fatG: 9 },
+  { id: "preset-salmon", name: "Salmon 150 g", proteinG: 31, carbsG: 0, fatG: 20 },
   { id: "preset-atun", name: "Atun lata 120 g", proteinG: 26, carbsG: 0, fatG: 3 },
+  { id: "preset-huevos", name: "3 huevos", proteinG: 19, carbsG: 1, fatG: 15 },
+  { id: "preset-claras", name: "Claras 200 ml", proteinG: 22, carbsG: 2, fatG: 0 },
+  { id: "preset-yogur", name: "Yogur griego 0% 200 g", proteinG: 20, carbsG: 8, fatG: 0 },
+  { id: "preset-requeson", name: "Requeson 200 g", proteinG: 22, carbsG: 6, fatG: 4 },
+  { id: "preset-shake", name: "Batido proteina", proteinG: 25, carbsG: 3, fatG: 2 },
+  // Carbohidratos complejos
+  { id: "preset-arroz", name: "Arroz cocido 200 g", proteinG: 5, carbsG: 56, fatG: 1 },
+  { id: "preset-avena", name: "Avena 80 g", proteinG: 11, carbsG: 49, fatG: 6 },
+  { id: "preset-patata", name: "Patata cocida 200 g", proteinG: 4, carbsG: 34, fatG: 0 },
+  { id: "preset-boniato", name: "Boniato 200 g", proteinG: 3, carbsG: 40, fatG: 0 },
+  { id: "preset-lentejas", name: "Lentejas cocidas 200 g", proteinG: 18, carbsG: 40, fatG: 1 },
+  { id: "preset-garbanzos", name: "Garbanzos cocidos 200 g", proteinG: 18, carbsG: 44, fatG: 5 },
+  { id: "preset-pan", name: "Pan integral 60 g", proteinG: 8, carbsG: 28, fatG: 2 },
+  { id: "preset-platano", name: "Platano", proteinG: 1, carbsG: 27, fatG: 0 },
+  // Grasas saludables
+  { id: "preset-aguacate", name: "1/2 aguacate", proteinG: 2, carbsG: 9, fatG: 15 },
+  { id: "preset-almendras", name: "Almendras 30 g", proteinG: 6, carbsG: 6, fatG: 15 },
+  { id: "preset-aceite", name: "Aceite oliva 1 cda", proteinG: 0, carbsG: 0, fatG: 14 },
 ];
 
 function toDateKey(date: Date): string {
