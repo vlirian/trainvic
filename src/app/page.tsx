@@ -1,66 +1,185 @@
-import Image from "next/image";
 import styles from "./page.module.css";
+import { HomeTabsShell } from "@/components/home-tabs-shell";
+import { getDistanceAnalytics, getPremiumInsights, getPremiumTrainingAnalytics } from "@/lib/analytics";
+import {
+  getActivitiesByDateRange,
+  getActivitiesLite,
+  getChallenges,
+  getHabitsOverview,
+  getSavedRoutes,
+} from "@/lib/db";
+import { getStravaStatus } from "@/lib/strava";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+type HomeTab =
+  | "resumen"
+  | "sincronizar"
+  | "entrenos"
+  | "retos"
+  | "trayectos"
+  | "plan"
+  | "habitos"
+  | "agenda"
+  | "alcohol"
+  | "peso"
+  | "nutricion"
+  | "branding";
+
+function summariseStats() {
+  const activities = getActivitiesLite();
+  const recentActivities = getActivitiesByDateRange(null, null, 7);
+  const streamFrom = new Date();
+  streamFrom.setDate(streamFrom.getDate() - 180);
+  const streamActivities = getActivitiesByDateRange(
+    streamFrom.toISOString().slice(0, 10),
+    null,
+    260,
+  );
+  const totalDistance = activities.reduce(
+    (sum, activity) => sum + (activity.distanceMeters ?? 0),
+    0,
+  );
+  const totalDuration = activities.reduce(
+    (sum, activity) => sum + (activity.durationSeconds ?? 0),
+    0,
+  );
+  const cyclingCount = activities.filter((activity) => activity.sport === "cycling").length;
+  const runningCount = activities.filter((activity) => activity.sport === "running").length;
+
+  return {
+    activities,
+    recentActivities,
+    streamActivities,
+    totalDistance,
+    totalDuration,
+    cyclingCount,
+    runningCount,
+  };
+}
+
+function getStravaMessage(status: string | undefined): string | null {
+  if (status === "connected") {
+    return "Strava conectado. Ya puedes sincronizar tus actividades.";
+  }
+
+  if (status === "scope_error") {
+    return "La autorizacion de Strava no incluyo activity:read_all. Vuelve a conectar aceptando ese permiso.";
+  }
+
+  if (status === "config_error") {
+    return "Faltan las credenciales de Strava en .env.local.";
+  }
+
+  if (status === "access_denied") {
+    return "Cancelaste la autorizacion de Strava.";
+  }
+
+  if (status === "state_error") {
+    return "La autenticacion de Strava ha expirado o no es valida. Intentalo otra vez.";
+  }
+
+  if (status === "oauth_error") {
+    return "No se pudo completar la conexion con Strava.";
+  }
+
+  return null;
+}
+
+function normaliseTab(value: string | undefined): HomeTab {
+  if (value === "sincronizar") {
+    return "sincronizar";
+  }
+
+  if (value === "entrenos") {
+    return "entrenos";
+  }
+
+  if (value === "retos") {
+    return "retos";
+  }
+
+  if (value === "trayectos") {
+    return "trayectos";
+  }
+
+  if (value === "plan") {
+    return "plan";
+  }
+
+  if (value === "habitos") {
+    return "habitos";
+  }
+
+  if (value === "agenda") {
+    return "agenda";
+  }
+
+  if (value === "alcohol") {
+    return "alcohol";
+  }
+
+  if (value === "peso") {
+    return "peso";
+  }
+
+  if (value === "nutricion") {
+    return "nutricion";
+  }
+
+  if (value === "branding") {
+    return "branding";
+  }
+
+  return "resumen";
+}
+
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ strava?: string; tab?: string }>;
+}) {
+  const params = await searchParams;
+  const activeTab = params.tab ? normaliseTab(params.tab) : params.strava ? "sincronizar" : "resumen";
+  const {
+    activities,
+    recentActivities,
+    streamActivities,
+    totalDistance,
+    totalDuration,
+    cyclingCount,
+    runningCount,
+  } =
+    summariseStats();
+  const stravaStatus = getStravaStatus();
+  const challenges = getChallenges();
+  const habits = getHabitsOverview({ days: 365 });
+  const savedRoutes = getSavedRoutes();
+  const analytics = getDistanceAnalytics(activities);
+  const premiumInsights = getPremiumInsights(activities);
+  const premiumTrainingAnalytics = getPremiumTrainingAnalytics(activities, streamActivities);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className={styles.page}>
+      <div className={styles.shell}>
+        <HomeTabsShell
+          initialTab={activeTab}
+          stravaMessage={getStravaMessage(params.strava)}
+          stravaStatus={stravaStatus}
+          activities={recentActivities}
+          totalActivitiesCount={activities.length}
+          challenges={challenges}
+          habits={habits}
+          savedRoutes={savedRoutes}
+          analytics={analytics}
+          premiumInsights={premiumInsights}
+          premiumTrainingAnalytics={premiumTrainingAnalytics}
+          totalDistance={totalDistance}
+          totalDuration={totalDuration}
+          cyclingCount={cyclingCount}
+          runningCount={runningCount}
         />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }

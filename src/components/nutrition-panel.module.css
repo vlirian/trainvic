@@ -1,0 +1,413 @@
+.panel {
+  display: grid;
+  gap: 0.88rem;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.8fr);
+  gap: 0.8rem;
+  align-items: stretch;
+}
+
+.eyebrow,
+.cardEyebrow {
+  color: #99f6e4;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.header h2 {
+  margin-top: 0.3rem;
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  line-height: 1.12;
+}
+
+.copy {
+  margin-top: 0.26rem;
+  color: var(--muted-text);
+  font-size: 0.84rem;
+  line-height: 1.48;
+}
+
+.kcalCard {
+  display: grid;
+  align-content: center;
+  gap: 0.18rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at top right, rgba(52, 211, 153, 0.16), transparent 55%),
+    var(--surface-1);
+}
+
+.kcalCard span {
+  color: var(--muted-text);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.kcalCard strong {
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  line-height: 1;
+}
+
+.kcalCard p {
+  color: var(--muted-text);
+  font-size: 0.78rem;
+}
+
+.kcalWarn {
+  color: var(--danger-2);
+  font-size: 0.72rem;
+  margin-top: 0.2rem;
+}
+
+.message {
+  color: var(--muted-text);
+  font-size: 0.78rem;
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: start;
+}
+
+.settingsCard,
+.todayCard {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.9rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  background: var(--surface-1);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.cardHead h3 {
+  font-size: 1rem;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.26rem;
+}
+
+.field span,
+.subLabel {
+  color: var(--muted-text);
+  font-size: 0.74rem;
+}
+
+.field input,
+.field select,
+.dateInput {
+  width: 100%;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--surface-3);
+  color: var(--foreground);
+  padding: 0.5rem 0.6rem;
+  font-size: 0.92rem;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+
+.segment,
+.segmentActive {
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 0.5rem 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--surface-3);
+  color: var(--muted-text);
+  cursor: pointer;
+}
+
+.segmentActive {
+  background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+  color: #fff;
+  border-color: transparent;
+}
+
+.targetStrip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+}
+
+.targetStrip article {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.5rem;
+  border-radius: 12px;
+  background: var(--surface-3);
+  text-align: center;
+}
+
+.targetStrip span {
+  color: var(--muted-text);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.targetStrip strong {
+  font-size: 1rem;
+}
+
+.targetStrip small {
+  color: var(--muted-text);
+  font-size: 0.66rem;
+}
+
+.ghostButton,
+.primaryButton,
+.removeButton,
+.quickChip {
+  cursor: pointer;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.ghostButton {
+  border: 1px solid var(--border-soft);
+  background: var(--surface-3);
+  color: var(--foreground);
+  padding: 0.45rem 0.7rem;
+  font-size: 0.78rem;
+}
+
+.primaryButton {
+  border: none;
+  background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+  color: #fff;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.kcalSummary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 12px;
+  background: var(--surface-3);
+}
+
+.kcalSummary strong {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.kcalSummary span {
+  color: var(--muted-text);
+  font-size: 0.84rem;
+}
+
+.kcalLeft {
+  color: #34d399;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.kcalOver {
+  color: var(--danger-2);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.macroBars {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.macroBar {
+  display: grid;
+  gap: 0.28rem;
+}
+
+.macroBarTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.macroBarTop span {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.macroBarTop small {
+  color: var(--muted-text);
+  font-weight: 400;
+}
+
+.macroTrack {
+  height: 9px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.macroFill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.macroHint {
+  color: var(--muted-text);
+  font-size: 0.7rem;
+}
+
+.macroOver {
+  color: var(--danger-2);
+  font-size: 0.7rem;
+}
+
+.quickFoods {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.quickChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.quickChip {
+  display: grid;
+  gap: 0.1rem;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-3);
+  color: var(--foreground);
+  padding: 0.42rem 0.6rem;
+  font-size: 0.78rem;
+  text-align: left;
+}
+
+.quickChip small {
+  color: var(--muted-text);
+  font-size: 0.66rem;
+}
+
+.foodForm {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.foodForm input {
+  width: 100%;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--surface-3);
+  color: var(--foreground);
+  padding: 0.5rem 0.6rem;
+  font-size: 0.9rem;
+}
+
+.foodFormMacros {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: 0.4rem;
+}
+
+.foodList {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.foodItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 12px;
+  background: var(--surface-3);
+}
+
+.foodItem strong {
+  font-size: 0.86rem;
+}
+
+.foodItem small {
+  display: block;
+  color: var(--muted-text);
+  font-size: 0.72rem;
+}
+
+.removeButton {
+  border: 1px solid var(--border-soft);
+  background: transparent;
+  color: var(--danger-2);
+  padding: 0.36rem 0.6rem;
+  font-size: 0.74rem;
+}
+
+.emptyState {
+  color: var(--muted-text);
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 0.6rem;
+}
+
+.weekStrip {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.weekStrip span {
+  color: var(--muted-text);
+  font-size: 0.76rem;
+}
+
+.weekStrip strong {
+  font-size: 1rem;
+}
+
+.weekStrip small {
+  color: var(--muted-text);
+  font-size: 0.72rem;
+  margin-left: auto;
+}
+
+@media (max-width: 760px) {
+  .header,
+  .mainGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .targetStrip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
