@@ -1,0 +1,407 @@
+.panel {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.eyebrow {
+  color: #99f6e4;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.header h2 {
+  font-size: 1.3rem;
+}
+
+.selectedDate {
+  margin-top: 0.25rem;
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 0.84rem;
+}
+
+.message {
+  color: rgba(226, 232, 240, 0.74);
+  font-size: 0.9rem;
+}
+
+.motivationCard {
+  border: 1px solid rgba(45, 212, 191, 0.28);
+  border-radius: 14px;
+  padding: 0.75rem 0.82rem;
+  background:
+    radial-gradient(circle at top right, rgba(20, 184, 166, 0.17), transparent 46%),
+    rgba(255, 255, 255, 0.02);
+}
+
+.motivationLabel {
+  color: #99f6e4;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.motivationText {
+  margin-top: 0.24rem;
+  color: rgba(226, 232, 240, 0.92);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.kpiCard {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.72rem 0.78rem;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.kpiCard span {
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 0.78rem;
+}
+
+.kpiCard strong {
+  font-size: 1rem;
+}
+
+.kpiCard p {
+  color: rgba(226, 232, 240, 0.68);
+  font-size: 0.79rem;
+  line-height: 1.4;
+}
+
+.bulkActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.bulkPrimary,
+.bulkGhost {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.52rem 0.82rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bulkPrimary {
+  background: linear-gradient(135deg, #0f766e, #0ea5e9);
+  color: #fff;
+}
+
+.bulkGhost {
+  background: rgba(51, 65, 85, 0.66);
+  color: rgba(226, 232, 240, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+}
+
+.bulkPrimary:disabled,
+.bulkGhost:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.habitGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.habitCard,
+.habitCardActive {
+  display: grid;
+  gap: 0.66rem;
+  padding: 0.82rem;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(7, 13, 22, 0.8);
+  cursor: pointer;
+}
+
+.habitCardActive {
+  border-color: rgba(45, 212, 191, 0.52);
+  box-shadow: 0 10px 26px rgba(45, 212, 191, 0.15);
+}
+
+.habitCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.habitName {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: rgba(226, 232, 240, 0.85);
+  font-size: 0.84rem;
+}
+
+.toggle input {
+  accent-color: #14b8a6;
+}
+
+.metrics {
+  display: flex;
+  gap: 0.7rem;
+}
+
+.metrics p {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.metrics span {
+  color: rgba(226, 232, 240, 0.7);
+  font-size: 0.78rem;
+}
+
+.metrics strong {
+  font-size: 0.92rem;
+}
+
+.progressTrack {
+  overflow: hidden;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.bottomGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 0.8rem;
+}
+
+.calendarCard,
+.chartCard {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 16px;
+  background: rgba(7, 13, 22, 0.84);
+  padding: 0.86rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.calendarHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.calendarHead h3,
+.chartCard h3 {
+  font-size: 1.02rem;
+}
+
+.calendarNav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgba(226, 232, 240, 0.9);
+}
+
+.navButton {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f8fafc;
+  cursor: pointer;
+}
+
+.weekDays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.34rem;
+}
+
+.weekDays span {
+  text-align: center;
+  color: rgba(226, 232, 240, 0.66);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.34rem;
+}
+
+.dayCell,
+.dayDone {
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.7);
+  color: rgba(226, 232, 240, 0.86);
+  font-size: 0.78rem;
+}
+
+.daySelected {
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(249, 115, 22, 0.8);
+  background: rgba(249, 115, 22, 0.14);
+  color: #f8fafc;
+  font-size: 0.78rem;
+}
+
+.dayDone {
+  border-color: rgba(20, 184, 166, 0.5);
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.45), rgba(14, 165, 233, 0.26));
+}
+
+.dayCell[data-out="1"],
+.dayDone[data-out="1"],
+.daySelected[data-out="1"] {
+  opacity: 0.42;
+}
+
+.dayCell[data-today="1"],
+.dayDone[data-today="1"],
+.daySelected[data-today="1"] {
+  box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.8);
+}
+
+.dayCell[data-future="1"],
+.dayDone[data-future="1"],
+.daySelected[data-future="1"] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.streakRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.streakRow div {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.streakRow span {
+  font-size: 0.8rem;
+  color: rgba(226, 232, 240, 0.68);
+}
+
+.streakRow strong {
+  font-size: 1rem;
+}
+
+.sparkline {
+  display: grid;
+  grid-template-columns: repeat(28, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.24rem;
+  min-height: 84px;
+  padding: 0.5rem;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.6);
+}
+
+.sparkDone,
+.sparkMiss {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+
+.sparkDone {
+  background: linear-gradient(180deg, #2dd4bf, #0f766e);
+}
+
+.sparkMiss {
+  background: rgba(148, 163, 184, 0.3);
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: rgba(226, 232, 240, 0.74);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.badge {
+  display: inline-flex;
+  border: 1px solid rgba(45, 212, 191, 0.42);
+  border-radius: 999px;
+  padding: 0.22rem 0.52rem;
+  font-size: 0.74rem;
+  color: rgba(153, 246, 228, 0.95);
+  background: rgba(20, 184, 166, 0.14);
+}
+
+.dotDone,
+.dotMiss {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.dotDone {
+  background: #14b8a6;
+}
+
+.dotMiss {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+@media (max-width: 1040px) {
+  .kpiGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .habitGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .bottomGrid {
+    grid-template-columns: 1fr;
+  }
+}

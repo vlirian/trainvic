@@ -1,0 +1,45 @@
+[ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestApp.mc"; @line = 1; @symbol_usingdef<0> = [Toybox,1,6,12]; @symbol_usingdef<1> = [Application,1,13,24]; ]
+using Toybox.Application;
+[ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestApp.mc"; @line = 3; @symbol_moduledef = [TrainvicTest,3,7,19]; ]
+module TrainvicTest {
+    [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestApp.mc"; @line = 3; ]
+    <init> {
+    }
+    [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestApp.mc"; @line = 4; @symbol_classdef = [TrainvicTestApp,4,8,23]; @symbol_extends<0> = [Application,4,32,43]; @symbol_extends<1> = [AppBase,4,44,51]; ]
+    class TrainvicTestApp extends Application.AppBase {
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestApp.mc"; @line = 4; ]
+        <init> {
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestApp.mc"; @line = 4; ]
+        static
+        <init> {
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestApp.mc"; @line = 5; @symbol_functiondef = [initialize,5,13,23]; ]
+        function initialize() as Void {
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_test_app_source_TrainvicTestApp_mc_5_26_7_4_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestApp.mc" 6 6 ]
+            symbol [ AppBase %tmp.2 6 6 13 ];
+            %tmp.2 = getv ? :AppBase;
+            symbol [ initialize %tmp.3 6 14 24 ];
+            %tmp.3 = getv function %tmp.2 :initialize;
+            invoke %tmp.2 %tmp.3();
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_test_app_source_TrainvicTestApp_mc_5_26_7_4_stop:
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestApp.mc"; @line = 9; @symbol_functiondef = [getInitialView,9,13,27]; ]
+        function getInitialView() {
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_test_app_source_TrainvicTestApp_mc_9_30_11_4_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestApp.mc" 10 6 ]
+            %tmp.1 = newa 1;
+            symbol [ TrainvicTestView %tmp.5 10 18 34 ];
+            %tmp.5 = getv ? :TrainvicTestView;
+            %tmp.2 = newc %tmp.5 ();
+            %tmp.6 = dup %tmp.1;
+            %tmp.7 = aputv %tmp.6 0 %tmp.2;
+            ret %tmp.7;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_test_app_source_TrainvicTestApp_mc_9_30_11_4_stop:
+        }
+    }
+}
+[ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestApp.mc"; @line = 1; ]
+<init> {
+}

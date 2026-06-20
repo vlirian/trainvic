@@ -1,0 +1,125 @@
+.card {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(6, 12, 20, 0.72);
+}
+
+.compact {
+  padding: 0.65rem;
+  border-radius: 14px;
+}
+
+.compact .title {
+  font-size: 0.86rem;
+}
+
+.compact .chip {
+  font-size: 0.72rem;
+  padding: 0.24rem 0.44rem;
+}
+
+.compact .chart {
+  height: 120px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 0.96rem;
+  color: rgba(226, 232, 240, 0.96);
+}
+
+.meta {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 0.35rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: rgba(226, 232, 240, 0.9);
+  background: rgba(148, 163, 184, 0.18);
+}
+
+.chartWrap {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background:
+    linear-gradient(180deg, rgba(14, 165, 233, 0.08), rgba(14, 165, 233, 0.02)),
+    rgba(255, 255, 255, 0.02);
+}
+
+.chart {
+  width: 100%;
+  height: 180px;
+  display: block;
+}
+
+.gridLine {
+  stroke: rgba(148, 163, 184, 0.2);
+  stroke-width: 1;
+}
+
+.axisLabel {
+  fill: rgba(226, 232, 240, 0.66);
+  font-size: 11px;
+}
+
+.area {
+  fill-opacity: 1;
+}
+
+.line {
+  fill: none;
+  stroke: #22d3ee;
+  stroke-width: 2.4;
+}
+
+.lineReveal {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: drawLine 900ms ease forwards;
+}
+
+.areaReveal {
+  opacity: 0;
+  animation: areaIn 650ms ease forwards;
+}
+
+.empty {
+  padding: 0.95rem;
+  border-radius: 12px;
+  color: rgba(226, 232, 240, 0.74);
+  background: rgba(148, 163, 184, 0.1);
+  font-size: 0.86rem;
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes areaIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

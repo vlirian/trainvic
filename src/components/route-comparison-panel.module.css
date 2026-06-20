@@ -1,0 +1,595 @@
+.panel {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top right, rgba(15, 118, 110, 0.18), transparent 32%),
+    var(--surface-2);
+}
+
+.header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.header h2 {
+  margin-top: 0.35rem;
+  font-size: 0.98rem;
+}
+
+.headerActions {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  color: #86efac;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.forms,
+.routes,
+.form,
+.routeCard,
+.attempts,
+.empty {
+  display: grid;
+  gap: 0.62rem;
+}
+
+.premiumOverview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.overviewCard {
+  display: grid;
+  gap: 0.16rem;
+  padding: 0.62rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  background:
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.14), transparent 52%),
+    rgba(255, 255, 255, 0.03);
+}
+
+.overviewCard span {
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 0.72rem;
+}
+
+.overviewCard strong {
+  font-size: 0.9rem;
+}
+
+.overviewCard small {
+  color: rgba(226, 232, 240, 0.68);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.filtersBar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.62rem;
+  padding: 0.62rem 0.72rem;
+  border-radius: 12px;
+  background: var(--surface-3);
+  flex-wrap: wrap;
+}
+
+.periodTabs {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.62rem 0.72rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-3);
+}
+
+.periodGroup {
+  display: grid;
+  gap: 0.42rem;
+}
+
+.periodLabel {
+  font-size: 0.8rem;
+  color: rgba(226, 232, 240, 0.72);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.periodButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.44rem;
+}
+
+.periodButton,
+.periodButtonActive {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+  padding: 0.32rem 0.62rem;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.periodButton {
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(226, 232, 240, 0.88);
+}
+
+.periodButtonActive {
+  border-color: rgba(34, 211, 238, 0.48);
+  background: linear-gradient(135deg, rgba(14, 116, 144, 0.62), rgba(14, 165, 233, 0.55));
+  color: #fff;
+}
+
+.periodButton:disabled,
+.periodButtonActive:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.dateFields {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.dateFields label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--muted-text);
+  font-size: 0.78rem;
+}
+
+.dateInput {
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--surface-3);
+  color: var(--foreground);
+  padding: 0.42rem 0.52rem;
+  font-size: 0.82rem;
+}
+
+.dateInput::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: invert(1) opacity(0.82);
+}
+
+.searchInput {
+  min-width: 220px;
+  padding: 0.44rem 0.6rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  font-size: 0.82rem;
+  background: var(--surface-3);
+  color: var(--foreground);
+}
+
+.clearButton {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(226, 232, 240, 0.9);
+  padding: 0.34rem 0.62rem;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.sortGroup {
+  display: grid;
+  gap: 0.3rem;
+  color: rgba(226, 232, 240, 0.8);
+  font-size: 0.74rem;
+}
+
+.sortSelect {
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--surface-3);
+  color: var(--foreground);
+  padding: 0.35rem 0.52rem;
+  font-size: 0.8rem;
+}
+
+.compactButton,
+.compactButtonActive {
+  border-radius: 999px;
+  padding: 0.3rem 0.56rem;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.compactButton {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(226, 232, 240, 0.9);
+}
+
+.compactButtonActive {
+  border: 1px solid rgba(34, 211, 238, 0.48);
+  background: linear-gradient(135deg, rgba(14, 116, 144, 0.62), rgba(14, 165, 233, 0.55));
+  color: #fff;
+}
+
+.forms {
+  grid-template-columns: 1fr 1fr;
+}
+
+.form,
+.routeCard,
+.empty {
+  padding: 0.75rem;
+  border-radius: 14px;
+  background: var(--surface-3);
+}
+
+.form h3,
+.routeHeader h3 {
+  font-size: 0.94rem;
+}
+
+.routeMedal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-left: 0.45rem;
+  padding: 0.14rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  background: rgba(250, 204, 21, 0.14);
+  color: #fde68a;
+  font-size: 0.68rem;
+  font-weight: 650;
+  vertical-align: middle;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 0.55rem 0.72rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  font-size: 0.84rem;
+  background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+  color: var(--foreground);
+}
+
+.textarea {
+  resize: vertical;
+}
+
+.button,
+.buttonSecondary {
+  width: fit-content;
+  padding: 0.58rem 0.82rem;
+  border-radius: 999px;
+  color: white;
+  font-weight: 650;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.button {
+  border: 0;
+  background: linear-gradient(135deg, #16a34a, #0f766e);
+}
+
+.buttonSecondary {
+  border: 0;
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+}
+
+.feedback,
+.helpText,
+.routeHeader p,
+.empty p,
+.attemptRow small {
+  color: rgba(226, 232, 240, 0.76);
+  line-height: 1.55;
+}
+
+.routeHeader,
+.attemptRow,
+.attemptStats {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.premiumRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.premiumChip {
+  display: inline-flex;
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  border-radius: 999px;
+  padding: 0.22rem 0.44rem;
+  font-size: 0.7rem;
+  color: rgba(153, 246, 228, 0.95);
+  background: rgba(20, 184, 166, 0.14);
+}
+
+.trendChartWrap {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.45);
+  padding: 0.3rem 0.45rem;
+}
+
+.trendChart {
+  width: 100%;
+  height: 56px;
+  display: block;
+}
+
+.trendLine {
+  fill: none;
+  stroke: #22d3ee;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.routeHeader strong {
+  font-size: 1rem;
+}
+
+.routeHeaderActions {
+  display: grid;
+  justify-items: end;
+  gap: 0.45rem;
+}
+
+.deleteButton {
+  border: 1px solid rgba(248, 113, 113, 0.48);
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.16);
+  color: #fecaca;
+  padding: 0.3rem 0.58rem;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.planButton {
+  border: 1px solid rgba(34, 211, 238, 0.48);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0e7490, #0ea5e9);
+  color: #fff;
+  padding: 0.3rem 0.58rem;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.attemptRow {
+  align-items: center;
+  padding: 0.58rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.attemptRow:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.attemptRow strong,
+.attemptStats span {
+  display: block;
+}
+
+.attemptRow small,
+.attemptStats small {
+  display: block;
+}
+
+.attemptStats {
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.rank {
+  display: inline-flex;
+  margin-right: 0.5rem;
+  color: #86efac;
+}
+
+.expandButton {
+  width: fit-content;
+  margin-top: 0.25rem;
+  border: 1px solid rgba(20, 184, 166, 0.4);
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.14);
+  color: #99f6e4;
+  padding: 0.34rem 0.58rem;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.elevationWrap {
+  margin-top: 0.45rem;
+}
+
+.elevationSkeleton {
+  height: 120px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background:
+    linear-gradient(
+      110deg,
+      rgba(148, 163, 184, 0.12) 8%,
+      rgba(148, 163, 184, 0.22) 18%,
+      rgba(148, 163, 184, 0.12) 33%
+    ),
+    rgba(2, 6, 23, 0.4);
+  background-size: 220% 100%;
+  animation: routeShimmer 1.2s ease-in-out infinite;
+}
+
+.moreRoutesActions {
+  display: flex;
+  justify-content: center;
+}
+
+.profileFallback {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.profileFallback p {
+  color: rgba(226, 232, 240, 0.78);
+  line-height: 1.5;
+}
+
+.profileFallback small {
+  color: #fca5a5;
+}
+
+@keyframes routeShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -20% 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .premiumOverview,
+  .forms {
+    grid-template-columns: 1fr;
+  }
+
+  .filtersBar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .searchInput {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .routeHeader,
+  .attemptRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .routeHeaderActions {
+    justify-items: start;
+  }
+
+  .attemptStats {
+    align-items: flex-start;
+  }
+}
+
+:global([data-theme="light"]) .dateInput::-webkit-calendar-picker-indicator {
+  filter: none;
+}
+
+:global([data-theme="light"]) .panel,
+:global([data-theme="light"]) .form,
+:global([data-theme="light"]) .routeCard,
+:global([data-theme="light"]) .empty,
+:global([data-theme="light"]) .overviewCard {
+  color: #0f172a;
+}
+
+:global([data-theme="light"]) .overviewCard span,
+:global([data-theme="light"]) .overviewCard small,
+:global([data-theme="light"]) .feedback,
+:global([data-theme="light"]) .helpText,
+:global([data-theme="light"]) .routeHeader p,
+:global([data-theme="light"]) .attemptRow small,
+:global([data-theme="light"]) .attemptStats small,
+:global([data-theme="light"]) .sortGroup,
+:global([data-theme="light"]) .dateFields label,
+:global([data-theme="light"]) .profileFallback p {
+  color: rgba(15, 23, 42, 0.72);
+}
+
+:global([data-theme="light"]) .input,
+:global([data-theme="light"]) .textarea,
+:global([data-theme="light"]) .searchInput,
+:global([data-theme="light"]) .dateInput,
+:global([data-theme="light"]) .sortSelect {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+:global([data-theme="light"]) .filtersBar,
+:global([data-theme="light"]) .profileFallback {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+:global([data-theme="light"]) .elevationSkeleton {
+  background:
+    linear-gradient(
+      110deg,
+      rgba(148, 163, 184, 0.22) 8%,
+      rgba(148, 163, 184, 0.32) 18%,
+      rgba(148, 163, 184, 0.2) 33%
+    ),
+    rgba(15, 23, 42, 0.05);
+}
+
+:global([data-theme="light"]) .periodTabs {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+:global([data-theme="light"]) .periodLabel {
+  color: rgba(15, 23, 42, 0.72);
+}
+
+:global([data-theme="light"]) .periodButton {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.14);
+  color: rgba(15, 23, 42, 0.88);
+}
+
+:global([data-theme="light"]) .compactButton {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.16);
+  color: rgba(15, 23, 42, 0.9);
+}
+
+:global([data-theme="light"]) .planButton {
+  border-color: rgba(2, 132, 199, 0.42);
+}
+
+:global([data-theme="light"]) .routeMedal {
+  border-color: rgba(202, 138, 4, 0.42);
+  background: rgba(250, 204, 21, 0.22);
+  color: rgba(113, 63, 18, 0.96);
+}

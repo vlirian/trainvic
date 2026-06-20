@@ -1,0 +1,1373 @@
+[ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 1; @symbol_usingdef<0> = [Toybox,1,6,12]; @symbol_usingdef<1> = [Application,1,13,24]; ]
+using Toybox.Application;
+[ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 2; @symbol_usingdef<0> = [Toybox,2,6,12]; @symbol_usingdef<1> = [Communications,2,13,27]; ]
+using Toybox.Communications;
+[ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 3; @symbol_usingdef<0> = [Toybox,3,6,12]; @symbol_usingdef<1> = [Graphics,3,13,21]; ]
+using Toybox.Graphics;
+[ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 4; @symbol_usingdef<0> = [Toybox,4,6,12]; @symbol_usingdef<1> = [Lang,4,13,17]; ]
+using Toybox.Lang;
+[ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 5; @symbol_usingdef<0> = [Toybox,5,6,12]; @symbol_usingdef<1> = [Math,5,13,17]; ]
+using Toybox.Math;
+[ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 6; @symbol_usingdef<0> = [Toybox,6,6,12]; @symbol_usingdef<1> = [PersistedContent,6,13,29]; ]
+using Toybox.PersistedContent;
+[ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 7; @symbol_usingdef<0> = [Toybox,7,6,12]; @symbol_usingdef<1> = [Position,7,13,21]; ]
+using Toybox.Position;
+[ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 8; @symbol_usingdef<0> = [Toybox,8,6,12]; @symbol_usingdef<1> = [System,8,13,19]; ]
+using Toybox.System;
+[ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 9; @symbol_usingdef<0> = [Toybox,9,6,12]; @symbol_usingdef<1> = [Timer,9,13,18]; ]
+using Toybox.Timer;
+[ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 10; @symbol_usingdef<0> = [Toybox,10,6,12]; @symbol_usingdef<1> = [WatchUi,10,13,20]; ]
+using Toybox.WatchUi;
+[ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 12; @symbol_moduledef = [Trainvic,12,7,15]; ]
+module Trainvic {
+    [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 12; ]
+    <init> {
+    }
+    [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 14; @position = 8; @symbol_constdef = [API_BASE_URL,14,8,20]; ]
+    const API_BASE_URL = "http://192.168.1.100:3000/api/garmin/segments";
+    [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 15; @position = 8; @symbol_constdef = [API_TOKEN,15,8,17]; ]
+    const API_TOKEN = "";
+    [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 16; @position = 8; @symbol_constdef = [REFRESH_MS,16,8,18]; ]
+    const REFRESH_MS = 120000;
+    [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 17; @position = 8; @symbol_constdef = [MATCH_RADIUS_METERS,17,8,27]; ]
+    const MATCH_RADIUS_METERS = 85.0;
+    [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 19; @symbol_classdef = [TrainvicSegmentsApp,19,8,27]; @symbol_extends<0> = [Application,19,36,47]; @symbol_extends<1> = [AppBase,19,48,55]; ]
+    class TrainvicSegmentsApp extends Application.AppBase {
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 19; ]
+        <init> {
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 19; ]
+        static
+        <init> {
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 20; @symbol_functiondef = [initialize,20,13,23]; ]
+        function initialize() as Void {
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_20_26_22_4_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 21 6 ]
+            symbol [ AppBase %tmp.2 21 6 13 ];
+            %tmp.2 = getv ? :AppBase;
+            symbol [ initialize %tmp.3 21 14 24 ];
+            %tmp.3 = getv function %tmp.2 :initialize;
+            invoke %tmp.2 %tmp.3();
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_20_26_22_4_stop:
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 24; @symbol_functiondef = [getInitialView,24,13,27]; ]
+        function getInitialView() {
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_24_30_26_4_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 25 6 ]
+            %tmp.1 = newa 1;
+            symbol [ TrainvicSegmentsField %tmp.5 25 19 40 ];
+            %tmp.5 = getv ? :TrainvicSegmentsField;
+            %tmp.2 = newc %tmp.5 ();
+            %tmp.6 = dup %tmp.1;
+            %tmp.7 = aputv %tmp.6 0 %tmp.2;
+            ret %tmp.7;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_24_30_26_4_stop:
+        }
+    }
+    [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 29; @symbol_classdef = [TrainvicSegmentsField,29,8,29]; @symbol_extends<0> = [WatchUi,29,38,45]; @symbol_extends<1> = [DataField,29,46,55]; ]
+    class TrainvicSegmentsField extends WatchUi.DataField {
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 29; ]
+        <init> {
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 30 8 ]
+            %tmp.8 = newa 0;
+            putv self :_segments %tmp.8;
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 29; ]
+        static
+        <init> {
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 30; @position = 8; @symbol_vardef = [_segments,30,8,17]; ]
+        var _segments;
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 31; @position = 8; @symbol_vardef = [_status,31,8,15]; ]
+        var _status = "";
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 32; @position = 8; @symbol_vardef = [_activeSegment,32,8,22]; ]
+        var _activeSegment = null;
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 33; @position = 8; @symbol_vardef = [_refreshTimer,33,8,21]; ]
+        var _refreshTimer = null;
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 35; @symbol_functiondef = [initialize,35,13,23]; ]
+        function initialize() as Void {
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_35_26_38_4_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 36 6 ]
+            symbol [ DataField %tmp.2 36 6 15 ];
+            %tmp.2 = getv ? :DataField;
+            symbol [ initialize %tmp.3 36 16 26 ];
+            %tmp.3 = getv function %tmp.2 :initialize;
+            invoke %tmp.2 %tmp.3();
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 37 6 ]
+            symbol [ Rez %tmp.5 37 16 19 ];
+            %tmp.5 = getv ? :Rez;
+            symbol [ Strings %tmp.6 37 20 27 ];
+            %tmp.6 = getv %tmp.5 :Strings;
+            symbol [ Loading %tmp.7 37 28 35 ];
+            %tmp.7 = getv %tmp.6 :Loading;
+            symbol [ _status ? 37 6 13 ];
+            putv self :_status %tmp.7;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_35_26_38_4_stop:
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 40; @symbol_functiondef = [onShow,40,13,19]; ]
+        function onShow() {
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_40_22_44_4_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 41 6 ]
+            %tmp.1 = self;
+            symbol [ refreshSegments %tmp.2 41 6 21 ];
+            %tmp.2 = getv function %tmp.1 :refreshSegments;
+            invoke %tmp.1 %tmp.2();
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 42 6 ]
+            symbol [ Timer %tmp.5 42 26 31 ];
+            %tmp.5 = getm $.Toybox.Timer;
+            symbol [ Timer %tmp.6 42 32 37 ];
+            %tmp.6 = getv function ? %tmp.5 :Timer;
+            %tmp.3 = newc %tmp.6 ();
+            symbol [ _refreshTimer ? 42 6 19 ];
+            putv self :_refreshTimer %tmp.3;
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 43 6 ]
+            symbol [ _refreshTimer %tmp.8 43 6 19 ];
+            %tmp.8 = getv ? :_refreshTimer;
+            symbol [ start %tmp.9 43 20 25 ];
+            %tmp.9 = getv function %tmp.8 :start;
+            %tmp.10 = self;
+            symbol [ method %tmp.11 43 26 32 ];
+            %tmp.11 = getv function %tmp.10 :method;
+            %tmp.13 = const :refreshSegments;
+            symbol [ refreshSegments %tmp.13 43 34 49 const ];
+            %tmp.14 = invoke %tmp.10 %tmp.11(%tmp.13);
+            symbol [ REFRESH_MS %tmp.16 43 52 62 ];
+            %tmp.16 = getv ? :REFRESH_MS;
+            %tmp.17 = true;
+            invoke %tmp.8 %tmp.9(%tmp.14, %tmp.16, %tmp.17);
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_40_22_44_4_stop:
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 46; @symbol_functiondef = [onHide,46,13,19]; ]
+        function onHide() {
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_46_22_50_4_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 47 6 ]
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_47_6_49_6_if_stmt:
+            symbol [ _refreshTimer %tmp.2 47 10 23 ];
+            %tmp.2 = getv ? :_refreshTimer;
+            %tmp.3 = null;
+            %tmp.4 = ne %tmp.2 %tmp.3;
+            bf %tmp.4 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_47_6_49_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_47_6_49_6_if_true:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_47_33_49_6_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 48 8 ]
+            symbol [ _refreshTimer %tmp.6 48 8 21 ];
+            %tmp.6 = getv ? :_refreshTimer;
+            %tmp.7 = as %tmp.6 { (!Null) };
+            symbol [ stop %tmp.8 48 22 26 ];
+            %tmp.8 = getv function %tmp.7 :stop;
+            invoke %tmp.7 %tmp.8();
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_47_33_49_6_stop:
+            goto @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_47_6_49_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_47_6_49_6_if_end:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_46_22_50_4_stop:
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 52; @symbol_functiondef = [refreshSegments,52,13,28]; ]
+        function refreshSegments() as Void {
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_52_39_62_4_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 53 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_52_39_62_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_52_39_62_4_stop" ]
+            %url.1 = local;
+            symbol [ url %url.1 53 10 13 ];
+            symbol [ API_BASE_URL %tmp.2 53 16 28 ];
+            %tmp.2 = getv ? :API_BASE_URL;
+            lputv %url.1 %tmp.2;
+            symbol [ url %url.1 53 10 13 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 54 6 ]
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_54_6_56_6_if_stmt:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_54_10_54_52_begin:
+            symbol [ API_TOKEN %tmp.4 54 10 19 ];
+            %tmp.4 = getv ? :API_TOKEN;
+            %tmp.5 = null;
+            %tmp.6 = ne %tmp.4 %tmp.5;
+            bf %tmp.6 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_54_6_56_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_54_31_54_52_true:
+            symbol [ API_TOKEN %tmp.8 54 31 40 ];
+            %tmp.8 = getv ? :API_TOKEN;
+            %tmp.9 = as %tmp.8 { (!Null) };
+            symbol [ length %tmp.10 54 41 47 ];
+            %tmp.10 = getv function %tmp.9 :length;
+            %tmp.11 = invoke %tmp.9 %tmp.10();
+            %tmp.12 = 0;
+            %tmp.13 = gt %tmp.11 %tmp.12;
+            push %tmp.13;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_54_31_54_52_end:
+            %tmp.14 = phi [%tmp.6 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_54_10_54_52_begin] [%tmp.13 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_54_31_54_52_true] [%tmp.14 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_54_31_54_52_end];
+            bf %tmp.14 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_54_6_56_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_54_6_56_6_if_true:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_54_55_56_6_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 55 8 ]
+            %tmp.15 = lgetv %url.1;
+            symbol [ url %tmp.15 55 14 17 ];
+            %tmp.16 = "?token=";
+            %tmp.17 = add %tmp.15 %tmp.16;
+            symbol [ API_TOKEN %tmp.19 55 32 41 ];
+            %tmp.19 = getv ? :API_TOKEN;
+            %tmp.20 = add %tmp.17 %tmp.19;
+            lputv %url.1 %tmp.20;
+            symbol [ url %url.1 55 8 11 ];
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_54_55_56_6_stop:
+            goto @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_54_6_56_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_54_6_56_6_if_end:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 58 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_52_39_62_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_52_39_62_4_stop" ]
+            %options.2 = local;
+            symbol [ options %options.2 58 10 17 ];
+            %tmp.21 = newd 1;
+            %tmp.23 = const :responseType;
+            symbol [ responseType %tmp.23 59 9 21 const ];
+            symbol [ Communications %tmp.24 59 25 39 ];
+            %tmp.24 = getm $.Toybox.Communications;
+            symbol [ HTTP_RESPONSE_CONTENT_TYPE_JSON %tmp.25 59 40 71 ];
+            %tmp.25 = getv %tmp.24 :HTTP_RESPONSE_CONTENT_TYPE_JSON;
+            %tmp.26 = dup %tmp.21;
+            %tmp.27 = aputv %tmp.26 %tmp.23 %tmp.25;
+            lputv %options.2 %tmp.27;
+            symbol [ options %options.2 58 10 17 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 61 6 ]
+            symbol [ Communications %tmp.28 61 6 20 ];
+            %tmp.28 = getm $.Toybox.Communications;
+            symbol [ makeWebRequest %tmp.29 61 21 35 ];
+            %tmp.29 = getv function %tmp.28 :makeWebRequest;
+            %tmp.30 = lgetv %url.1;
+            symbol [ url %tmp.30 61 36 39 ];
+            %tmp.31 = newd 0;
+            %tmp.32 = lgetv %options.2;
+            symbol [ options %tmp.32 61 45 52 ];
+            %tmp.33 = self;
+            symbol [ method %tmp.34 61 54 60 ];
+            %tmp.34 = getv function %tmp.33 :method;
+            %tmp.36 = const :onSegmentsResponse;
+            symbol [ onSegmentsResponse %tmp.36 61 62 80 const ];
+            %tmp.37 = invoke %tmp.33 %tmp.34(%tmp.36);
+            invoke %tmp.28 %tmp.29(%tmp.30, %tmp.31, %tmp.32, %tmp.37);
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_52_39_62_4_stop:
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 64; @symbol_functiondef = [onSegmentsResponse,64,13,31]; @symbol_param<0> = [statusCode,65,6,16]; @symbol_param<0>_type<0> = [Lang,65,20,24]; @symbol_param<0>_type<1> = [Number,65,25,31]; @symbol_param<1> = [payload,66,6,13]; @symbol_param<1>_type<0> = [Lang,66,25,29]; @symbol_param<1>_type<1> = [Dictionary,66,30,40]; @symbol_param<1>_type<2> = [Lang,66,44,48]; @symbol_param<1>_type<3> = [String,66,49,55]; @symbol_param<1>_type<4> = [PersistedContent,66,59,75]; @symbol_param<1>_type<5> = [Iterator,66,76,84]; ]
+        function onSegmentsResponse(statusCode as Lang.Number, payload as Null or Lang.Dictionary or Lang.String or PersistedContent.Iterator) as Void {
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_67_14_95_4_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 68 6 ]
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_6_71_6_if_stmt:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_10_68_61_begin:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_10_68_43_begin:
+            %tmp.1 = lgetv %statusCode;
+            symbol [ statusCode %tmp.1 68 10 20 ];
+            %tmp.2 = 200;
+            %tmp.3 = lt %tmp.1 %tmp.2;
+            bt %tmp.3 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_6_71_6_if_true;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_30_68_43_false:
+            %tmp.4 = lgetv %statusCode;
+            symbol [ statusCode %tmp.4 68 30 40 ];
+            %tmp.5 = 299;
+            %tmp.6 = gt %tmp.4 %tmp.5;
+            push %tmp.6;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_30_68_43_end:
+            %tmp.7 = phi [%tmp.3 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_10_68_43_begin] [%tmp.6 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_30_68_43_false] [%tmp.7 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_30_68_43_end];
+            bt %tmp.7 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_6_71_6_if_true;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_50_68_61_false:
+            %tmp.8 = lgetv %payload;
+            symbol [ payload %tmp.8 68 50 57 ];
+            %tmp.9 = null;
+            %tmp.10 = eq %tmp.8 %tmp.9;
+            push %tmp.10;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_50_68_61_end:
+            %tmp.11 = phi [%tmp.7 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_10_68_61_begin] [%tmp.10 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_50_68_61_false] [%tmp.11 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_50_68_61_end];
+            bf %tmp.11 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_6_71_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_6_71_6_if_true:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_67_71_6_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 69 8 ]
+            %tmp.12 = "Sync err";
+            symbol [ _status ? 69 8 15 ];
+            putv self :_status %tmp.12;
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 70 8 ]
+            ret ?;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_67_71_6_stop:
+            goto @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_6_71_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_68_6_71_6_if_end:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 73 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_67_14_95_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_67_14_95_4_stop" ]
+            %data.1 = local;
+            symbol [ data %data.1 73 10 14 ];
+            %tmp.13 = lgetv %payload;
+            symbol [ payload %tmp.13 73 17 24 ];
+            lputv %data.1 %tmp.13;
+            symbol [ data %data.1 73 10 14 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 74 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_67_14_95_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_67_14_95_4_stop" ]
+            %segmentsRaw.2 = local;
+            symbol [ segmentsRaw %segmentsRaw.2 74 10 21 ];
+            %tmp.14 = lgetv %data.1;
+            symbol [ data %tmp.14 74 24 28 ];
+            %tmp.15 = "segments";
+            %tmp.16 = agetv %tmp.14 %tmp.15;
+            lputv %segmentsRaw.2 %tmp.16;
+            symbol [ segmentsRaw %segmentsRaw.2 74 10 21 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 75 6 ]
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_75_6_78_6_if_stmt:
+            %tmp.17 = lgetv %segmentsRaw.2;
+            symbol [ segmentsRaw %tmp.17 75 12 23 ];
+            symbol [ Array %tmp.19 75 35 40 ];
+            %tmp.19 = getv ? :Array;
+            %tmp.20 = isa %tmp.17 %tmp.19;
+            %tmp.21 = not %tmp.20;
+            bf %tmp.21 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_75_6_78_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_75_6_78_6_if_true:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_75_43_78_6_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 76 8 ]
+            %tmp.22 = "No data";
+            symbol [ _status ? 76 8 15 ];
+            putv self :_status %tmp.22;
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 77 8 ]
+            ret ?;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_75_43_78_6_stop:
+            goto @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_75_6_78_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_75_6_78_6_if_end:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 80 6 ]
+            %tmp.23 = newa 0;
+            symbol [ _segments ? 80 6 15 ];
+            putv self :_segments %tmp.23;
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 81 6 ]
+            for @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_6_92_6_for_test @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_6_92_6_for_incr @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_6_92_6_for_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_6_92_6_for_init:
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_6_92_6_for_begin" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_6_92_6_for_end" ]
+            %i.3 = local;
+            symbol [ i %i.3 81 15 16 ];
+            %tmp.24 = 0;
+            lputv %i.3 %tmp.24;
+            symbol [ i %i.3 81 15 16 ];
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_6_92_6_for_test:
+            %tmp.25 = lgetv %i.3;
+            symbol [ i %tmp.25 81 22 23 ];
+            %tmp.26 = lgetv %segmentsRaw.2;
+            symbol [ segmentsRaw %tmp.26 81 26 37 ];
+            symbol [ size %tmp.27 81 38 42 ];
+            %tmp.27 = getv function %tmp.26 :size;
+            %tmp.28 = invoke %tmp.26 %tmp.27();
+            %tmp.29 = lt %tmp.25 %tmp.28;
+            bf %tmp.29 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_6_92_6_for_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_6_92_6_for_begin:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_54_92_6_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 82 8 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_54_92_6_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_54_92_6_stop" ]
+            %item.4 = local;
+            symbol [ item %item.4 82 12 16 ];
+            %tmp.30 = lgetv %segmentsRaw.2;
+            symbol [ segmentsRaw %tmp.30 82 19 30 ];
+            %tmp.31 = lgetv %i.3;
+            symbol [ i %tmp.31 82 31 32 ];
+            %tmp.32 = agetv %tmp.30 %tmp.31;
+            lputv %item.4 %tmp.32;
+            symbol [ item %item.4 82 12 16 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 83 8 ]
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_83_8_85_8_if_stmt:
+            %tmp.33 = lgetv %item.4;
+            symbol [ item %tmp.33 83 14 18 ];
+            symbol [ Dictionary %tmp.35 83 30 40 ];
+            %tmp.35 = getv ? :Dictionary;
+            %tmp.36 = isa %tmp.33 %tmp.35;
+            %tmp.37 = not %tmp.36;
+            bf %tmp.37 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_83_8_85_8_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_83_8_85_8_if_true:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_83_43_85_8_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 84 10 ]
+            goto break @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_6_92_6_for_incr;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_83_43_85_8_stop:
+            goto @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_83_8_85_8_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_83_8_85_8_if_end:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 86 8 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_54_92_6_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_54_92_6_stop" ]
+            %start.5 = local;
+            symbol [ start %start.5 86 12 17 ];
+            %tmp.38 = lgetv %item.4;
+            symbol [ item %tmp.38 86 20 24 ];
+            %tmp.39 = "start";
+            %tmp.40 = agetv %tmp.38 %tmp.39;
+            lputv %start.5 %tmp.40;
+            symbol [ start %start.5 86 12 17 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 87 8 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_54_92_6_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_54_92_6_stop" ]
+            %ending.6 = local;
+            symbol [ ending %ending.6 87 12 18 ];
+            %tmp.41 = lgetv %item.4;
+            symbol [ item %tmp.41 87 21 25 ];
+            %tmp.42 = "end";
+            %tmp.43 = agetv %tmp.41 %tmp.42;
+            lputv %ending.6 %tmp.43;
+            symbol [ ending %ending.6 87 12 18 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 88 8 ]
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_88_8_90_8_if_stmt:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_88_12_88_76_begin:
+            %tmp.44 = lgetv %start.5;
+            symbol [ start %tmp.44 88 14 19 ];
+            symbol [ Dictionary %tmp.46 88 31 41 ];
+            %tmp.46 = getv ? :Dictionary;
+            %tmp.47 = isa %tmp.44 %tmp.46;
+            %tmp.48 = not %tmp.47;
+            bt %tmp.48 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_88_8_90_8_if_true;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_88_46_88_76_false:
+            %tmp.49 = lgetv %ending.6;
+            symbol [ ending %tmp.49 88 48 54 ];
+            symbol [ Dictionary %tmp.51 88 66 76 ];
+            %tmp.51 = getv ? :Dictionary;
+            %tmp.52 = isa %tmp.49 %tmp.51;
+            %tmp.53 = not %tmp.52;
+            push %tmp.53;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_88_46_88_76_end:
+            %tmp.54 = phi [%tmp.48 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_88_12_88_76_begin] [%tmp.53 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_88_46_88_76_false] [%tmp.54 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_88_46_88_76_end];
+            bf %tmp.54 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_88_8_90_8_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_88_8_90_8_if_true:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_88_79_90_8_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 89 10 ]
+            goto break @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_6_92_6_for_incr;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_88_79_90_8_stop:
+            goto @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_88_8_90_8_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_88_8_90_8_if_end:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 91 8 ]
+            symbol [ _segments %tmp.56 91 8 17 ];
+            %tmp.56 = getv ? :_segments;
+            symbol [ add %tmp.57 91 18 21 ];
+            %tmp.57 = getv function %tmp.56 :add;
+            %tmp.58 = lgetv %item.4;
+            symbol [ item %tmp.58 91 22 26 ];
+            invoke %tmp.56 %tmp.57(%tmp.58);
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_54_92_6_stop:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_6_92_6_for_incr:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 81 ]
+            %tmp.59 = lgetv %i.3;
+            symbol [ i %tmp.59 81 46 47 ];
+            %tmp.60 = 1;
+            %tmp.61 = add %tmp.59 %tmp.60;
+            lputv %i.3 %tmp.61;
+            symbol [ i %i.3 81 46 47 ];
+            goto @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_6_92_6_for_test;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_81_6_92_6_for_end:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 94 6 ]
+            %tmp.62 = "OK ";
+            symbol [ _segments %tmp.64 94 24 33 ];
+            %tmp.64 = getv ? :_segments;
+            symbol [ size %tmp.65 94 34 38 ];
+            %tmp.65 = getv function %tmp.64 :size;
+            %tmp.66 = invoke %tmp.64 %tmp.65();
+            symbol [ format %tmp.67 94 41 47 ];
+            %tmp.67 = getv function %tmp.66 :format;
+            %tmp.68 = "%d";
+            %tmp.69 = invoke %tmp.66 %tmp.67(%tmp.68);
+            %tmp.70 = add %tmp.62 %tmp.69;
+            symbol [ _status ? 94 6 13 ];
+            putv self :_status %tmp.70;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_67_14_95_4_stop:
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 97; @symbol_functiondef = [onUpdate,97,13,21]; @symbol_param<0> = [dc,97,22,24]; ]
+        function onUpdate(dc) {
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 98 6 ]
+            %tmp.1 = lgetv %dc;
+            symbol [ dc %tmp.1 98 6 8 ];
+            symbol [ clear %tmp.2 98 9 14 ];
+            %tmp.2 = getv function %tmp.1 :clear;
+            invoke %tmp.1 %tmp.2();
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 100 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_stop" ]
+            %posInfo.1 = local;
+            symbol [ posInfo %posInfo.1 100 10 17 ];
+            symbol [ Position %tmp.3 100 20 28 ];
+            %tmp.3 = getm $.Toybox.Position;
+            symbol [ getInfo %tmp.4 100 29 36 ];
+            %tmp.4 = getv function %tmp.3 :getInfo;
+            %tmp.5 = invoke %tmp.3 %tmp.4();
+            lputv %posInfo.1 %tmp.5;
+            symbol [ posInfo %posInfo.1 100 10 17 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 101 6 ]
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_101_6_104_6_if_stmt:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_101_10_101_49_begin:
+            %tmp.6 = lgetv %posInfo.1;
+            symbol [ posInfo %tmp.6 101 10 17 ];
+            %tmp.7 = null;
+            %tmp.8 = eq %tmp.6 %tmp.7;
+            bt %tmp.8 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_101_6_104_6_if_true;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_101_29_101_49_false:
+            %tmp.9 = lgetv %posInfo.1;
+            symbol [ posInfo %tmp.9 101 29 36 ];
+            %tmp.10 = as %tmp.9 { (!Null) };
+            symbol [ position %tmp.11 101 37 45 ];
+            %tmp.11 = getv %tmp.10 :position;
+            %tmp.12 = null;
+            %tmp.13 = eq %tmp.11 %tmp.12;
+            push %tmp.13;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_101_29_101_49_end:
+            %tmp.14 = phi [%tmp.8 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_101_10_101_49_begin] [%tmp.13 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_101_29_101_49_false] [%tmp.14 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_101_29_101_49_end];
+            bf %tmp.14 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_101_6_104_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_101_6_104_6_if_true:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_101_55_104_6_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 102 8 ]
+            %tmp.15 = self;
+            symbol [ drawScreen %tmp.16 102 8 18 ];
+            %tmp.16 = getv function %tmp.15 :drawScreen;
+            %tmp.17 = lgetv %dc;
+            symbol [ dc %tmp.17 102 19 21 ];
+            symbol [ Rez %tmp.19 102 23 26 ];
+            %tmp.19 = getv ? :Rez;
+            symbol [ Strings %tmp.20 102 27 34 ];
+            %tmp.20 = getv %tmp.19 :Strings;
+            symbol [ NoSegment %tmp.21 102 35 44 ];
+            %tmp.21 = getv %tmp.20 :NoSegment;
+            %tmp.22 = "-";
+            %tmp.23 = "-";
+            invoke %tmp.15 %tmp.16(%tmp.17, %tmp.21, %tmp.22, %tmp.23);
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 103 8 ]
+            ret ?;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_101_55_104_6_stop:
+            goto @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_101_6_104_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_101_6_104_6_if_end:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 106 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_stop" ]
+            %coord.2 = local;
+            symbol [ coord %coord.2 106 10 15 ];
+            %tmp.24 = lgetv %posInfo.1;
+            symbol [ posInfo %tmp.24 106 18 25 ];
+            symbol [ position %tmp.25 106 26 34 ];
+            %tmp.25 = getv %tmp.24 :position;
+            symbol [ toDegrees %tmp.26 106 35 44 ];
+            %tmp.26 = getv function %tmp.25 :toDegrees;
+            %tmp.27 = invoke %tmp.25 %tmp.26();
+            lputv %coord.2 %tmp.27;
+            symbol [ coord %coord.2 106 10 15 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 107 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_stop" ]
+            %lat.3 = local;
+            symbol [ lat %lat.3 107 10 13 ];
+            %tmp.28 = lgetv %coord.2;
+            symbol [ coord %tmp.28 107 16 21 ];
+            %tmp.29 = 0;
+            %tmp.30 = agetv %tmp.28 %tmp.29;
+            lputv %lat.3 %tmp.30;
+            symbol [ lat %lat.3 107 10 13 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 108 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_stop" ]
+            %lon.4 = local;
+            symbol [ lon %lon.4 108 10 13 ];
+            %tmp.31 = lgetv %coord.2;
+            symbol [ coord %tmp.31 108 16 21 ];
+            %tmp.32 = 1;
+            %tmp.33 = agetv %tmp.31 %tmp.32;
+            lputv %lon.4 %tmp.33;
+            symbol [ lon %lon.4 108 10 13 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 110 6 ]
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_110_6_113_6_if_stmt:
+            symbol [ _segments %tmp.35 110 10 19 ];
+            %tmp.35 = getv ? :_segments;
+            symbol [ size %tmp.36 110 20 24 ];
+            %tmp.36 = getv function %tmp.35 :size;
+            %tmp.37 = invoke %tmp.35 %tmp.36();
+            %tmp.38 = 0;
+            %tmp.39 = eq %tmp.37 %tmp.38;
+            bf %tmp.39 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_110_6_113_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_110_6_113_6_if_true:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_110_33_113_6_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 111 8 ]
+            %tmp.40 = self;
+            symbol [ drawScreen %tmp.41 111 8 18 ];
+            %tmp.41 = getv function %tmp.40 :drawScreen;
+            %tmp.42 = lgetv %dc;
+            symbol [ dc %tmp.42 111 19 21 ];
+            symbol [ Rez %tmp.44 111 23 26 ];
+            %tmp.44 = getv ? :Rez;
+            symbol [ Strings %tmp.45 111 27 34 ];
+            %tmp.45 = getv %tmp.44 :Strings;
+            symbol [ NoSegment %tmp.46 111 35 44 ];
+            %tmp.46 = getv %tmp.45 :NoSegment;
+            %tmp.47 = "Sin segmentos";
+            symbol [ _status %tmp.49 111 63 70 ];
+            %tmp.49 = getv ? :_status;
+            invoke %tmp.40 %tmp.41(%tmp.42, %tmp.46, %tmp.47, %tmp.49);
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 112 8 ]
+            ret ?;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_110_33_113_6_stop:
+            goto @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_110_6_113_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_110_6_113_6_if_end:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 115 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_stop" ]
+            %nearest.5 = local;
+            symbol [ nearest %nearest.5 115 10 17 ];
+            %tmp.50 = self;
+            symbol [ findNearestStart %tmp.51 115 20 36 ];
+            %tmp.51 = getv function %tmp.50 :findNearestStart;
+            %tmp.52 = lgetv %lat.3;
+            symbol [ lat %tmp.52 115 37 40 ];
+            %tmp.53 = lgetv %lon.4;
+            symbol [ lon %tmp.53 115 42 45 ];
+            %tmp.54 = invoke %tmp.50 %tmp.51(%tmp.52, %tmp.53);
+            lputv %nearest.5 %tmp.54;
+            symbol [ nearest %nearest.5 115 10 17 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 116 6 ]
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_116_6_119_6_if_stmt:
+            %tmp.55 = lgetv %nearest.5;
+            symbol [ nearest %tmp.55 116 10 17 ];
+            %tmp.56 = null;
+            %tmp.57 = eq %tmp.55 %tmp.56;
+            bf %tmp.57 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_116_6_119_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_116_6_119_6_if_true:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_116_27_119_6_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 117 8 ]
+            %tmp.58 = self;
+            symbol [ drawScreen %tmp.59 117 8 18 ];
+            %tmp.59 = getv function %tmp.58 :drawScreen;
+            %tmp.60 = lgetv %dc;
+            symbol [ dc %tmp.60 117 19 21 ];
+            symbol [ Rez %tmp.62 117 23 26 ];
+            %tmp.62 = getv ? :Rez;
+            symbol [ Strings %tmp.63 117 27 34 ];
+            %tmp.63 = getv %tmp.62 :Strings;
+            symbol [ NoSegment %tmp.64 117 35 44 ];
+            %tmp.64 = getv %tmp.63 :NoSegment;
+            %tmp.65 = "Sin candidato";
+            symbol [ _status %tmp.67 117 63 70 ];
+            %tmp.67 = getv ? :_status;
+            invoke %tmp.58 %tmp.59(%tmp.60, %tmp.64, %tmp.65, %tmp.67);
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 118 8 ]
+            ret ?;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_116_27_119_6_stop:
+            goto @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_116_6_119_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_116_6_119_6_if_end:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 121 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_stop" ]
+            %nearestSegment.6 = local;
+            symbol [ nearestSegment %nearestSegment.6 121 10 24 ];
+            %tmp.68 = lgetv %nearest.5;
+            symbol [ nearest %tmp.68 121 27 34 ];
+            %tmp.69 = 0;
+            %tmp.70 = agetv %tmp.68 %tmp.69;
+            lputv %nearestSegment.6 %tmp.70;
+            symbol [ nearestSegment %nearestSegment.6 121 10 24 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 122 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_stop" ]
+            %startDistance.7 = local;
+            symbol [ startDistance %startDistance.7 122 10 23 ];
+            %tmp.71 = lgetv %nearest.5;
+            symbol [ nearest %tmp.71 122 26 33 ];
+            %tmp.72 = 1;
+            %tmp.73 = agetv %tmp.71 %tmp.72;
+            lputv %startDistance.7 %tmp.73;
+            symbol [ startDistance %startDistance.7 122 10 23 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 123 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_stop" ]
+            %active.8 = local;
+            symbol [ active %active.8 123 10 16 ];
+            symbol [ _activeSegment %tmp.75 123 19 33 ];
+            %tmp.75 = getv ? :_activeSegment;
+            lputv %active.8 %tmp.75;
+            symbol [ active %active.8 123 10 16 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 125 6 ]
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_125_6_128_6_if_stmt:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_125_10_125_45_begin:
+            %tmp.76 = lgetv %active.8;
+            symbol [ active %tmp.76 125 10 16 ];
+            %tmp.77 = null;
+            %tmp.78 = eq %tmp.76 %tmp.77;
+            bf %tmp.78 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_125_6_128_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_125_28_125_45_true:
+            %tmp.79 = lgetv %startDistance.7;
+            symbol [ startDistance %tmp.79 125 28 41 ];
+            symbol [ MATCH_RADIUS_METERS %tmp.81 125 45 64 ];
+            %tmp.81 = getv ? :MATCH_RADIUS_METERS;
+            %tmp.82 = lte %tmp.79 %tmp.81;
+            push %tmp.82;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_125_28_125_45_end:
+            %tmp.83 = phi [%tmp.78 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_125_10_125_45_begin] [%tmp.82 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_125_28_125_45_true] [%tmp.83 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_125_28_125_45_end];
+            bf %tmp.83 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_125_6_128_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_125_6_128_6_if_true:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_125_66_128_6_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 126 8 ]
+            %tmp.84 = lgetv %nearestSegment.6;
+            symbol [ nearestSegment %tmp.84 126 25 39 ];
+            symbol [ _activeSegment ? 126 8 22 ];
+            putv self :_activeSegment %tmp.84;
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 127 8 ]
+            %tmp.85 = lgetv %nearestSegment.6;
+            symbol [ nearestSegment %tmp.85 127 17 31 ];
+            lputv %active.8 %tmp.85;
+            symbol [ active %active.8 127 8 14 ];
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_125_66_128_6_stop:
+            goto @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_125_6_128_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_125_6_128_6_if_end:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 130 6 ]
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_130_6_148_6_if_stmt:
+            %tmp.86 = lgetv %active.8;
+            symbol [ active %tmp.86 130 10 16 ];
+            %tmp.87 = null;
+            %tmp.88 = ne %tmp.86 %tmp.87;
+            bf %tmp.88 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_130_6_148_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_130_6_148_6_if_true:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_130_26_148_6_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 131 8 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_130_26_148_6_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_130_26_148_6_stop" ]
+            %endPoint.9 = local;
+            symbol [ endPoint %endPoint.9 131 12 20 ];
+            %tmp.89 = lgetv %active.8;
+            symbol [ active %tmp.89 131 23 29 ];
+            %tmp.90 = as %tmp.89 { (!Null) };
+            %tmp.91 = "end";
+            %tmp.92 = agetv %tmp.90 %tmp.91;
+            lputv %endPoint.9 %tmp.92;
+            symbol [ endPoint %endPoint.9 131 12 20 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 132 8 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_130_26_148_6_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_130_26_148_6_stop" ]
+            %endDistance.10 = local;
+            symbol [ endDistance %endDistance.10 132 12 23 ];
+            %tmp.93 = self;
+            symbol [ haversineMeters %tmp.94 132 26 41 ];
+            %tmp.94 = getv function %tmp.93 :haversineMeters;
+            %tmp.95 = lgetv %lat.3;
+            symbol [ lat %tmp.95 133 10 13 ];
+            %tmp.96 = lgetv %lon.4;
+            symbol [ lon %tmp.96 134 10 13 ];
+            %tmp.97 = lgetv %endPoint.9;
+            symbol [ endPoint %tmp.97 135 10 18 ];
+            %tmp.98 = "lat";
+            %tmp.99 = agetv %tmp.97 %tmp.98;
+            symbol [ toFloat %tmp.100 135 26 33 ];
+            %tmp.100 = getv function %tmp.99 :toFloat;
+            %tmp.101 = invoke %tmp.99 %tmp.100();
+            %tmp.102 = lgetv %endPoint.9;
+            symbol [ endPoint %tmp.102 136 10 18 ];
+            %tmp.103 = "lon";
+            %tmp.104 = agetv %tmp.102 %tmp.103;
+            symbol [ toFloat %tmp.105 136 26 33 ];
+            %tmp.105 = getv function %tmp.104 :toFloat;
+            %tmp.106 = invoke %tmp.104 %tmp.105();
+            %tmp.107 = invoke %tmp.93 %tmp.94(%tmp.95, %tmp.96, %tmp.101, %tmp.106);
+            lputv %endDistance.10 %tmp.107;
+            symbol [ endDistance %endDistance.10 132 12 23 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 138 8 ]
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_138_8_142_8_if_stmt:
+            %tmp.108 = lgetv %endDistance.10;
+            symbol [ endDistance %tmp.108 138 12 23 ];
+            symbol [ MATCH_RADIUS_METERS %tmp.110 138 27 46 ];
+            %tmp.110 = getv ? :MATCH_RADIUS_METERS;
+            %tmp.111 = lte %tmp.108 %tmp.110;
+            bf %tmp.111 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_138_8_142_8_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_138_8_142_8_if_true:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_138_48_142_8_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 139 10 ]
+            %tmp.112 = null;
+            symbol [ _activeSegment ? 139 10 24 ];
+            putv self :_activeSegment %tmp.112;
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 140 10 ]
+            %tmp.113 = self;
+            symbol [ drawScreen %tmp.114 140 10 20 ];
+            %tmp.114 = getv function %tmp.113 :drawScreen;
+            %tmp.115 = lgetv %dc;
+            symbol [ dc %tmp.115 140 21 23 ];
+            %tmp.116 = "Segmento";
+            %tmp.117 = "Completado";
+            %tmp.118 = "END";
+            invoke %tmp.113 %tmp.114(%tmp.115, %tmp.116, %tmp.117, %tmp.118);
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 141 10 ]
+            ret ?;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_138_48_142_8_stop:
+            goto @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_138_8_142_8_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_138_8_142_8_if_end:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 144 8 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_130_26_148_6_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_130_26_148_6_stop" ]
+            %label.11 = local;
+            symbol [ label %label.11 144 12 17 ];
+            %tmp.119 = lgetv %active.8;
+            symbol [ active %tmp.119 144 20 26 ];
+            %tmp.120 = as %tmp.119 { (!Null) };
+            %tmp.121 = "name";
+            %tmp.122 = agetv %tmp.120 %tmp.121;
+            lputv %label.11 %tmp.122;
+            symbol [ label %label.11 144 12 17 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 145 8 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_130_26_148_6_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_130_26_148_6_stop" ]
+            %best.12 = local;
+            symbol [ best %best.12 145 12 16 ];
+            %tmp.123 = self;
+            symbol [ formatSeconds %tmp.124 145 19 32 ];
+            %tmp.124 = getv function %tmp.123 :formatSeconds;
+            %tmp.125 = lgetv %active.8;
+            symbol [ active %tmp.125 145 33 39 ];
+            %tmp.126 = as %tmp.125 { (!Null) };
+            %tmp.127 = "bestDurationSeconds";
+            %tmp.128 = agetv %tmp.126 %tmp.127;
+            %tmp.129 = invoke %tmp.123 %tmp.124(%tmp.128);
+            lputv %best.12 %tmp.129;
+            symbol [ best %best.12 145 12 16 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 146 8 ]
+            %tmp.130 = self;
+            symbol [ drawScreen %tmp.131 146 8 18 ];
+            %tmp.131 = getv function %tmp.130 :drawScreen;
+            %tmp.132 = lgetv %dc;
+            symbol [ dc %tmp.132 146 19 21 ];
+            symbol [ Rez %tmp.134 146 23 26 ];
+            %tmp.134 = getv ? :Rez;
+            symbol [ Strings %tmp.135 146 27 34 ];
+            %tmp.135 = getv %tmp.134 :Strings;
+            symbol [ SegmentLive %tmp.136 146 35 46 ];
+            %tmp.136 = getv %tmp.135 :SegmentLive;
+            %tmp.137 = lgetv %label.11;
+            symbol [ label %tmp.137 146 48 53 ];
+            %tmp.138 = "END ";
+            %tmp.139 = lgetv %endDistance.10;
+            symbol [ endDistance %tmp.139 146 64 75 ];
+            symbol [ format %tmp.140 146 76 82 ];
+            %tmp.140 = getv function %tmp.139 :format;
+            %tmp.141 = "%.0f";
+            %tmp.142 = invoke %tmp.139 %tmp.140(%tmp.141);
+            %tmp.143 = add %tmp.138 %tmp.142;
+            %tmp.144 = "m  PB ";
+            %tmp.145 = add %tmp.143 %tmp.144;
+            %tmp.146 = lgetv %best.12;
+            symbol [ best %tmp.146 146 104 108 ];
+            %tmp.147 = add %tmp.145 %tmp.146;
+            invoke %tmp.130 %tmp.131(%tmp.132, %tmp.136, %tmp.137, %tmp.147);
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 147 8 ]
+            ret ?;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_130_26_148_6_stop:
+            goto @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_130_6_148_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_130_6_148_6_if_end:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 150 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_stop" ]
+            %name.13 = local;
+            symbol [ name %name.13 150 10 14 ];
+            %tmp.148 = lgetv %nearestSegment.6;
+            symbol [ nearestSegment %tmp.148 150 17 31 ];
+            %tmp.149 = "name";
+            %tmp.150 = agetv %tmp.148 %tmp.149;
+            lputv %name.13 %tmp.150;
+            symbol [ name %name.13 150 10 14 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 151 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_stop" ]
+            %suffix.14 = local;
+            symbol [ suffix %suffix.14 151 10 16 ];
+            %tmp.151 = "INI ";
+            %tmp.152 = lgetv %startDistance.7;
+            symbol [ startDistance %tmp.152 151 28 41 ];
+            symbol [ format %tmp.153 151 42 48 ];
+            %tmp.153 = getv function %tmp.152 :format;
+            %tmp.154 = "%.0f";
+            %tmp.155 = invoke %tmp.152 %tmp.153(%tmp.154);
+            %tmp.156 = add %tmp.151 %tmp.155;
+            %tmp.157 = "m";
+            %tmp.158 = add %tmp.156 %tmp.157;
+            lputv %suffix.14 %tmp.158;
+            symbol [ suffix %suffix.14 151 10 16 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 152 6 ]
+            %tmp.159 = self;
+            symbol [ drawScreen %tmp.160 152 6 16 ];
+            %tmp.160 = getv function %tmp.159 :drawScreen;
+            %tmp.161 = lgetv %dc;
+            symbol [ dc %tmp.161 152 17 19 ];
+            symbol [ Rez %tmp.163 152 21 24 ];
+            %tmp.163 = getv ? :Rez;
+            symbol [ Strings %tmp.164 152 25 32 ];
+            %tmp.164 = getv %tmp.163 :Strings;
+            symbol [ SegmentNear %tmp.165 152 33 44 ];
+            %tmp.165 = getv %tmp.164 :SegmentNear;
+            %tmp.166 = lgetv %name.13;
+            symbol [ name %tmp.166 152 46 50 ];
+            %tmp.167 = lgetv %suffix.14;
+            symbol [ suffix %tmp.167 152 52 58 ];
+            invoke %tmp.159 %tmp.160(%tmp.161, %tmp.165, %tmp.166, %tmp.167);
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_97_26_153_4_stop:
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 155; @symbol_functiondef = [drawScreen,155,13,23]; @symbol_param<0> = [dc,155,24,26]; @symbol_param<1> = [header,155,28,34]; @symbol_param<2> = [title,155,36,41]; @symbol_param<3> = [footer,155,43,49]; ]
+        function drawScreen(dc, header, title, footer) as Void {
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_155_59_161_4_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 156 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_155_59_161_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_155_59_161_4_stop" ]
+            %w.1 = local;
+            symbol [ w %w.1 156 10 11 ];
+            %tmp.1 = lgetv %dc;
+            symbol [ dc %tmp.1 156 14 16 ];
+            symbol [ getWidth %tmp.2 156 17 25 ];
+            %tmp.2 = getv function %tmp.1 :getWidth;
+            %tmp.3 = invoke %tmp.1 %tmp.2();
+            lputv %w.1 %tmp.3;
+            symbol [ w %w.1 156 10 11 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 157 6 ]
+            %tmp.4 = lgetv %dc;
+            symbol [ dc %tmp.4 157 6 8 ];
+            symbol [ setColor %tmp.5 157 9 17 ];
+            %tmp.5 = getv function %tmp.4 :setColor;
+            symbol [ Graphics %tmp.6 157 18 26 ];
+            %tmp.6 = getm $.Toybox.Graphics;
+            symbol [ COLOR_WHITE %tmp.7 157 27 38 ];
+            %tmp.7 = getv %tmp.6 :COLOR_WHITE;
+            symbol [ Graphics %tmp.8 157 40 48 ];
+            %tmp.8 = getm $.Toybox.Graphics;
+            symbol [ COLOR_TRANSPARENT %tmp.9 157 49 66 ];
+            %tmp.9 = getv %tmp.8 :COLOR_TRANSPARENT;
+            invoke %tmp.4 %tmp.5(%tmp.7, %tmp.9);
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 158 6 ]
+            %tmp.10 = lgetv %dc;
+            symbol [ dc %tmp.10 158 6 8 ];
+            symbol [ drawText %tmp.11 158 9 17 ];
+            %tmp.11 = getv function %tmp.10 :drawText;
+            %tmp.12 = lgetv %w.1;
+            symbol [ w %tmp.12 158 18 19 ];
+            %tmp.13 = 2;
+            %tmp.14 = div %tmp.12 %tmp.13;
+            %tmp.15 = 4;
+            symbol [ Graphics %tmp.16 158 28 36 ];
+            %tmp.16 = getm $.Toybox.Graphics;
+            symbol [ FONT_XTINY %tmp.17 158 37 47 ];
+            %tmp.17 = getv %tmp.16 :FONT_XTINY;
+            %tmp.18 = lgetv %header;
+            symbol [ header %tmp.18 158 49 55 ];
+            symbol [ Graphics %tmp.19 158 57 65 ];
+            %tmp.19 = getm $.Toybox.Graphics;
+            symbol [ TEXT_JUSTIFY_CENTER %tmp.20 158 66 85 ];
+            %tmp.20 = getv %tmp.19 :TEXT_JUSTIFY_CENTER;
+            invoke %tmp.10 %tmp.11(%tmp.14, %tmp.15, %tmp.17, %tmp.18, %tmp.20);
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 159 6 ]
+            %tmp.21 = lgetv %dc;
+            symbol [ dc %tmp.21 159 6 8 ];
+            symbol [ drawText %tmp.22 159 9 17 ];
+            %tmp.22 = getv function %tmp.21 :drawText;
+            %tmp.23 = lgetv %w.1;
+            symbol [ w %tmp.23 159 18 19 ];
+            %tmp.24 = 2;
+            %tmp.25 = div %tmp.23 %tmp.24;
+            %tmp.26 = 22;
+            symbol [ Graphics %tmp.27 159 29 37 ];
+            %tmp.27 = getm $.Toybox.Graphics;
+            symbol [ FONT_SMALL %tmp.28 159 38 48 ];
+            %tmp.28 = getv %tmp.27 :FONT_SMALL;
+            %tmp.29 = lgetv %title;
+            symbol [ title %tmp.29 159 50 55 ];
+            symbol [ Graphics %tmp.30 159 57 65 ];
+            %tmp.30 = getm $.Toybox.Graphics;
+            symbol [ TEXT_JUSTIFY_CENTER %tmp.31 159 66 85 ];
+            %tmp.31 = getv %tmp.30 :TEXT_JUSTIFY_CENTER;
+            invoke %tmp.21 %tmp.22(%tmp.25, %tmp.26, %tmp.28, %tmp.29, %tmp.31);
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 160 6 ]
+            %tmp.32 = lgetv %dc;
+            symbol [ dc %tmp.32 160 6 8 ];
+            symbol [ drawText %tmp.33 160 9 17 ];
+            %tmp.33 = getv function %tmp.32 :drawText;
+            %tmp.34 = lgetv %w.1;
+            symbol [ w %tmp.34 160 18 19 ];
+            %tmp.35 = 2;
+            %tmp.36 = div %tmp.34 %tmp.35;
+            %tmp.37 = 44;
+            symbol [ Graphics %tmp.38 160 29 37 ];
+            %tmp.38 = getm $.Toybox.Graphics;
+            symbol [ FONT_XTINY %tmp.39 160 38 48 ];
+            %tmp.39 = getv %tmp.38 :FONT_XTINY;
+            %tmp.40 = lgetv %footer;
+            symbol [ footer %tmp.40 160 50 56 ];
+            symbol [ Graphics %tmp.41 160 58 66 ];
+            %tmp.41 = getm $.Toybox.Graphics;
+            symbol [ TEXT_JUSTIFY_CENTER %tmp.42 160 67 86 ];
+            %tmp.42 = getv %tmp.41 :TEXT_JUSTIFY_CENTER;
+            invoke %tmp.32 %tmp.33(%tmp.36, %tmp.37, %tmp.39, %tmp.40, %tmp.42);
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_155_59_161_4_stop:
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 163; @symbol_functiondef = [findNearestStart,163,13,29]; @symbol_param<0> = [lat,163,30,33]; @symbol_param<1> = [lon,163,35,38]; ]
+        function findNearestStart(lat, lon) {
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_163_40_187_4_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 164 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_163_40_187_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_163_40_187_4_stop" ]
+            %nearestSegment.1 = local;
+            symbol [ nearestSegment %nearestSegment.1 164 10 24 ];
+            %tmp.1 = null;
+            lputv %nearestSegment.1 %tmp.1;
+            symbol [ nearestSegment %nearestSegment.1 164 10 24 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 165 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_163_40_187_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_163_40_187_4_stop" ]
+            %nearestDistance.2 = local;
+            symbol [ nearestDistance %nearestDistance.2 165 10 25 ];
+            %tmp.2 = 999999.0;
+            lputv %nearestDistance.2 %tmp.2;
+            symbol [ nearestDistance %nearestDistance.2 165 10 25 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 167 6 ]
+            for @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_6_180_6_for_test @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_6_180_6_for_incr @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_6_180_6_for_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_6_180_6_for_init:
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_6_180_6_for_begin" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_6_180_6_for_end" ]
+            %i.3 = local;
+            symbol [ i %i.3 167 15 16 ];
+            %tmp.3 = 0;
+            lputv %i.3 %tmp.3;
+            symbol [ i %i.3 167 15 16 ];
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_6_180_6_for_test:
+            %tmp.4 = lgetv %i.3;
+            symbol [ i %tmp.4 167 22 23 ];
+            symbol [ _segments %tmp.6 167 26 35 ];
+            %tmp.6 = getv ? :_segments;
+            symbol [ size %tmp.7 167 36 40 ];
+            %tmp.7 = getv function %tmp.6 :size;
+            %tmp.8 = invoke %tmp.6 %tmp.7();
+            %tmp.9 = lt %tmp.4 %tmp.8;
+            bf %tmp.9 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_6_180_6_for_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_6_180_6_for_begin:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_52_180_6_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 168 8 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_52_180_6_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_52_180_6_stop" ]
+            %segment.4 = local;
+            symbol [ segment %segment.4 168 12 19 ];
+            symbol [ _segments %tmp.11 168 22 31 ];
+            %tmp.11 = getv ? :_segments;
+            %tmp.12 = lgetv %i.3;
+            symbol [ i %tmp.12 168 32 33 ];
+            %tmp.13 = agetv %tmp.11 %tmp.12;
+            lputv %segment.4 %tmp.13;
+            symbol [ segment %segment.4 168 12 19 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 169 8 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_52_180_6_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_52_180_6_stop" ]
+            %startPoint.5 = local;
+            symbol [ startPoint %startPoint.5 169 12 22 ];
+            %tmp.14 = lgetv %segment.4;
+            symbol [ segment %tmp.14 169 25 32 ];
+            %tmp.15 = "start";
+            %tmp.16 = agetv %tmp.14 %tmp.15;
+            lputv %startPoint.5 %tmp.16;
+            symbol [ startPoint %startPoint.5 169 12 22 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 170 8 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_52_180_6_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_52_180_6_stop" ]
+            %distance.6 = local;
+            symbol [ distance %distance.6 170 12 20 ];
+            %tmp.17 = self;
+            symbol [ haversineMeters %tmp.18 170 23 38 ];
+            %tmp.18 = getv function %tmp.17 :haversineMeters;
+            %tmp.19 = lgetv %lat;
+            symbol [ lat %tmp.19 171 10 13 ];
+            %tmp.20 = lgetv %lon;
+            symbol [ lon %tmp.20 172 10 13 ];
+            %tmp.21 = lgetv %startPoint.5;
+            symbol [ startPoint %tmp.21 173 10 20 ];
+            %tmp.22 = "lat";
+            %tmp.23 = agetv %tmp.21 %tmp.22;
+            symbol [ toFloat %tmp.24 173 28 35 ];
+            %tmp.24 = getv function %tmp.23 :toFloat;
+            %tmp.25 = invoke %tmp.23 %tmp.24();
+            %tmp.26 = lgetv %startPoint.5;
+            symbol [ startPoint %tmp.26 174 10 20 ];
+            %tmp.27 = "lon";
+            %tmp.28 = agetv %tmp.26 %tmp.27;
+            symbol [ toFloat %tmp.29 174 28 35 ];
+            %tmp.29 = getv function %tmp.28 :toFloat;
+            %tmp.30 = invoke %tmp.28 %tmp.29();
+            %tmp.31 = invoke %tmp.17 %tmp.18(%tmp.19, %tmp.20, %tmp.25, %tmp.30);
+            lputv %distance.6 %tmp.31;
+            symbol [ distance %distance.6 170 12 20 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 176 8 ]
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_176_8_179_8_if_stmt:
+            %tmp.32 = lgetv %distance.6;
+            symbol [ distance %tmp.32 176 12 20 ];
+            %tmp.33 = lgetv %nearestDistance.2;
+            symbol [ nearestDistance %tmp.33 176 23 38 ];
+            %tmp.34 = lt %tmp.32 %tmp.33;
+            bf %tmp.34 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_176_8_179_8_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_176_8_179_8_if_true:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_176_40_179_8_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 177 10 ]
+            %tmp.35 = lgetv %distance.6;
+            symbol [ distance %tmp.35 177 28 36 ];
+            lputv %nearestDistance.2 %tmp.35;
+            symbol [ nearestDistance %nearestDistance.2 177 10 25 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 178 10 ]
+            %tmp.36 = lgetv %segment.4;
+            symbol [ segment %tmp.36 178 27 34 ];
+            lputv %nearestSegment.1 %tmp.36;
+            symbol [ nearestSegment %nearestSegment.1 178 10 24 ];
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_176_40_179_8_stop:
+            goto @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_176_8_179_8_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_176_8_179_8_if_end:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_52_180_6_stop:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_6_180_6_for_incr:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 167 ]
+            %tmp.37 = lgetv %i.3;
+            symbol [ i %tmp.37 167 44 45 ];
+            %tmp.38 = 1;
+            %tmp.39 = add %tmp.37 %tmp.38;
+            lputv %i.3 %tmp.39;
+            symbol [ i %i.3 167 44 45 ];
+            goto @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_6_180_6_for_test;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_167_6_180_6_for_end:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 182 6 ]
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_182_6_184_6_if_stmt:
+            %tmp.40 = lgetv %nearestSegment.1;
+            symbol [ nearestSegment %tmp.40 182 10 24 ];
+            %tmp.41 = null;
+            %tmp.42 = eq %tmp.40 %tmp.41;
+            bf %tmp.42 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_182_6_184_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_182_6_184_6_if_true:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_182_34_184_6_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 183 8 ]
+            %tmp.43 = null;
+            ret %tmp.43;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_182_34_184_6_stop:
+            goto @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_182_6_184_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_182_6_184_6_if_end:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 186 6 ]
+            %tmp.44 = newa 2;
+            %tmp.45 = lgetv %nearestSegment.1;
+            symbol [ nearestSegment %tmp.45 186 14 28 ];
+            %tmp.46 = dup %tmp.44;
+            %tmp.47 = aputv %tmp.46 0 %tmp.45;
+            %tmp.48 = lgetv %nearestDistance.2;
+            symbol [ nearestDistance %tmp.48 186 30 45 ];
+            %tmp.49 = dup %tmp.47;
+            %tmp.50 = aputv %tmp.49 1 %tmp.48;
+            ret %tmp.50;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_163_40_187_4_stop:
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 189; @symbol_functiondef = [haversineMeters,189,13,28]; @symbol_param<0> = [lat1,189,29,33]; @symbol_param<1> = [lon1,189,35,39]; @symbol_param<2> = [lat2,189,41,45]; @symbol_param<3> = [lon2,189,47,51]; ]
+        function haversineMeters(lat1, lon1, lat2, lon2) {
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_189_53_201_4_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 190 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_189_53_201_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_189_53_201_4_stop" ]
+            %r.1 = local;
+            symbol [ r %r.1 190 10 11 ];
+            %tmp.1 = 6371000.0;
+            lputv %r.1 %tmp.1;
+            symbol [ r %r.1 190 10 11 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 191 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_189_53_201_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_189_53_201_4_stop" ]
+            %dLat.2 = local;
+            symbol [ dLat %dLat.2 191 10 14 ];
+            %tmp.2 = lgetv %lat2;
+            symbol [ lat2 %tmp.2 191 18 22 ];
+            %tmp.3 = lgetv %lat1;
+            symbol [ lat1 %tmp.3 191 25 29 ];
+            %tmp.4 = sub %tmp.2 %tmp.3;
+            symbol [ Math %tmp.5 191 34 38 ];
+            %tmp.5 = getm $.Toybox.Math;
+            symbol [ PI %tmp.6 191 39 41 ];
+            %tmp.6 = getv %tmp.5 :PI;
+            %tmp.7 = 180.0;
+            %tmp.8 = div %tmp.6 %tmp.7;
+            %tmp.9 = mul %tmp.4 %tmp.8;
+            lputv %dLat.2 %tmp.9;
+            symbol [ dLat %dLat.2 191 10 14 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 192 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_189_53_201_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_189_53_201_4_stop" ]
+            %dLon.3 = local;
+            symbol [ dLon %dLon.3 192 10 14 ];
+            %tmp.10 = lgetv %lon2;
+            symbol [ lon2 %tmp.10 192 18 22 ];
+            %tmp.11 = lgetv %lon1;
+            symbol [ lon1 %tmp.11 192 25 29 ];
+            %tmp.12 = sub %tmp.10 %tmp.11;
+            symbol [ Math %tmp.13 192 34 38 ];
+            %tmp.13 = getm $.Toybox.Math;
+            symbol [ PI %tmp.14 192 39 41 ];
+            %tmp.14 = getv %tmp.13 :PI;
+            %tmp.15 = 180.0;
+            %tmp.16 = div %tmp.14 %tmp.15;
+            %tmp.17 = mul %tmp.12 %tmp.16;
+            lputv %dLon.3 %tmp.17;
+            symbol [ dLon %dLon.3 192 10 14 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 193 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_189_53_201_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_189_53_201_4_stop" ]
+            %a.4 = local;
+            symbol [ a %a.4 193 10 11 ];
+            symbol [ Math %tmp.18 194 8 12 ];
+            %tmp.18 = getm $.Toybox.Math;
+            symbol [ sin %tmp.19 194 13 16 ];
+            %tmp.19 = getv function %tmp.18 :sin;
+            %tmp.20 = lgetv %dLat.2;
+            symbol [ dLat %tmp.20 194 17 21 ];
+            %tmp.21 = 2.0;
+            %tmp.22 = div %tmp.20 %tmp.21;
+            %tmp.23 = invoke %tmp.18 %tmp.19(%tmp.22);
+            symbol [ Math %tmp.24 194 31 35 ];
+            %tmp.24 = getm $.Toybox.Math;
+            symbol [ sin %tmp.25 194 36 39 ];
+            %tmp.25 = getv function %tmp.24 :sin;
+            %tmp.26 = lgetv %dLat.2;
+            symbol [ dLat %tmp.26 194 40 44 ];
+            %tmp.27 = 2.0;
+            %tmp.28 = div %tmp.26 %tmp.27;
+            %tmp.29 = invoke %tmp.24 %tmp.25(%tmp.28);
+            %tmp.30 = mul %tmp.23 %tmp.29;
+            symbol [ Math %tmp.31 195 8 12 ];
+            %tmp.31 = getm $.Toybox.Math;
+            symbol [ cos %tmp.32 195 13 16 ];
+            %tmp.32 = getv function %tmp.31 :cos;
+            %tmp.33 = lgetv %lat1;
+            symbol [ lat1 %tmp.33 195 17 21 ];
+            symbol [ Math %tmp.34 195 25 29 ];
+            %tmp.34 = getm $.Toybox.Math;
+            symbol [ PI %tmp.35 195 30 32 ];
+            %tmp.35 = getv %tmp.34 :PI;
+            %tmp.36 = 180.0;
+            %tmp.37 = div %tmp.35 %tmp.36;
+            %tmp.38 = mul %tmp.33 %tmp.37;
+            %tmp.39 = invoke %tmp.31 %tmp.32(%tmp.38);
+            symbol [ Math %tmp.40 196 8 12 ];
+            %tmp.40 = getm $.Toybox.Math;
+            symbol [ cos %tmp.41 196 13 16 ];
+            %tmp.41 = getv function %tmp.40 :cos;
+            %tmp.42 = lgetv %lat2;
+            symbol [ lat2 %tmp.42 196 17 21 ];
+            symbol [ Math %tmp.43 196 25 29 ];
+            %tmp.43 = getm $.Toybox.Math;
+            symbol [ PI %tmp.44 196 30 32 ];
+            %tmp.44 = getv %tmp.43 :PI;
+            %tmp.45 = 180.0;
+            %tmp.46 = div %tmp.44 %tmp.45;
+            %tmp.47 = mul %tmp.42 %tmp.46;
+            %tmp.48 = invoke %tmp.40 %tmp.41(%tmp.47);
+            %tmp.49 = mul %tmp.39 %tmp.48;
+            symbol [ Math %tmp.50 197 8 12 ];
+            %tmp.50 = getm $.Toybox.Math;
+            symbol [ sin %tmp.51 197 13 16 ];
+            %tmp.51 = getv function %tmp.50 :sin;
+            %tmp.52 = lgetv %dLon.3;
+            symbol [ dLon %tmp.52 197 17 21 ];
+            %tmp.53 = 2.0;
+            %tmp.54 = div %tmp.52 %tmp.53;
+            %tmp.55 = invoke %tmp.50 %tmp.51(%tmp.54);
+            %tmp.56 = mul %tmp.49 %tmp.55;
+            symbol [ Math %tmp.57 198 8 12 ];
+            %tmp.57 = getm $.Toybox.Math;
+            symbol [ sin %tmp.58 198 13 16 ];
+            %tmp.58 = getv function %tmp.57 :sin;
+            %tmp.59 = lgetv %dLon.3;
+            symbol [ dLon %tmp.59 198 17 21 ];
+            %tmp.60 = 2.0;
+            %tmp.61 = div %tmp.59 %tmp.60;
+            %tmp.62 = invoke %tmp.57 %tmp.58(%tmp.61);
+            %tmp.63 = mul %tmp.56 %tmp.62;
+            %tmp.64 = add %tmp.30 %tmp.63;
+            lputv %a.4 %tmp.64;
+            symbol [ a %a.4 193 10 11 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 199 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_189_53_201_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_189_53_201_4_stop" ]
+            %c.5 = local;
+            symbol [ c %c.5 199 10 11 ];
+            %tmp.65 = 2.0;
+            symbol [ Math %tmp.66 199 20 24 ];
+            %tmp.66 = getm $.Toybox.Math;
+            symbol [ atan2 %tmp.67 199 25 30 ];
+            %tmp.67 = getv function %tmp.66 :atan2;
+            symbol [ Math %tmp.68 199 31 35 ];
+            %tmp.68 = getm $.Toybox.Math;
+            symbol [ sqrt %tmp.69 199 36 40 ];
+            %tmp.69 = getv function %tmp.68 :sqrt;
+            %tmp.70 = lgetv %a.4;
+            symbol [ a %tmp.70 199 41 42 ];
+            %tmp.71 = invoke %tmp.68 %tmp.69(%tmp.70);
+            symbol [ Math %tmp.72 199 45 49 ];
+            %tmp.72 = getm $.Toybox.Math;
+            symbol [ sqrt %tmp.73 199 50 54 ];
+            %tmp.73 = getv function %tmp.72 :sqrt;
+            %tmp.74 = 1.0;
+            %tmp.75 = lgetv %a.4;
+            symbol [ a %tmp.75 199 61 62 ];
+            %tmp.76 = sub %tmp.74 %tmp.75;
+            %tmp.77 = invoke %tmp.72 %tmp.73(%tmp.76);
+            %tmp.78 = invoke %tmp.66 %tmp.67(%tmp.71, %tmp.77);
+            %tmp.79 = mul %tmp.65 %tmp.78;
+            lputv %c.5 %tmp.79;
+            symbol [ c %c.5 199 10 11 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 200 6 ]
+            %tmp.80 = lgetv %r.1;
+            symbol [ r %tmp.80 200 13 14 ];
+            %tmp.81 = lgetv %c.5;
+            symbol [ c %tmp.81 200 17 18 ];
+            %tmp.82 = mul %tmp.80 %tmp.81;
+            ret %tmp.82;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_189_53_201_4_stop:
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 203; @symbol_functiondef = [formatSeconds,203,13,26]; @symbol_param<0> = [value,203,27,32]; ]
+        function formatSeconds(value) {
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_203_34_215_4_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 204 6 ]
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_204_6_206_6_if_stmt:
+            %tmp.1 = lgetv %value;
+            symbol [ value %tmp.1 204 10 15 ];
+            %tmp.2 = null;
+            %tmp.3 = eq %tmp.1 %tmp.2;
+            bf %tmp.3 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_204_6_206_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_204_6_206_6_if_true:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_204_25_206_6_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 205 8 ]
+            %tmp.4 = "--";
+            ret %tmp.4;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_204_25_206_6_stop:
+            goto @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_204_6_206_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_204_6_206_6_if_end:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 207 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_203_34_215_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_203_34_215_4_stop" ]
+            %n.1 = local;
+            symbol [ n %n.1 207 10 11 ];
+            %tmp.5 = lgetv %value;
+            symbol [ value %tmp.5 207 14 19 ];
+            symbol [ toNumber %tmp.6 207 20 28 ];
+            %tmp.6 = getv function %tmp.5 :toNumber;
+            %tmp.7 = invoke %tmp.5 %tmp.6();
+            lputv %n.1 %tmp.7;
+            symbol [ n %n.1 207 10 11 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 208 6 ]
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_208_6_210_6_if_stmt:
+            %tmp.8 = lgetv %n.1;
+            symbol [ n %tmp.8 208 10 11 ];
+            %tmp.9 = 0;
+            %tmp.10 = lte %tmp.8 %tmp.9;
+            bf %tmp.10 @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_208_6_210_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_208_6_210_6_if_true:
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_208_18_210_6_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 209 8 ]
+            %tmp.11 = "--";
+            ret %tmp.11;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_208_18_210_6_stop:
+            goto @_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_208_6_210_6_if_end;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_208_6_210_6_if_end:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 211 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_203_34_215_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_203_34_215_4_stop" ]
+            %total.2 = local;
+            symbol [ total %total.2 211 10 15 ];
+            %tmp.12 = lgetv %n.1;
+            symbol [ n %tmp.12 211 18 19 ];
+            symbol [ toNumber %tmp.13 211 20 28 ];
+            %tmp.13 = getv function %tmp.12 :toNumber;
+            %tmp.14 = invoke %tmp.12 %tmp.13();
+            lputv %total.2 %tmp.14;
+            symbol [ total %total.2 211 10 15 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 212 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_203_34_215_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_203_34_215_4_stop" ]
+            %mins.3 = local;
+            symbol [ mins %mins.3 212 10 14 ];
+            %tmp.15 = lgetv %total.2;
+            symbol [ total %tmp.15 212 17 22 ];
+            %tmp.16 = 60;
+            %tmp.17 = div %tmp.15 %tmp.16;
+            lputv %mins.3 %tmp.17;
+            symbol [ mins %mins.3 212 10 14 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 213 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_203_34_215_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_203_34_215_4_stop" ]
+            %secs.4 = local;
+            symbol [ secs %secs.4 213 10 14 ];
+            %tmp.18 = lgetv %total.2;
+            symbol [ total %tmp.18 213 17 22 ];
+            %tmp.19 = 60;
+            %tmp.20 = mod %tmp.18 %tmp.19;
+            lputv %secs.4 %tmp.20;
+            symbol [ secs %secs.4 213 10 14 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" 214 6 ]
+            %tmp.21 = lgetv %mins.3;
+            symbol [ mins %tmp.21 214 13 17 ];
+            symbol [ format %tmp.22 214 18 24 ];
+            %tmp.22 = getv function %tmp.21 :format;
+            %tmp.23 = "%d";
+            %tmp.24 = invoke %tmp.21 %tmp.22(%tmp.23);
+            %tmp.25 = ":";
+            %tmp.26 = add %tmp.24 %tmp.25;
+            %tmp.27 = lgetv %secs.4;
+            symbol [ secs %tmp.27 214 39 43 ];
+            symbol [ format %tmp.28 214 44 50 ];
+            %tmp.28 = getv function %tmp.27 :format;
+            %tmp.29 = "%02d";
+            %tmp.30 = invoke %tmp.27 %tmp.28(%tmp.29);
+            %tmp.31 = add %tmp.26 %tmp.30;
+            ret %tmp.31;
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_segments_source_TrainvicSegmentsApp_mc_203_34_215_4_stop:
+        }
+    }
+}
+[ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc"; @line = 1; ]
+<init> {
+}

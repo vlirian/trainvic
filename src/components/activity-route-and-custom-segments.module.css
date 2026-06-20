@@ -1,0 +1,200 @@
+.card {
+  padding: 1.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 28px;
+  background: rgba(9, 14, 22, 0.78);
+}
+
+.header {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.header h2 {
+  font-size: 1.2rem;
+}
+
+.header p,
+.feedback,
+.sparklineLabel,
+.empty {
+  color: rgba(226, 232, 240, 0.72);
+}
+
+.mapSelectionLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 0.55fr);
+  gap: 0.9rem;
+  align-items: stretch;
+}
+
+.mapColumn {
+  min-width: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.miniElevation {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.selectionSidebar {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+}
+
+.builderTop {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 999px;
+  padding: 0.68rem 0.9rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f8fafc;
+}
+
+.ghostButton,
+.activeButton,
+.createButton {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.68rem 0.9rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fff;
+}
+
+.ghostButton {
+  background: rgba(148, 163, 184, 0.22);
+}
+
+.activeButton {
+  background: linear-gradient(135deg, #0f766e, #0ea5e9);
+}
+
+.createButton {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+}
+
+.preview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.preview span {
+  padding: 0.55rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(226, 232, 240, 0.85);
+  font-size: 0.84rem;
+}
+
+.segmentGuide {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.7rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.segmentGuide p {
+  color: rgba(226, 232, 240, 0.8);
+  font-size: 0.86rem;
+}
+
+.sliders {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+}
+
+.sliders label {
+  display: grid;
+  gap: 0.4rem;
+  color: rgba(226, 232, 240, 0.82);
+  font-size: 0.82rem;
+}
+
+.sliders input[type="range"] {
+  width: 100%;
+  accent-color: #22d3ee;
+}
+
+.segmentList {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.segmentItem {
+  padding: 0.75rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.segmentHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.segmentHead span,
+.segmentMeta span {
+  color: rgba(226, 232, 240, 0.72);
+}
+
+.segmentMeta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+}
+
+.segmentActions {
+  margin-top: 0.6rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.focusButton {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.5rem 0.8rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, #0f766e, #0ea5e9);
+}
+
+@media (max-width: 1080px) {
+  .mapSelectionLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .builderTop,
+  .preview,
+  .segmentMeta,
+  .sliders {
+    grid-template-columns: 1fr;
+  }
+}

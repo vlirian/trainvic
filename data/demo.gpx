@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Trainvic Demo" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <time>2026-04-10T07:00:00Z</time>
+  </metadata>
+  <trk>
+    <name>Salida demo Casa de Campo</name>
+    <type>Cycling</type>
+    <trkseg>
+      <trkpt lat="40.4175" lon="-3.7472">
+        <ele>622.3</ele>
+        <time>2026-04-10T07:00:00Z</time>
+      </trkpt>
+      <trkpt lat="40.4189" lon="-3.7448">
+        <ele>626.8</ele>
+        <time>2026-04-10T07:06:00Z</time>
+      </trkpt>
+      <trkpt lat="40.4204" lon="-3.7421">
+        <ele>631.2</ele>
+        <time>2026-04-10T07:12:00Z</time>
+      </trkpt>
+      <trkpt lat="40.4221" lon="-3.7399">
+        <ele>629.1</ele>
+        <time>2026-04-10T07:18:00Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

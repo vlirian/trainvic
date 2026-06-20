@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FreeMind</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-1" aria-hidden="true"></div>
+    <div class="bg-shape bg-shape-2" aria-hidden="true"></div>
+
+    <div class="layout">
+      <aside class="sidebar card">
+        <div class="sidebar-head">
+          <h2 class="sidebar-title">Navegación</h2>
+          <div class="sidebar-head-actions">
+            <button id="toggleTheme" class="btn ghost-light sidebar-toggle" type="button">Contraste</button>
+            <button id="toggleSidebar" class="btn ghost-light sidebar-toggle" type="button">Ocultar</button>
+          </div>
+        </div>
+        <div class="brand-shell">
+          <div class="brand-mark">FM</div>
+          <div class="brand-copy">
+            <strong>FreeMind</strong>
+            <span>Seguimiento sobrio con foco, calma y apoyo.</span>
+          </div>
+        </div>
+        <label class="sidebar-search-wrap" for="stylePreset">
+          <select id="stylePreset">
+            <option value="exec">Executive Slate</option>
+            <option value="nordic">Nordic Calm</option>
+            <option value="noir">Noir Gold</option>
+          </select>
+        </label>
+        <nav class="sidebar-nav">
+          <a class="sidebar-link active" href="#inicio" title="Inicio"><span class="link-icon">01</span><span class="link-text">Inicio</span></a>
+          <a class="sidebar-link" href="#checkin" title="Seguimiento"><span class="link-icon">02</span><span class="link-text">Seguimiento</span></a>
+          <a class="sidebar-link" href="#plan" title="Soporte"><span class="link-icon">03</span><span class="link-text">Soporte</span></a>
+          <a class="sidebar-link" href="#insignias" title="Progreso"><span class="link-icon">04</span><span class="link-text">Progreso</span></a>
+          <a class="sidebar-link" href="#calendario" title="Calendario"><span class="link-icon">05</span><span class="link-text">Calendario</span></a>
+          <a class="sidebar-link" href="#ajustes" title="Ajustes"><span class="link-icon">06</span><span class="link-text">Ajustes</span></a>
+        </nav>
+      </aside>
+
+      <main class="app">
+        <header id="inicio" class="hero card reveal nav-section">
+          <p class="eyebrow">Reto personal</p>
+          <h1>FreeMind</h1>
+          <p class="subtitle" id="todayDate"></p>
+        </header>
+
+        <section id="inicioPerro" class="card home-pet-progress reveal nav-section">
+          <p class="section-kicker">Estado de mejoría</p>
+          <div class="pet-stage-hero-wrap">
+            <div id="petStageHero" class="pet-stage-hero pet-stage-sprite" aria-hidden="true"></div>
+            <div class="pet-stage-copy">
+              <p id="petStageLabel" class="pet-stage-label">Mes 1</p>
+              <h3 id="petStageTitle">Arranque valiente</h3>
+              <p id="petStageMeta" class="pet-stage-meta">Día 1 · el cuerpo empieza a salir de la niebla.</p>
+              <p id="petStageNote" class="pet-stage-note">Cada día limpio hace que el perrito se vea mejor y tú también.</p>
+            </div>
+          </div>
+          <div class="pet-stage-progress">
+            <div class="goal-row"><span id="petProgressText">Progreso al siguiente</span><span id="petProgressPercent">0%</span></div>
+            <div class="goal-track"><div id="petProgressFill" class="goal-fill pet-progress-fill"></div></div>
+          </div>
+        </section>
+
+        <section id="progreso" class="kpis reveal nav-section">
+          <article class="card kpi"><p class="kpi-label">🔥 Racha actual</p><p class="kpi-value" id="streakDays">0</p><p class="kpi-note">días</p></article>
+          <article class="card kpi"><p class="kpi-label">💰 Dinero ahorrado</p><p class="kpi-value" id="moneySaved">0 EUR</p><p class="kpi-note">estimado</p></article>
+          <article class="card kpi"><p class="kpi-label">🌿 Total sin beber</p><p class="kpi-value" id="dryDays">0</p><p class="kpi-note">de todos los días</p></article>
+        </section>
+
+        <section id="reloj" class="card station-clock reveal nav-section">
+          <div class="clock-head"><h2>🚉 Reloj de sobriedad</h2><p id="clockStartHint" class="clock-hint"></p></div>
+          <div class="clock-grid">
+            <div class="clock-cell"><span id="clockSeconds" class="clock-num">0</span><span class="clock-label">segundos</span></div>
+            <div class="clock-cell"><span id="clockMinutes" class="clock-num">0</span><span class="clock-label">minutos</span></div>
+            <div class="clock-cell"><span id="clockHours" class="clock-num">0</span><span class="clock-label">horas</span></div>
+            <div class="clock-cell"><span id="clockDays" class="clock-num">0</span><span class="clock-label">dias</span></div>
+            <div class="clock-cell"><span id="clockWeeks" class="clock-num">0</span><span class="clock-label">semanas</span></div>
+            <div class="clock-cell"><span id="clockYears" class="clock-num">0</span><span class="clock-label">anos</span></div>
+          </div>
+        </section>
+
+        <section id="medalla" class="card reveal nav-section">
+          <h2>🏅 Medalla actual</h2>
+          <p id="medalLevel" class="medal-level"></p>
+          <div class="goal-wrap">
+            <div class="goal-row"><span>🎯 Progreso del objetivo</span><span id="goalText"></span></div>
+            <div class="goal-track"><div id="goalFill" class="goal-fill"></div></div>
+          </div>
+        </section>
+
+        <section id="centro" class="card quick-center reveal nav-section">
+          <div class="quick-head"><h2>⚡ Centro rápido</h2><button id="newQuote" class="btn ghost-light" type="button">Nueva frase</button></div>
+          <p id="dailyQuote" class="daily-quote"></p>
+          <div class="risk-mini"><p class="risk-mini-label">Riesgo estimado hoy</p><p id="riskScoreToday" class="risk-mini-score">0/100</p><p id="riskForecastToday" class="risk-mini-forecast">Sin datos suficientes.</p></div>
+          <div class="coach-card">
+            <div class="coach-head">
+              <div>
+                <p class="recommendation-label">Coach diario</p>
+                <h3 id="coachTitle">Vamos a preparar un buen día.</h3>
+              </div>
+              <span id="coachTone" class="shield-level is-bajo">Bajo</span>
+            </div>
+            <p id="coachMessage" class="recommendation-note">En cuanto tengamos contexto de hoy, te diré dónde poner el foco.</p>
+            <ul id="coachChecklist" class="coach-checklist"></ul>
+            <div class="coach-actions">
+              <button id="coachReadAloud" class="btn ghost-light" type="button">Escuchar coach</button>
+              <button id="coachPrimaryBtn" class="btn btn-secondary" type="button">Abrir check-in</button>
+            </div>
+          </div>
+          <div class="recommendation-card">
+            <p class="recommendation-label">Accion recomendada ahora</p>
+            <h3 id="todayRecommendation">Haz tu check-in para darle contexto a la app.</h3>
+            <p id="todayRecommendationNote" class="recommendation-note">Cuanto antes registremos el dia, mejor se ajustan el riesgo, las sugerencias y el plan de apoyo.</p>
+            <button id="todayRecommendationBtn" class="btn btn-secondary" type="button">Abrir check-in</button>
+          </div>
+          <div class="shield-card">
+            <div class="shield-head">
+              <div>
+                <p class="recommendation-label">Escudo de hoy</p>
+                <h3 id="shieldTitle">Proteccion base para hoy</h3>
+              </div>
+              <span id="shieldLevel" class="shield-level">Bajo</span>
+            </div>
+            <p id="shieldWindow" class="recommendation-note">Completa estas acciones antes del tramo mas delicado del dia.</p>
+            <div id="shieldChecklist" class="shield-checklist"></div>
+          </div>
+          <div class="quick-actions">
+            <button id="markDryToday" class="btn btn-secondary" type="button">✅ Marcar hoy sin beber</button>
+            <button id="markDrinkToday" class="btn danger-btn" type="button">⚠️ Registrar desliz hoy</button>
+            <button id="openCalm" class="btn ghost-light" type="button">🫶 Abrir calma 5 min</button>
+            <button id="openRedPlan" class="btn ghost-light" type="button">🛡️ Ver plan rojo</button>
+          </div>
+        </section>
+
+        <section id="autopiloto" class="card autopilot-card reveal nav-section">
+          <div class="quick-head">
+            <div>
+              <p class="section-kicker">Inicio · Autopiloto</p>
+              <h2>🧠 Autopiloto de hoy</h2>
+            </div>
+            <button id="autopilotReset" class="btn ghost-light" type="button">Reiniciar anclas</button>
+          </div>
+          <div class="autopilot-grid">
+            <article class="autopilot-score-shell">
+              <div id="autopilotGauge" class="autopilot-gauge" style="--score:0;">
+                <span id="autopilotScore">0</span>
+                <small>/100</small>
+              </div>
+              <p id="autopilotLabel" class="autopilot-label">Cargando estado del día...</p>
+              <p id="autopilotSummary" class="autopilot-summary">Sin datos todavía.</p>
+              <div id="autopilotForecast" class="autopilot-forecast"></div>
+            </article>
+            <article class="autopilot-timeline-shell">
+              <h3>Radar de riesgo por franja</h3>
+              <div id="autopilotTimeline" class="autopilot-timeline"></div>
+            </article>
+          </div>
+          <article class="autopilot-actions-shell">
+            <h3>Anclas anti-caída de hoy</h3>
+            <p class="subtitle">Pulsa para marcar lo que ya has hecho. Cuantas más anclas, más blindaje.</p>
+            <div id="autopilotActions" class="autopilot-actions"></div>
+          </article>
+        </section>
+
+        <section id="calendario" class="card calendar-card reveal nav-section">
+          <span class="calendar-sticker">STICK</span>
+          <div class="calendar-head"><h2>🗓️ Calendario de racha <span class="smile-icon">😊</span></h2><p id="calendarMonthStat" class="calendar-stat"></p></div>
+          <div class="calendar-toolbar"><button id="prevMonth" type="button" class="btn ghost-light">Mes anterior</button><p id="calendarTitle" class="calendar-title"></p><button id="nextMonth" type="button" class="btn ghost-light">Mes siguiente</button></div>
+          <div id="calendarWeekdays" class="calendar-weekdays"></div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+          <div class="calendar-legend"><span><i class="dot dot-dry"></i>Sin beber</span><span><i class="dot dot-drank"></i>Con consumo</span><span><i class="dot dot-empty"></i>Sin registro</span></div>
+          <p class="calendar-help">Pulsa un día para marcarlo o desmarcarlo como “sin beber”.</p>
+        </section>
+
+        <section id="riskAlert" class="card risk-alert hidden reveal nav-section" aria-live="polite">
+          <p class="section-kicker">Soporte · Alerta de riesgo</p><h2>🚨 Modo riesgo alto</h2><p id="riskMessage"></p><ul id="riskPlanList" class="risk-plan-list"></ul>
+          <div class="sos-actions"><a id="sosCallPrimary" class="btn btn-secondary" href="#">📞 Llamar apoyo</a><a id="sosWhatsappPrimary" class="btn ghost-light" href="#" target="_blank" rel="noopener">💬 WhatsApp SOS</a></div>
+          <button id="goPlan" class="btn btn-secondary" type="button">Ir a mi plan completo</button>
+        </section>
+
+        <section id="checkin" class="card checkin-premium reveal nav-section">
+          <div class="checkin-head"><h2>📝 Check-in de hoy</h2><p class="checkin-sub">Un minuto para cuidarte y reforzar tu racha.</p></div>
+          <form id="checkinForm" class="form-grid checkin-grid">
+            <label class="checkin-field">¿Hoy bebiste?<select id="drank" required><option value="">Selecciona...</option><option value="no">No</option><option value="yes">Sí</option></select></label>
+            <label class="checkin-field">¿Cómo te sientes? (1-5)<input type="range" id="mood" min="1" max="5" value="3" /><span id="moodValue" class="range-pill">3</span></label>
+            <label class="checkin-field">Ganas de beber (1-5)<input type="range" id="craving" min="1" max="5" value="3" /><span id="cravingValue" class="range-pill">3</span></label>
+            <label class="full checkin-field">¿Qué pasó antes?<input id="trigger" type="text" maxlength="120" /></label>
+            <label class="full checkin-field">¿Qué te ayudó hoy?<input id="helped" type="text" maxlength="120" /></label>
+            <label class="full checkin-field">Nota del día<textarea id="dailyNote" rows="3" maxlength="240"></textarea></label>
+            <button type="submit" class="btn btn-checkin">Guardar check-in</button>
+          </form>
+          <p id="status" class="status checkin-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="plan" class="card reveal nav-section">
+          <p class="section-kicker">Soporte · Plan base</p><h2>🛡️ Plan anti-recaída</h2>
+          <div class="plan-grid plan-advanced-grid">
+            <label class="full">Mi motivo principal<input id="why" type="text" /></label>
+            <label class="full">Señales tempranas (nivel amarillo)<input id="warningSigns" type="text" /></label>
+            <label>Acción 1 (amarillo)<input id="plan1" type="text" /></label><label>Acción 2 (amarillo)<input id="plan2" type="text" /></label><label class="full">Acción 3 (amarillo)<input id="plan3" type="text" /></label>
+            <label>Acción 1 (naranja)<input id="orange1" type="text" /></label><label>Acción 2 (naranja)<input id="orange2" type="text" /></label><label class="full">Acción 3 (naranja)<input id="orange3" type="text" /></label>
+            <label>Acción 1 (rojo)<input id="red1" type="text" /></label><label>Acción 2 (rojo)<input id="red2" type="text" /></label><label class="full">Acción 3 (rojo)<input id="red3" type="text" /></label>
+            <label>Contacto principal<input id="contact1" type="text" /></label><label>Contacto respaldo<input id="contact2" type="text" /></label><label class="full">Lugar seguro<input id="safePlace" type="text" /></label>
+            <label class="full">Kit de rescate<input id="rescueKit" type="text" /></label>
+            <label class="full">Plan recuperación<textarea id="recoveryPlan" rows="3"></textarea></label>
+            <button id="savePlan" class="btn btn-secondary" type="button">Guardar plan</button>
+          </div>
+        </section>
+
+        <section id="calma" class="card anxiety-card reveal nav-section">
+          <p class="section-kicker">Soporte · Calma</p><h2>🫶 Calma en 5 minutos</h2><p class="anxiety-sub">Si hay ansiedad fuerte, sigue este protocolo corto antes de decidir nada.</p>
+          <div class="anxiety-grid">
+            <article class="anxiety-box">
+              <h3>🌬️ Respiración 4-4-6</h3>
+              <div class="breath-visual">
+                <div id="breathOrb" class="breath-orb"></div>
+                <p id="breathPhase" class="breath-phase">Preparado</p>
+              </div>
+              <p id="breathStep">Pulsa iniciar y sigue la guía.</p>
+              <p class="anxiety-timer"><span id="breathTimer">00:00</span></p>
+              <div class="anxiety-actions">
+                <button id="startBreath" type="button" class="btn btn-secondary">Iniciar respiración</button>
+                <button id="stopBreath" type="button" class="btn ghost-btn">Parar</button>
+              </div>
+              <div class="anxiety-actions breath-options">
+                <button id="toggleBreathVoice" type="button" class="btn ghost-light">Voz ON</button>
+                <button id="toggleBreathBell" type="button" class="btn ghost-light">Campana ON</button>
+              </div>
+            </article>
+            <article class="anxiety-box"><h3>🧩 Técnica 5-4-3-2-1</h3><ul class="grounding-list"><li>5 cosas que ves</li><li>4 cosas que tocas</li><li>3 sonidos que escuchas</li><li>2 olores que notas</li><li>1 cosa por la que te agradeces hoy</li></ul><button id="markGrounding" type="button" class="btn ghost-btn">Hecho</button></article>
+            <article class="anxiety-box full"><h3>⏱️ Temporizador anti-impulso (15 min)</h3><p id="urgeText">Cuando suba la ansiedad, activa 15 minutos y comprométete a no beber hasta que acabe.</p><p class="anxiety-timer big"><span id="urgeTimer">15:00</span></p><div class="anxiety-actions"><button id="startUrge" type="button" class="btn">Empezar 15 min</button><button id="stopUrge" type="button" class="btn ghost-btn">Cancelar</button></div></article>
+            <article class="anxiety-box full ambient-box">
+              <div class="quick-head">
+                <div>
+                  <h3>🎧 Sonidos ambientales reales</h3>
+                  <p class="anxiety-sub">Usa lluvia u olas para bajar la activación y sostener mejor los tramos delicados.</p>
+                </div>
+                <span id="ambientStatus" class="vision-summary">Sin reproducción</span>
+              </div>
+              <div class="ambient-actions">
+                <button id="playRain" type="button" class="btn ghost-light">Lluvia</button>
+                <button id="playWaves" type="button" class="btn ghost-light">Olas</button>
+                <button id="stopAmbient" type="button" class="btn ghost-btn">Parar</button>
+              </div>
+              <label class="ambient-volume-wrap">Volumen
+                <input id="ambientVolume" type="range" min="0" max="100" value="45" />
+              </label>
+            </article>
+          </div>
+        </section>
+
+        <section id="crisisMode" class="card reveal nav-section crisis-card"><p class="section-kicker">Soporte · Crisis 10 min</p><h2>🧯 Protocolo de crisis (1 clic)</h2><p id="crisisStepText">Pulsa iniciar para activar guía paso a paso.</p><p class="anxiety-timer big"><span id="crisisTimer">10:00</span></p><div id="crisisChecklist" class="crisis-checklist"></div><div class="quick-actions"><button id="startCrisis" class="btn danger-btn" type="button">Iniciar protocolo</button><button id="nextCrisisStep" class="btn ghost-light" type="button">Siguiente paso</button><button id="stopCrisis" class="btn ghost-light" type="button">Cancelar</button><button id="completeCrisis" class="btn btn-secondary" type="button">✅ Crisis superada</button><a id="sosWhatsappBackup" class="btn btn-secondary" href="#" target="_blank" rel="noopener">Enviar SOS</a></div></section>
+
+        <section id="insignias" class="card reveal nav-section"><p class="section-kicker">Progreso · Hitos</p><h2>🎖️ Insignias de progreso</h2><p class="subtitle">Cada hito representa mejoras reales.</p><p id="nextBadge" class="next-badge"></p><div id="badgesGrid" class="badges-grid"></div></section>
+        <section id="resumen" class="card reveal nav-section"><p class="section-kicker">Progreso · Semana</p><h2>📊 Resumen semanal</h2><ul class="stats-list" id="weeklyStats"></ul></section>
+        <section id="insights" class="card reveal nav-section insights-card"><p class="section-kicker">Progreso · Analítica</p><h2>📈 Insights avanzados</h2><p class="subtitle">Tendencia de racha, estabilidad emocional y mapa de riesgo en 14 días.</p><div id="advancedCharts" class="advanced-charts"></div><div class="insight-lists"><article class="insight-list-box"><h3>Disparadores frecuentes</h3><ul id="topTriggers"></ul></article><article class="insight-list-box"><h3>Lo que más ayuda</h3><ul id="topHelpers"></ul></article></div><div class="insight-lists"><article class="insight-list-box"><h3>Crisis superadas (7 días)</h3><ul id="crisisStats"></ul></article><article class="insight-list-box"><h3>Crisis por día (7 días)</h3><div id="crisisWeekChart" class="mini-week-chart"></div></article></div><div class="recovery-status"><span id="recoveryLight" class="recovery-light"></span><p id="recoveryText" class="recovery-text">Estado de mejora pendiente de datos.</p></div></section>
+
+        <section id="calorias" class="card reveal nav-section calories-card"><p class="section-kicker">Progreso · Nutrición</p><h2>🍷 Contador de calorías alcohol</h2><p class="subtitle">Control por bebida y cantidad.</p><div class="calories-form"><label>Categoría<select id="calorieCategory"></select></label><label>Bebida<select id="calorieDrink"></select></label><label>Cantidad<input id="calorieQty" type="number" min="1" max="20" step="1" value="1" /></label><button id="addCalorieDrink" class="btn btn-secondary" type="button">Añadir consumo</button><button id="clearTodayCalories" class="btn ghost-light" type="button">Limpiar hoy</button></div><div class="calories-kpis"><div class="cal-kpi"><strong id="calToday">0</strong><span>kcal hoy</span></div><div class="cal-kpi"><strong id="calWeek">0</strong><span>kcal semana</span></div><div class="cal-kpi"><strong id="calMonth">0</strong><span>kcal mes</span></div><div class="cal-kpi"><strong id="calAvoided">0</strong><span>kcal evitadas</span></div></div><div id="calorieChart" class="calorie-chart"></div><ul id="calorieHistory" class="calorie-history"></ul></section>
+        <section id="objetivos" class="card reveal nav-section"><p class="section-kicker">Progreso · Hábitos</p><h2>🎯 Objetivos semanales</h2><p class="subtitle">Pequeñas victorias que sostienen la racha.</p><div id="weeklyChecklist" class="weekly-checklist"></div></section>
+
+        <section id="ajustes" class="card reveal settings-card nav-section">
+          <h2>⚙️ Ajustes</h2>
+          <div class="settings-grid">
+            <article class="settings-block"><h3>Perfil del reto</h3><div class="form-grid"><label>Nombre del reto<input id="challengeName" type="text" maxlength="60" /></label><label>Fecha de inicio<input id="challengeStartDate" type="date" /></label></div></article>
+            <article class="settings-block"><h3>Preferencias</h3><div class="form-grid"><label>Gasto diario estimado<input id="dailySpendEstimate" type="number" min="0" max="200" step="0.5" /></label><label>Moneda<select id="currencyCode"><option value="EUR">EUR (€)</option><option value="USD">USD ($)</option><option value="GBP">GBP (£)</option></select></label><label>Objetivo de racha<input id="targetDays" type="number" min="7" max="3650" step="1" /></label><label>Recordatorio diario<input id="reminderHour" type="time" /></label><label><input id="showMoney" type="checkbox" /> Mostrar ahorro</label><label><input id="weekStartsMonday" type="checkbox" checked /> Semana empieza en lunes</label></div></article>
+            <article class="settings-block">
+              <h3>Alertas inteligentes</h3>
+              <div class="form-grid">
+                <label><input id="enableNotifications" type="checkbox" /> Activar notificaciones locales</label>
+                <label><input id="riskNotifications" type="checkbox" /> Avisos extra por riesgo</label>
+                <label>Minutos de antelación<input id="notificationLeadMinutes" type="number" min="5" max="180" step="5" /></label>
+                <label>Volumen ambiental por defecto<input id="ambientVolumeSetting" type="range" min="0" max="100" value="45" /></label>
+              </div>
+              <div class="settings-actions">
+                <button id="requestNotifications" class="btn ghost-light" type="button">Permitir notificaciones</button>
+                <span id="notificationStatus" class="settings-inline-note">Permiso pendiente</span>
+              </div>
+            </article>
+            <article class="settings-block">
+              <h3>Datos e informes</h3>
+              <div class="settings-actions">
+                <button id="saveSettings" class="btn btn-secondary" type="button">Guardar ajustes</button>
+                <button id="exportPdfReport" class="btn btn-secondary" type="button">Exportar informe PDF</button>
+                <button id="exportData" class="btn ghost-light" type="button">Exportar backup</button>
+                <label class="import-label">Importar backup<input id="importData" type="file" accept="application/json" /></label>
+                <button id="resetData" class="btn danger-btn" type="button">Reiniciar datos</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="historial" class="card reveal history-section nav-section"><p class="section-kicker">Progreso · Historial</p><h2>🗂️ Últimos registros</h2><div class="history-filter"><button class="filter-btn active" data-filter="all" type="button">Todos</button><button class="filter-btn" data-filter="dry" type="button">Sin beber</button><button class="filter-btn" data-filter="drink" type="button">Con consumo</button></div><ul id="historyList" class="history-list"></ul></section>
+        <section id="motivacion" class="card reveal nav-section motivation-card">
+          <p class="section-kicker">Progreso · Refuerzo mental</p>
+          <div class="quick-head">
+            <div>
+              <h2>🖼️ Estudio de motivación</h2>
+              <p class="subtitle">Más enfoque, más frases y un refuerzo visual adaptado al momento en el que estás.</p>
+            </div>
+            <div class="motivation-head-actions">
+              <button id="refreshWall" class="btn ghost-light" type="button">Nueva dosis</button>
+              <button id="completeMission" class="btn btn-secondary" type="button">Completar misión</button>
+            </div>
+          </div>
+          <div id="motivationFocus" class="motivation-focus"></div>
+          <div id="motivationMetrics" class="motivation-metrics"></div>
+          <div id="motivationPrompts" class="motivation-prompts"></div>
+          <div class="vision-board-shell">
+            <div class="quick-head">
+              <div>
+                <h3>Vision board</h3>
+                <p class="subtitle">Metas visuales, ahorro acumulado y recompensas que puedes fijar o reclamar.</p>
+              </div>
+              <span id="visionBoardSummary" class="vision-summary">Sin objetivo fijado</span>
+            </div>
+            <div id="visionBoardGrid" class="vision-board-grid"></div>
+          </div>
+          <div id="motivationWall" class="motivation-wall"></div>
+        </section>
+      </main>
+    </div>
+
+    <button id="panicBtn" class="panic-fab" type="button">🚨 Crisis</button>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -19,6 +19,12 @@
 
 # production
 /build
+/data/*.sqlite
+/data/*.sqlite-shm
+/data/*.sqlite-wal
+
+# local snapshots
+/backups
 
 # misc
 .DS_Store

@@ -1,0 +1,7 @@
+<resources>
+  <string id="AppName">Trainvic Segments</string>
+  <string id="Loading">Sync...</string>
+  <string id="NoSegment">No segment</string>
+  <string id="SegmentNear">Near start</string>
+  <string id="SegmentLive">On segment</string>
+</resources>

@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Trainvic
 
-## Getting Started
+App personal para importar y sincronizar entrenamientos de Garmin y Strava.
 
-First, run the development server:
+## Arranque
+
+Instala dependencias y arranca el servidor:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Strava
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Crea una app en [Strava Developers](https://developers.strava.com/docs/getting-started/).
+2. Usa como callback `http://localhost:3000/api/strava/callback`.
+3. Crea `.env.local` a partir de `.env.example`.
+4. Rellena `STRAVA_CLIENT_ID` y `STRAVA_CLIENT_SECRET`.
+5. Reinicia `npm run dev`.
 
-## Learn More
+Variables:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+APP_URL=http://localhost:3000
+STRAVA_CLIENT_ID=tu_client_id
+STRAVA_CLIENT_SECRET=tu_client_secret
+NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=tu_api_key_de_google_maps
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Google Maps
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Crea una API key en Google Cloud con **Maps JavaScript API** habilitada.
+2. Añade `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` en `.env.local`.
+3. Reinicia `npm run dev`.
 
-## Deploy on Vercel
+## Qué hace ahora
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Importa `.FIT`, `.GPX` y `.TCX`.
+- Conecta con Strava mediante OAuth.
+- Sincroniza actividades desde Strava a SQLite local.
+- Muestra dashboard, filtros y detalle por actividad.
+
+La base local vive en `data/trainvic.sqlite`.
+
+## Verificación
+
+```bash
+npm run lint
+npm run build
+```
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

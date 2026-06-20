@@ -1,0 +1,550 @@
+.panel {
+  display: grid;
+  gap: 0.88rem;
+}
+
+.header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.eyebrow,
+.cardEyebrow,
+.formEyebrow {
+  color: #f8c07d;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.formEyebrow {
+  font-size: 0.68rem;
+}
+
+.header h2 {
+  margin-top: 0.28rem;
+  font-size: clamp(1.12rem, 2vw, 1.48rem);
+}
+
+.copy,
+.helperText,
+.message,
+.emptyState,
+.noteItem p,
+.kpiCard p,
+.legacyPlaceholder p,
+.historyItem p,
+.historyItemActive p {
+  color: rgba(226, 232, 240, 0.74);
+  line-height: 1.46;
+}
+
+.headerActions,
+.formActions,
+.calendarActions,
+.quickStateRow {
+  display: flex;
+  gap: 0.48rem;
+  flex-wrap: wrap;
+}
+
+.primaryButton,
+.secondaryButton,
+.ghostButton,
+.inlineLink,
+.nativeTab,
+.nativeTabActive,
+.successButton,
+.warningButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.48rem 0.78rem;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primaryButton {
+  border: 0;
+  color: #fff;
+  background: linear-gradient(135deg, #d97706, #ea580c);
+}
+
+.secondaryButton {
+  border: 1px solid rgba(248, 192, 125, 0.28);
+  color: #fef3c7;
+  background: rgba(217, 119, 6, 0.12);
+}
+
+.ghostButton,
+.inlineLink,
+.nativeTab {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: rgba(226, 232, 240, 0.92);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.nativeTabActive {
+  border: 1px solid rgba(248, 192, 125, 0.28);
+  color: #fff;
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.68), rgba(234, 88, 12, 0.72));
+}
+
+.successButton {
+  border: 1px solid rgba(16, 185, 129, 0.24);
+  color: #eafff8;
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.9), rgba(16, 185, 129, 0.84));
+}
+
+.warningButton {
+  border: 1px solid rgba(239, 68, 68, 0.26);
+  color: #fff2f2;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.92), rgba(249, 115, 22, 0.86));
+}
+
+.kpiGrid,
+.insightGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.72rem;
+}
+
+.insightGrid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.kpiCard,
+.progressCard,
+.sparkCard,
+.notesCard,
+.embedCard,
+.nativeCard,
+.formCard,
+.sideCard,
+.legacyPlaceholder {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 18px;
+  padding: 0.84rem;
+  background:
+    radial-gradient(circle at top right, rgba(251, 146, 60, 0.12), transparent 36%),
+    rgba(8, 13, 22, 0.84);
+}
+
+.kpiCard {
+  display: grid;
+  gap: 0.16rem;
+}
+
+.kpiCard span,
+.badgeChip,
+.metricRow p,
+.historyItem span,
+.historyItemActive span {
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 0.75rem;
+}
+
+.kpiCard strong {
+  font-size: 1rem;
+}
+
+.cardHeader,
+.formHeader,
+.calendarHeader,
+.sideCardHeader {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.68rem;
+  flex-wrap: wrap;
+}
+
+.cardHeader h3,
+.formHeader h4,
+.calendarHeader h4,
+.sideCardHeader h4 {
+  margin-top: 0.16rem;
+  font-size: 0.95rem;
+}
+
+.badgeChip {
+  border: 1px solid rgba(248, 192, 125, 0.22);
+  border-radius: 999px;
+  padding: 0.26rem 0.54rem;
+  background: rgba(217, 119, 6, 0.08);
+}
+
+.track {
+  overflow: hidden;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  margin-top: 0.72rem;
+}
+
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f59e0b, #fb923c);
+}
+
+.sparkWrap {
+  min-height: 92px;
+  display: grid;
+  place-items: center;
+  margin-top: 0.42rem;
+}
+
+.sparkSvg {
+  width: 100%;
+  height: auto;
+}
+
+.sparkLine {
+  fill: none;
+  stroke: #f59e0b;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sparkEmpty {
+  color: rgba(226, 232, 240, 0.68);
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.metricRow {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.nativeCard {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.nativeTabs {
+  display: flex;
+  gap: 0.48rem;
+  flex-wrap: wrap;
+}
+
+.nativeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: 0.72rem;
+}
+
+.formCard,
+.sideCard {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.dateInput {
+  min-width: 180px;
+}
+
+.field {
+  display: grid;
+  gap: 0.34rem;
+}
+
+.field span,
+.toggleField span {
+  color: rgba(226, 232, 240, 0.74);
+  font-size: 0.76rem;
+}
+
+.field input,
+.field select,
+.field textarea,
+.dateInput {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 14px;
+  padding: 0.72rem 0.78rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f8fafc;
+}
+
+.checkinForm,
+.settingsForm {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.rangeGrid,
+.settingsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.72rem;
+}
+
+.toggleField {
+  display: flex;
+  align-items: center;
+  gap: 0.54rem;
+  min-height: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 14px;
+  padding: 0.72rem 0.78rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.toggleField input {
+  accent-color: #f59e0b;
+}
+
+.historyList {
+  display: grid;
+  gap: 0.56rem;
+}
+
+.historyItem,
+.historyItemActive {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 14px;
+  padding: 0.72rem;
+  background: rgba(255, 255, 255, 0.04);
+  text-align: left;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.72rem;
+  cursor: pointer;
+}
+
+.historyItemActive {
+  border-color: rgba(245, 158, 11, 0.34);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.calendarPanel {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.weekdaysRow {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.42rem;
+}
+
+.weekdaysRow span {
+  text-align: center;
+  font-size: 0.74rem;
+  color: rgba(226, 232, 240, 0.68);
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.42rem;
+}
+
+.dayCell {
+  min-height: 78px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  padding: 0.52rem 0.46rem;
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+  text-align: left;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dayCell strong {
+  font-size: 0.88rem;
+}
+
+.dayCell small {
+  font-size: 0.68rem;
+  color: rgba(226, 232, 240, 0.72);
+}
+
+.dayCurrentMonth {
+  opacity: 1;
+}
+
+.dayOutMonth {
+  opacity: 0.54;
+}
+
+.dayDry {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.22);
+}
+
+.dayDrink {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.dayEmpty {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.daySelected {
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.4);
+}
+
+.dayToday {
+  position: relative;
+}
+
+.dayToday::after {
+  content: "";
+  position: absolute;
+  top: 0.48rem;
+  right: 0.48rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: #f59e0b;
+}
+
+.notesList {
+  display: grid;
+  gap: 0.56rem;
+  margin-top: 0.62rem;
+}
+
+.noteItem {
+  padding: 0.72rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.noteItem strong {
+  font-size: 0.8rem;
+}
+
+.legacyPlaceholder {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.iframeWrap {
+  overflow: hidden;
+  min-height: 1100px;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(6, 9, 15, 0.9);
+  margin-top: 0.6rem;
+}
+
+.iframe {
+  width: 100%;
+  min-height: 1100px;
+  border: 0;
+  background: #081018;
+}
+
+@media (max-width: 1080px) {
+  .kpiGrid,
+  .insightGrid,
+  .nativeGrid,
+  .rangeGrid,
+  .settingsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .kpiGrid,
+  .insightGrid,
+  .nativeGrid,
+  .rangeGrid,
+  .settingsGrid,
+  .calendarGrid,
+  .weekdaysRow {
+    grid-template-columns: 1fr;
+  }
+
+  .nativeTabs,
+  .calendarActions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .dayCell {
+    min-height: auto;
+  }
+
+  .iframeWrap,
+  .iframe {
+    min-height: 900px;
+  }
+}
+
+:global([data-theme="light"]) .copy,
+:global([data-theme="light"]) .helperText,
+:global([data-theme="light"]) .message,
+:global([data-theme="light"]) .emptyState,
+:global([data-theme="light"]) .noteItem p,
+:global([data-theme="light"]) .kpiCard p,
+:global([data-theme="light"]) .kpiCard span,
+:global([data-theme="light"]) .badgeChip,
+:global([data-theme="light"]) .metricRow p,
+:global([data-theme="light"]) .field span,
+:global([data-theme="light"]) .toggleField span,
+:global([data-theme="light"]) .weekdaysRow span,
+:global([data-theme="light"]) .dayCell small,
+:global([data-theme="light"]) .historyItem p,
+:global([data-theme="light"]) .historyItemActive p,
+:global([data-theme="light"]) .historyItem span,
+:global([data-theme="light"]) .historyItemActive span,
+:global([data-theme="light"]) .legacyPlaceholder p {
+  color: rgba(15, 23, 42, 0.72);
+}
+
+:global([data-theme="light"]) .kpiCard,
+:global([data-theme="light"]) .progressCard,
+:global([data-theme="light"]) .sparkCard,
+:global([data-theme="light"]) .notesCard,
+:global([data-theme="light"]) .embedCard,
+:global([data-theme="light"]) .noteItem,
+:global([data-theme="light"]) .nativeCard,
+:global([data-theme="light"]) .formCard,
+:global([data-theme="light"]) .sideCard,
+:global([data-theme="light"]) .legacyPlaceholder,
+:global([data-theme="light"]) .historyItem,
+:global([data-theme="light"]) .historyItemActive,
+:global([data-theme="light"]) .toggleField,
+:global([data-theme="light"]) .dayCell {
+  background:
+    radial-gradient(circle at top right, rgba(251, 146, 60, 0.1), transparent 36%),
+    rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #0f172a;
+}
+
+:global([data-theme="light"]) .ghostButton,
+:global([data-theme="light"]) .inlineLink,
+:global([data-theme="light"]) .nativeTab {
+  color: rgba(15, 23, 42, 0.92);
+}
+
+:global([data-theme="light"]) .field input,
+:global([data-theme="light"]) .field select,
+:global([data-theme="light"]) .field textarea,
+:global([data-theme="light"]) .dateInput {
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.1);
+}

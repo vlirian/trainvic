@@ -1,17 +1,41 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #140b16;
+  --foreground: #fff7fb;
+  --surface-1: rgba(23, 11, 23, 0.78);
+  --surface-2: rgba(20, 10, 21, 0.72);
+  --surface-3: rgba(255, 255, 255, 0.04);
+  --muted-text: rgba(255, 224, 239, 0.76);
+  --border-soft: rgba(244, 114, 182, 0.2);
+  --brand-1: #db2777;
+  --brand-2: #fb7185;
+  --brand-page-bg: #120915;
+  --brand-watermark-image: url("/loveleo.png");
+  --brand-watermark-opacity: 0.11;
+  --danger-1: #be123c;
+  --danger-2: #ef4444;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html[data-theme="light"] {
+  --background: #fff6fb;
+  --foreground: #2a1220;
+  --surface-1: rgba(255, 255, 255, 0.92);
+  --surface-2: rgba(255, 244, 250, 0.94);
+  --surface-3: rgba(131, 24, 67, 0.05);
+  --muted-text: rgba(74, 23, 49, 0.72);
+  --border-soft: rgba(131, 24, 67, 0.15);
+  --brand-1: #db2777;
+  --brand-2: #f43f5e;
+  --brand-page-bg: #fff6fb;
+  --brand-watermark-image: url("/loveleo.png");
+  --brand-watermark-opacity: 0.11;
+  --danger-1: #dc2626;
+  --danger-2: #f97316;
+  color-scheme: light;
 }
 
 html {
   height: 100%;
+  font-size: 87.5%;
 }
 
 html,
@@ -26,9 +50,14 @@ body {
   flex-direction: column;
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.38;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition:
+    background 220ms ease,
+    color 220ms ease;
 }
 
 * {
@@ -42,8 +71,66 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+button,
+input,
+textarea,
+select,
+article,
+section {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select,
+html[data-theme="light"] button {
+  color: var(--foreground);
+}
+
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: rgba(15, 23, 42, 0.5);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  font-size: 0.86rem;
+}
+
+button {
+  letter-spacing: 0.01em;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--brand-2) 56%, transparent);
+  outline-offset: 1px;
+}
+
+pre,
+code {
+  font-family: var(--font-mono), monospace;
+}
+
+.routeSvg {
+  width: 100%;
+  height: auto;
+}
+
+.routePlaceholder {
+  display: grid;
+  place-items: center;
+  min-height: 160px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(226, 232, 240, 0.66);
 }

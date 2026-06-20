@@ -1,0 +1,661 @@
+.panel {
+  display: grid;
+  gap: 0.72rem;
+  padding: 0.88rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 34%),
+    color-mix(in srgb, var(--surface-2) 92%, transparent);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  color: #7dd3fc;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.header h3 {
+  margin-top: 0.2rem;
+  font-size: 0.96rem;
+}
+
+.statusChips {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 999px;
+  padding: 0.2rem 0.48rem;
+  background: rgba(2, 132, 199, 0.12);
+  color: #bae6fd;
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.copy {
+  color: rgba(226, 232, 240, 0.78);
+  line-height: 1.5;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.8fr);
+  gap: 0.8rem;
+}
+
+.main,
+.side,
+.qrCard,
+.stepsCard {
+  display: grid;
+  gap: 0.62rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.28rem;
+}
+
+.field span {
+  color: rgba(226, 232, 240, 0.8);
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.input {
+  width: 100%;
+  padding: 0.52rem 0.66rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--surface-3);
+  color: var(--foreground);
+  font-size: 0.82rem;
+}
+
+.warning {
+  padding: 0.58rem 0.7rem;
+  border-radius: 12px;
+  border: 1px solid rgba(251, 191, 36, 0.32);
+  background: rgba(245, 158, 11, 0.1);
+  color: #fde68a;
+  line-height: 1.45;
+  font-size: 0.78rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.48rem;
+  flex-wrap: wrap;
+}
+
+.primaryButton,
+.secondaryButton,
+.ghostButton {
+  border-radius: 999px;
+  padding: 0.38rem 0.68rem;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primaryButton {
+  border: 0;
+  color: #fff;
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
+}
+
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  color: #dbeafe;
+  background: rgba(2, 132, 199, 0.14);
+}
+
+.ghostButton {
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  color: rgba(226, 232, 240, 0.9);
+  background: transparent;
+}
+
+.codeBlocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.codeCard {
+  display: grid;
+  gap: 0.28rem;
+  padding: 0.64rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.codeCard span {
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.codeCard code {
+  display: block;
+  font-size: 0.77rem;
+  line-height: 1.45;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.feedback {
+  color: rgba(226, 232, 240, 0.78);
+  line-height: 1.5;
+}
+
+.assistantCard {
+  display: grid;
+  gap: 0.72rem;
+  padding: 0.76rem;
+  border-radius: 16px;
+  border: 1px solid rgba(45, 212, 191, 0.18);
+  background:
+    radial-gradient(circle at top left, rgba(45, 212, 191, 0.12), transparent 36%),
+    rgba(15, 23, 42, 0.42);
+}
+
+.guideCard {
+  display: grid;
+  gap: 0.72rem;
+  padding: 0.76rem;
+  border-radius: 16px;
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  background:
+    radial-gradient(circle at top right, rgba(14, 165, 233, 0.12), transparent 34%),
+    rgba(15, 23, 42, 0.42);
+}
+
+.guideHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.guideEyebrow {
+  display: inline-block;
+  color: #bae6fd;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.guideHeader h4 {
+  margin-top: 0.16rem;
+  font-size: 0.92rem;
+}
+
+.guideAction {
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 999px;
+  padding: 0.38rem 0.68rem;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #dbeafe;
+  background: rgba(2, 132, 199, 0.14);
+  cursor: pointer;
+}
+
+.guideTabs {
+  display: flex;
+  gap: 0.42rem;
+  flex-wrap: wrap;
+}
+
+.guideTab {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 999px;
+  padding: 0.34rem 0.62rem;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 650;
+  color: rgba(226, 232, 240, 0.78);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+}
+
+.guideTabActive {
+  border-color: rgba(56, 189, 248, 0.34);
+  color: #dbeafe;
+  background: rgba(2, 132, 199, 0.16);
+}
+
+.guidePanel {
+  display: grid;
+  gap: 0.66rem;
+}
+
+.guideLead {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.guideLead strong {
+  font-size: 0.84rem;
+}
+
+.guideLead p,
+.guideFooter {
+  color: rgba(226, 232, 240, 0.78);
+  line-height: 1.45;
+}
+
+.guideSteps {
+  display: grid;
+  gap: 0.42rem;
+  margin-left: 1rem;
+  color: rgba(226, 232, 240, 0.86);
+  line-height: 1.45;
+  font-size: 0.78rem;
+}
+
+.guideMeta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.guideMetaCard {
+  display: grid;
+  gap: 0.16rem;
+  padding: 0.58rem 0.62rem;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.guideMetaCard span {
+  color: rgba(226, 232, 240, 0.68);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.guideMetaCard code {
+  font-size: 0.76rem;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.assistantHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.assistantEyebrow {
+  display: inline-block;
+  color: #99f6e4;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.assistantHeader h4 {
+  margin-top: 0.16rem;
+  font-size: 0.92rem;
+}
+
+.progressMeta {
+  display: grid;
+  justify-items: end;
+  gap: 0.12rem;
+}
+
+.progressMeta strong {
+  font-size: 0.92rem;
+}
+
+.progressMeta span {
+  font-size: 0.72rem;
+  color: rgba(226, 232, 240, 0.72);
+}
+
+.progressTrack {
+  position: relative;
+  overflow: hidden;
+  height: 0.52rem;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.progressBar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #14b8a6, #38bdf8);
+  transition: width 180ms ease;
+}
+
+.nextAction {
+  color: rgba(226, 232, 240, 0.82);
+  line-height: 1.45;
+}
+
+.stepList {
+  display: grid;
+  gap: 0.48rem;
+}
+
+.stepCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.62rem;
+  padding: 0.62rem 0.68rem;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.stepCardDone {
+  border-color: rgba(45, 212, 191, 0.24);
+  background: rgba(20, 184, 166, 0.08);
+}
+
+.stepStatus {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.88);
+  color: rgba(226, 232, 240, 0.88);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.stepCardDone .stepStatus {
+  background: rgba(20, 184, 166, 0.18);
+  color: #99f6e4;
+}
+
+.stepBody {
+  display: grid;
+  gap: 0.14rem;
+}
+
+.stepBody strong {
+  font-size: 0.82rem;
+}
+
+.stepBody small {
+  color: rgba(226, 232, 240, 0.72);
+  line-height: 1.42;
+}
+
+.stepToggle,
+.autoTag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 5.4rem;
+  border-radius: 999px;
+  padding: 0.34rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.stepToggle {
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #dbeafe;
+  background: rgba(2, 132, 199, 0.12);
+  cursor: pointer;
+}
+
+.stepToggleDone {
+  border-color: rgba(45, 212, 191, 0.26);
+  color: #99f6e4;
+  background: rgba(20, 184, 166, 0.16);
+}
+
+.autoTag {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: rgba(226, 232, 240, 0.7);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.autoTagDone {
+  border-color: rgba(45, 212, 191, 0.26);
+  color: #99f6e4;
+  background: rgba(20, 184, 166, 0.14);
+}
+
+.result {
+  display: grid;
+  gap: 0.58rem;
+  padding: 0.72rem;
+  border-radius: 14px;
+  border: 1px solid rgba(45, 212, 191, 0.26);
+  background: rgba(20, 184, 166, 0.08);
+}
+
+.resultStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.resultStats article {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.resultStats span {
+  color: rgba(226, 232, 240, 0.7);
+  font-size: 0.72rem;
+}
+
+.resultStats strong {
+  font-size: 0.84rem;
+}
+
+.sampleList {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.sampleCard {
+  display: grid;
+  gap: 0.14rem;
+  padding: 0.54rem 0.58rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.sampleCard strong {
+  font-size: 0.82rem;
+}
+
+.sampleCard small,
+.qrCard small {
+  color: rgba(226, 232, 240, 0.74);
+  line-height: 1.45;
+}
+
+.qrCard,
+.stepsCard {
+  padding: 0.72rem;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.sideTitle {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.qrImage {
+  width: min(100%, 190px);
+  height: auto;
+  border-radius: 14px;
+  background: #fff;
+  padding: 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.steps {
+  display: grid;
+  gap: 0.46rem;
+  margin-left: 1rem;
+  color: rgba(226, 232, 240, 0.82);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.steps code {
+  font-size: 0.73rem;
+}
+
+@media (max-width: 960px) {
+  .layout,
+  .grid,
+  .codeBlocks,
+  .resultStats,
+  .guideMeta {
+    grid-template-columns: 1fr;
+  }
+
+  .stepCard {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .stepToggle,
+  .autoTag {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+:global([data-theme="light"]) .copy,
+:global([data-theme="light"]) .feedback,
+:global([data-theme="light"]) .field span,
+:global([data-theme="light"]) .resultStats span,
+:global([data-theme="light"]) .sampleCard small,
+:global([data-theme="light"]) .qrCard small,
+:global([data-theme="light"]) .steps,
+:global([data-theme="light"]) .codeCard span,
+:global([data-theme="light"]) .progressMeta span,
+:global([data-theme="light"]) .stepBody small,
+:global([data-theme="light"]) .nextAction,
+:global([data-theme="light"]) .guideLead p,
+:global([data-theme="light"]) .guideFooter,
+:global([data-theme="light"]) .guideSteps,
+:global([data-theme="light"]) .guideMetaCard span {
+  color: rgba(15, 23, 42, 0.72);
+}
+
+:global([data-theme="light"]) .input,
+:global([data-theme="light"]) .codeCard,
+:global([data-theme="light"]) .sampleCard,
+:global([data-theme="light"]) .qrCard,
+:global([data-theme="light"]) .stepsCard,
+:global([data-theme="light"]) .stepCard,
+:global([data-theme="light"]) .guideMetaCard {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+:global([data-theme="light"]) .assistantCard {
+  background:
+    radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 36%),
+    rgba(255, 255, 255, 0.94);
+  border-color: rgba(13, 148, 136, 0.16);
+}
+
+:global([data-theme="light"]) .guideCard {
+  background:
+    radial-gradient(circle at top right, rgba(14, 165, 233, 0.1), transparent 34%),
+    rgba(255, 255, 255, 0.94);
+  border-color: rgba(2, 132, 199, 0.14);
+}
+
+:global([data-theme="light"]) .warning {
+  border-color: rgba(217, 119, 6, 0.28);
+  background: rgba(245, 158, 11, 0.12);
+  color: rgba(120, 53, 15, 0.94);
+}
+
+:global([data-theme="light"]) .result {
+  border-color: rgba(13, 148, 136, 0.24);
+  background: rgba(20, 184, 166, 0.08);
+  color: #0f172a;
+}
+
+:global([data-theme="light"]) .secondaryButton {
+  color: rgba(8, 47, 73, 0.96);
+}
+
+:global([data-theme="light"]) .ghostButton {
+  color: rgba(15, 23, 42, 0.9);
+}
+
+:global([data-theme="light"]) .stepStatus {
+  background: rgba(226, 232, 240, 0.86);
+  color: #0f172a;
+}
+
+:global([data-theme="light"]) .stepCardDone .stepStatus {
+  background: rgba(20, 184, 166, 0.12);
+  color: rgba(15, 118, 110, 0.94);
+}
+
+:global([data-theme="light"]) .stepToggle {
+  color: rgba(8, 47, 73, 0.96);
+}
+
+:global([data-theme="light"]) .autoTag {
+  color: rgba(15, 23, 42, 0.72);
+}
+
+:global([data-theme="light"]) .guideAction {
+  color: rgba(8, 47, 73, 0.96);
+}
+
+:global([data-theme="light"]) .guideTab {
+  color: rgba(15, 23, 42, 0.78);
+  background: rgba(255, 255, 255, 0.88);
+}

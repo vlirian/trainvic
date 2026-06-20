@@ -1,142 +1,1344 @@
 .page {
-  --background: #fafafa;
-  --foreground: #fff;
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at top left,
+      color-mix(in srgb, var(--brand-1) 30%, transparent),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at top right,
+      color-mix(in srgb, var(--brand-2) 24%, transparent),
+      transparent 36%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--brand-page-bg) 88%, #000 12%) 0%,
+      var(--brand-page-bg) 52%,
+      color-mix(in srgb, var(--brand-page-bg) 84%, #000 16%) 100%
+    );
+  color: var(--foreground);
+}
 
-  --text-primary: #000;
-  --text-secondary: #666;
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: var(--brand-watermark-image, url("/loveleo.png"));
+  background-repeat: no-repeat;
+  background-position: center 18%;
+  background-size: min(60vw, 560px);
+  opacity: var(--brand-watermark-opacity, 0.11);
+  filter: saturate(0.9) contrast(1.02);
+}
 
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
+.page > * {
+  position: relative;
+  z-index: 1;
+}
 
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+.shell {
+  width: min(1280px, calc(100vw - 1.4rem));
+  margin: 0 auto;
+  padding: 0.5rem 0 1.4rem;
+}
+
+.sidebar,
+.statCard,
+.noteCard,
+.noteAccent,
+.section,
+.emptyState,
+.activityCard {
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  background: var(--surface-1);
+  backdrop-filter: blur(16px);
+}
+
+.dashboardLayout {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  gap: 0.72rem;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0.7rem;
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.75rem;
+  max-height: calc(100vh - 1.4rem);
+  overflow-y: auto;
+}
+
+.sidebarTop {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.brandIdentity {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
 }
 
-.main {
-  display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+.brandLogo {
+  width: 4rem;
+  height: 4rem;
+  display: block;
+  padding: 0.22rem;
+  border-radius: 16px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.18),
+    inset 0 0 0 1px rgba(15, 23, 42, 0.06);
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
+.sidebarTop h1 {
+  font-size: 1.08rem;
+  line-height: 1.14;
 }
 
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
+.sidebarCopy {
+  color: var(--muted-text);
+  line-height: 1.46;
+  font-size: 0.8rem;
 }
 
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
+.sidebarTabs {
+  display: grid;
+  gap: 0.45rem;
 }
 
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
-}
-
-.ctas a {
-  display: flex;
-  justify-content: center;
+.sidebarTab,
+.sidebarTabActive {
+  display: inline-flex;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.42rem 0.58rem;
   border: 1px solid transparent;
-  transition: 0.2s;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: color-mix(in srgb, var(--foreground) 86%, transparent);
+  font: inherit;
+  text-decoration: none;
   cursor: pointer;
+  background: var(--surface-3);
+}
+
+.tabIcon {
+  font-size: 0.82rem;
+  opacity: 0.9;
+}
+
+.sidebarTab:hover {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+.sidebarTabActive {
+  color: white;
+  border-color: rgba(16, 185, 129, 0.5);
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.58), rgba(194, 65, 12, 0.5));
+}
+
+.sidebarStats {
+  margin-top: auto;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.sidebarMetric {
+  padding: 0.56rem 0.62rem;
+  border-radius: 12px;
+  background: var(--surface-3);
+  border: 1px solid var(--border-soft);
+  display: grid;
+  gap: 0.2rem;
+}
+
+.sidebarMetric span {
+  color: color-mix(in srgb, var(--foreground) 66%, transparent);
+  font-size: 0.78rem;
+}
+
+.sidebarMetric strong {
+  font-size: 0.96rem;
+}
+
+.mainPane {
+  min-width: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.compactHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding: 0.6rem 0.72rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.activeTabHint {
+  font-size: 0.76rem;
+  color: var(--muted-text);
+}
+
+.pendingDot {
+  color: color-mix(in srgb, var(--brand-2) 80%, var(--foreground));
+  font-weight: 600;
+}
+
+.activeTabHint strong {
+  color: color-mix(in srgb, var(--foreground) 96%, transparent);
+}
+
+.themeToggle {
+  border: 1px solid color-mix(in srgb, var(--brand-1) 54%, transparent);
+  border-radius: 999px;
+  padding: 0.3rem 0.62rem;
+  font-size: 0.74rem;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--brand-1) 78%, transparent),
+    color-mix(in srgb, var(--brand-2) 72%, transparent)
+  );
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.2);
+}
+
+.tabContent {
+  display: grid;
+  gap: 0.82rem;
+  animation: tabFadeIn 180ms ease;
+}
+
+.tabContentPending {
+  opacity: 0.82;
+  transform: translateY(1px);
+}
+
+.mobileDock {
+  display: none;
+}
+
+.mobileTab,
+.mobileTabActive {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.36rem 0.62rem;
+  font-size: 0.78rem;
+  background: var(--surface-3);
+  color: color-mix(in srgb, var(--foreground) 90%, transparent);
+  white-space: nowrap;
+}
+
+.mobileTabActive {
+  background: linear-gradient(135deg, #0f766e, #ea580c);
+  color: #fff;
+}
+
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabContent {
+    animation: none;
+  }
+
+  .sidebarTab:hover {
+    transform: none;
+  }
+}
+
+.syncGrid,
+.statsRow,
+.noteGrid,
+.activityGrid,
+.focusGrid {
+  display: grid;
+  gap: 0.82rem;
+}
+
+.syncGrid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.statsRow {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.focusGrid {
+  grid-template-columns: 1fr 1fr 0.9fr;
+}
+
+.premiumQuickBar {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 0.82rem;
+}
+
+.coachCard {
+  display: grid;
+  gap: 0.58rem;
+  padding: 0.9rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at top right, rgba(34, 211, 238, 0.16), transparent 34%),
+    var(--surface-2);
+}
+
+.coachCard h3 {
+  font-size: 0.98rem;
+}
+
+.coachCard p {
+  color: rgba(226, 232, 240, 0.78);
+  line-height: 1.5;
+}
+
+.coachMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.coachMeta span {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(34, 211, 238, 0.34);
+  background: rgba(14, 116, 144, 0.22);
+  border-radius: 999px;
+  padding: 0.2rem 0.46rem;
+  font-size: 0.72rem;
+  color: #a5f3fc;
+}
+
+.quickActions {
+  display: grid;
+  gap: 0.52rem;
+  align-content: start;
+}
+
+.quickActionButton {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+  color: color-mix(in srgb, var(--foreground) 94%, transparent);
+  padding: 0.52rem 0.62rem;
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 620;
+  cursor: pointer;
+  transition:
+    transform 130ms ease,
+    border-color 130ms ease,
+    background-color 130ms ease;
+}
+
+.quickActionButton:hover {
+  transform: translateY(-1px);
+  border-color: rgba(34, 211, 238, 0.42);
+  background: rgba(14, 116, 144, 0.22);
+}
+
+.levelPanel {
+  display: grid;
+}
+
+.levelCard {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.86rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at top right, rgba(250, 204, 21, 0.14), transparent 38%),
+    var(--surface-2);
+}
+
+.levelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.levelHeader h3 {
+  font-size: 0.96rem;
+}
+
+.levelHeader strong {
+  font-size: 0.92rem;
+  color: #fde68a;
+}
+
+.levelTrack {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+}
+
+.levelFill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f59e0b, #eab308);
+  transition: width 220ms ease;
+}
+
+.levelHint {
+  font-size: 0.76rem;
+  color: rgba(226, 232, 240, 0.72);
+}
+
+.statCard {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.95rem;
+}
+
+.statCard span {
+  color: rgba(226, 232, 240, 0.72);
+}
+
+.cardTopLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.iconDot {
+  width: 1.2rem;
+  height: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-style: normal;
+  background: rgba(14, 165, 233, 0.18);
+  color: #7dd3fc;
+}
+
+.statCard strong {
+  font-size: 1.34rem;
+}
+
+.statCard p {
+  color: rgba(226, 232, 240, 0.64);
+  line-height: 1.5;
+}
+
+.noteGrid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.noteCard,
+.noteAccent {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.95rem;
+}
+
+.noteCard h2,
+.noteAccent h2,
+.sectionHeader h2 {
+  font-size: 1.06rem;
+}
+
+.noteCard p,
+.noteAccent p,
+.emptyState p {
+  color: rgba(226, 232, 240, 0.72);
+  line-height: 1.58;
+}
+
+.premiumList {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.premiumList p {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.premiumList span {
+  width: 1.35rem;
+  text-align: center;
+}
+
+.noteAccent {
+  background:
+    radial-gradient(circle at top right, rgba(249, 115, 22, 0.2), transparent 42%),
+    rgba(7, 13, 22, 0.84);
+}
+
+.todayCard,
+.weeklyCard {
+  display: grid;
+  gap: 0.8rem;
+  padding: 0.95rem;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 18px;
+  background: rgba(7, 13, 22, 0.8);
+}
+
+.goalCard {
+  display: grid;
+  gap: 0.8rem;
+  padding: 0.95rem;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 18px;
+  background: rgba(7, 13, 22, 0.8);
+}
+
+.goalCard h3 {
+  font-size: 1.12rem;
+}
+
+.goalChartWrap {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin-inline: auto;
+}
+
+.goalChart {
+  width: 150px;
+  height: 150px;
+  transform: rotate(-90deg);
+}
+
+.goalTrack {
+  fill: transparent;
+  stroke: rgba(148, 163, 184, 0.25);
+  stroke-width: 10;
+}
+
+.goalProgress {
+  fill: transparent;
+  stroke: #22d3ee;
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 240ms ease;
+}
+
+.goalCenter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.goalCenter strong {
+  font-size: 1.02rem;
+}
+
+.goalCenter span {
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 0.84rem;
+}
+
+.goalText {
+  color: rgba(226, 232, 240, 0.8);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.todayCard h3 {
+  font-size: 1.12rem;
+}
+
+.todayList {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.todayList p {
+  display: flex;
+  gap: 0.5rem;
+  color: rgba(226, 232, 240, 0.86);
+}
+
+.todayList span {
+  color: #2dd4bf;
+}
+
+.weeklyList {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.weeklyItem {
+  display: grid;
+  gap: 0.38rem;
+  padding: 0.75rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.weeklyHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.weeklyHead span,
+.weeklyEmpty {
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 0.86rem;
+}
+
+.weeklyDescription {
+  color: rgba(226, 232, 240, 0.78);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.progressTrack {
+  overflow: hidden;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #0f766e, #0ea5e9);
+}
+
+.section {
+  margin: 0;
+  padding: 0.75rem;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.sectionTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.dateRangeTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.eyebrow {
+  color: #99f6e4;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.filterButton,
+.filterActive {
+  padding: 0.48rem 0.72rem;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.filterButton {
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(248, 250, 252, 0.86);
+}
+
+.filterActive {
+  background: linear-gradient(135deg, #0f766e, #ea580c);
+  color: white;
+}
+
+.searchInput {
+  width: min(290px, 100%);
+  padding: 0.42rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--border-soft) 76%, transparent);
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--foreground);
+}
+
+.activitySortSelect {
+  min-width: 190px;
+  height: 34px;
+  border: 1px solid color-mix(in srgb, var(--border-soft) 76%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+  color: var(--foreground);
+  padding: 0.38rem 0.56rem;
+  font: inherit;
+}
+
+.dateInput {
+  min-width: 170px;
+  height: 34px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid color-mix(in srgb, var(--border-soft) 76%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+  color: var(--foreground);
+  padding: 0.38rem 0.56rem;
+  line-height: 1;
+  font: inherit;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    background 140ms ease;
+}
+
+.dateInput:hover {
+  border-color: rgba(45, 212, 191, 0.45);
+  background: rgba(15, 23, 42, 1);
+}
+
+.dateInput:focus-visible {
+  outline: 0;
+  border-color: rgba(45, 212, 191, 0.7);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
+}
+
+.dateInput::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: invert(1) opacity(0.82);
+}
+
+.secondaryAction,
+.ghostAction {
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 12px;
+  padding: 0.36rem 0.66rem;
+  font: inherit;
+  font-weight: 650;
+  font-size: 0.78rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform 140ms ease,
+    opacity 140ms ease;
+}
+
+.secondaryAction {
+  background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.24);
+}
+
+.ghostAction {
+  background: color-mix(in srgb, var(--surface-2) 85%, transparent);
+  color: color-mix(in srgb, var(--foreground) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border-soft) 72%, transparent);
+}
+
+.secondaryAction:hover,
+.ghostAction:hover {
+  transform: translateY(-1px);
+}
+
+.secondaryAction:disabled,
+.ghostAction:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.helperText {
+  color: var(--muted-text);
+  font-size: 0.82rem;
+}
+
+.panelSkeleton {
+  display: grid;
+  gap: 0.56rem;
+  padding: 0.88rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.panelSkeletonHead,
+.panelSkeletonRow {
+  border-radius: 10px;
+  background:
+    linear-gradient(
+      110deg,
+      rgba(148, 163, 184, 0.12) 8%,
+      rgba(148, 163, 184, 0.22) 18%,
+      rgba(148, 163, 184, 0.12) 33%
+    ),
+    rgba(255, 255, 255, 0.04);
+  background-size: 220% 100%;
+  animation: panelShimmer 1.2s ease-in-out infinite;
+}
+
+.panelSkeletonHead {
+  height: 20px;
+  width: min(260px, 68%);
+}
+
+.panelSkeletonRow {
+  height: 14px;
+}
+
+.panelSkeletonRowShort {
+  width: min(520px, 82%);
+}
+
+@keyframes panelShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -20% 0;
+  }
+}
+
+.deleteButton,
+.deleteButtonCompact {
   width: fit-content;
-  font-weight: 500;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.5rem 0.78rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--danger-1), var(--danger-2));
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.deleteButtonCompact {
+  padding: 0.38rem 0.62rem;
+  font-size: 0.78rem;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.activityGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
+.activitiesTableWrap {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: min(68vh, 760px);
+  min-height: 180px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.activitiesTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 840px;
+  font-size: 0.88rem;
+}
+
+.activitiesTable thead th {
+  text-align: left;
+  padding: 0.56rem 0.66rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(148, 163, 184, 0.14);
+}
+
+.activitiesTable tbody td {
+  padding: 0.62rem 0.66rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  vertical-align: middle;
+  line-height: 1.3;
+}
+
+.activitiesTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.activitiesTable tbody tr:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.tableSortButton {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.activityTitleCell {
+  min-width: 230px;
+}
+
+.activityTitleCell small {
+  display: block;
+  margin-top: 0.1rem;
+  color: rgba(226, 232, 240, 0.68);
+  font-size: 0.72rem;
+}
+
+.activityTitleLink {
+  color: #38bdf8;
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+
+.tableActions {
+  display: flex;
+  align-items: center;
+  gap: 0.34rem;
+  justify-content: flex-end;
+}
+
+.tableActionLink {
+  border: 0;
+  background: transparent;
+  color: #38bdf8;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.activityCard {
+  display: grid;
+  gap: 0.8rem;
+  padding: 0.95rem;
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.activityCardCompact {
+  gap: 0.58rem;
+  padding: 0.78rem;
+}
+
+.activityCardCompact .activityTitleRow h3 {
+  font-size: 1.02rem;
+}
+
+.activityCardCompact .metricStrip {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.activityCardCompact .metricStrip div {
+  padding: 0.55rem;
+  border-radius: 12px;
+}
+
+.activityCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(16, 185, 129, 0.42);
+  background: rgba(11, 18, 31, 0.96);
+}
+
+.cardActions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.planSendButton {
+  width: fit-content;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.5rem 0.78rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+}
+
+.activityMeta,
+.activityTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sportBadge,
+.formatLabel {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.34rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sportBadge {
+  background: rgba(15, 118, 110, 0.18);
+  color: #99f6e4;
+}
+
+.formatLabel {
+  background: rgba(249, 115, 22, 0.14);
+  color: #fdba74;
+}
+
+.timestamp {
+  color: rgba(226, 232, 240, 0.64);
+  font-size: 0.88rem;
+}
+
+.activityTitleRow h3 {
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.metricStrip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.metricStrip div {
+  display: grid;
+  gap: 0.34rem;
+  padding: 0.68rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.metricStrip span {
+  color: rgba(226, 232, 240, 0.68);
+  font-size: 0.8rem;
+}
+
+.metricStrip strong {
+  font-size: 0.95rem;
+}
+
+.routeMapCard {
+  position: relative;
+  min-height: 220px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.routeMapImage {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.9) contrast(1.02);
+}
+
+.routeMapShade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 14% 85%, rgba(20, 184, 166, 0.16), transparent 34%),
+    radial-gradient(circle at 85% 15%, rgba(249, 115, 22, 0.2), transparent 30%);
+}
+
+.emptyState {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.4rem;
+}
+
+.moreActions {
+  margin-top: 0.72rem;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 1080px) {
+  .dashboardLayout,
+  .syncGrid,
+  .statsRow,
+  .noteGrid,
+  .activityGrid,
+  .focusGrid,
+  .premiumQuickBar {
+    grid-template-columns: 1fr;
   }
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
+  .sidebar {
+    position: static;
+    max-height: none;
+  }
+
+  .sidebarStats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
+@media (max-width: 780px) {
+  .shell {
+    width: min(100vw - 1rem, 100%);
+    padding-bottom: 6rem;
   }
 
-  .intro {
-    gap: 16px;
+  .sectionHeader,
+  .activityMeta,
+  .activityTitleRow {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
+  .compactHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .metricStrip {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .routeMapCard,
+  .routeMapImage {
+    min-height: 180px;
+    height: 180px;
+  }
+
+  .dashboardLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .mobileDock {
+    position: fixed;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.6rem;
+    z-index: 30;
+    display: flex;
+    gap: 0.45rem;
+    overflow-x: auto;
+    padding: 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--border-soft) 76%, transparent);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--surface-2) 94%, transparent);
+    backdrop-filter: blur(14px);
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
+:global([data-theme="light"]) .page {
+  background:
+    radial-gradient(circle at top left, rgba(244, 114, 182, 0.16), transparent 30%),
+    radial-gradient(circle at top right, rgba(251, 113, 133, 0.12), transparent 36%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--brand-page-bg) 97%, #fff 3%) 0%,
+      var(--brand-page-bg) 58%,
+      color-mix(in srgb, var(--brand-page-bg) 94%, #fff 6%) 100%
+    );
+}
 
-  .page {
-    --background: #000;
-    --foreground: #000;
+:global([data-theme="light"]) .page::before {
+  opacity: 0.08;
+  filter: saturate(0.85) contrast(1.02);
+}
 
-    --text-primary: #ededed;
-    --text-secondary: #999;
+:global([data-theme="light"]) .sidebarTab:hover {
+  border-color: rgba(14, 116, 144, 0.42);
+  background: rgba(15, 23, 42, 0.06);
+}
 
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
-  }
+:global([data-theme="light"]) .sidebarTabActive {
+  border-color: rgba(37, 99, 235, 0.5);
+  background: linear-gradient(135deg, rgba(14, 116, 144, 0.82), rgba(37, 99, 235, 0.78));
+}
+
+:global([data-theme="light"]) .noteAccent,
+:global([data-theme="light"]) .todayCard,
+:global([data-theme="light"]) .weeklyCard,
+:global([data-theme="light"]) .goalCard,
+:global([data-theme="light"]) .coachCard {
+  border-color: rgba(15, 23, 42, 0.12);
+  background:
+    radial-gradient(circle at top right, rgba(14, 165, 233, 0.08), transparent 45%),
+    rgba(255, 255, 255, 0.94);
+}
+
+:global([data-theme="light"]) .coachCard p {
+  color: rgba(15, 23, 42, 0.76);
+}
+
+:global([data-theme="light"]) .coachMeta span {
+  border-color: rgba(2, 132, 199, 0.32);
+  background: rgba(14, 165, 233, 0.12);
+  color: rgba(8, 47, 73, 0.94);
+}
+
+:global([data-theme="light"]) .quickActionButton {
+  border-color: rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.9);
+  color: rgba(15, 23, 42, 0.94);
+}
+
+:global([data-theme="light"]) .levelCard {
+  border-color: rgba(15, 23, 42, 0.12);
+  background:
+    radial-gradient(circle at top right, rgba(250, 204, 21, 0.14), transparent 42%),
+    rgba(255, 255, 255, 0.94);
+}
+
+:global([data-theme="light"]) .levelHint {
+  color: rgba(15, 23, 42, 0.68);
+}
+
+:global([data-theme="light"]) .sidebar,
+:global([data-theme="light"]) .statCard,
+:global([data-theme="light"]) .noteCard,
+:global([data-theme="light"]) .noteAccent,
+:global([data-theme="light"]) .section,
+:global([data-theme="light"]) .activityCard,
+:global([data-theme="light"]) .emptyState,
+:global([data-theme="light"]) .todayCard,
+:global([data-theme="light"]) .weeklyCard,
+:global([data-theme="light"]) .goalCard,
+:global([data-theme="light"]) .compactHeader {
+  color: #0f172a;
+}
+
+:global([data-theme="light"]) .statCard span,
+:global([data-theme="light"]) .statCard p,
+:global([data-theme="light"]) .noteCard p,
+:global([data-theme="light"]) .sidebarCopy,
+:global([data-theme="light"]) .activeTabHint,
+:global([data-theme="light"]) .sidebarMetric span,
+:global([data-theme="light"]) .weeklyHead span,
+:global([data-theme="light"]) .weeklyDescription,
+:global([data-theme="light"]) .weeklyEmpty,
+:global([data-theme="light"]) .todayList p,
+:global([data-theme="light"]) .activityTitleRow p,
+:global([data-theme="light"]) .activityMeta p,
+:global([data-theme="light"]) .goalCenter span,
+:global([data-theme="light"]) .goalText,
+:global([data-theme="light"]) .helperText {
+  color: rgba(15, 23, 42, 0.7);
+}
+
+:global([data-theme="light"]) .searchInput,
+:global([data-theme="light"]) .dateInput {
+  border-color: rgba(15, 23, 42, 0.18);
+  background: rgba(255, 255, 255, 0.94);
+}
+
+:global([data-theme="light"]) .panelSkeletonHead,
+:global([data-theme="light"]) .panelSkeletonRow {
+  background:
+    linear-gradient(
+      110deg,
+      rgba(148, 163, 184, 0.22) 8%,
+      rgba(148, 163, 184, 0.32) 18%,
+      rgba(148, 163, 184, 0.2) 33%
+    ),
+    rgba(15, 23, 42, 0.05);
+}
+
+:global([data-theme="light"]) .activitiesTableWrap {
+  border-color: rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.94);
+}
+
+:global([data-theme="light"]) .activitiesTable thead th {
+  border-bottom-color: rgba(15, 23, 42, 0.14);
+  background: rgba(15, 23, 42, 0.08);
+}
+
+:global([data-theme="light"]) .activitiesTable tbody td {
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+:global([data-theme="light"]) .activitiesTable tbody tr:hover {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+:global([data-theme="light"]) .activityTitleCell small {
+  color: rgba(15, 23, 42, 0.62);
+}
+
+:global([data-theme="light"]) .metricStrip div,
+:global([data-theme="light"]) .weeklyItem {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+:global([data-theme="light"]) .sportBadge {
+  background: rgba(14, 116, 144, 0.16);
+  color: #0e7490;
+}
+
+:global([data-theme="light"]) .formatLabel {
+  background: rgba(249, 115, 22, 0.14);
+  color: #c2410c;
+}
+
+:global([data-theme="light"]) .dateInput::-webkit-calendar-picker-indicator {
+  filter: none;
 }

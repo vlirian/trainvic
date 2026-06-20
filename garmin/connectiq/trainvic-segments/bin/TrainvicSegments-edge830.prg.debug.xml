@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<debugInfo>
+    <manifest filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/manifest.xml"/>
+    <pcToLineNum>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/bin/gen/006-B3122-00/source/Rez.mcgen" id="1" lineNum="7" parent="globals/Rez" pc="268435460" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="2" lineNum="19" parent="globals/Trainvic/TrainvicSegmentsApp" pc="268435484" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="3" lineNum="29" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435503" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="3" lineNum="30" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435521" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="4" lineNum="24" parent="globals/Trainvic/TrainvicSegmentsApp" pc="268435536" symbol="getInitialView"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="4" lineNum="25" parent="globals/Trainvic/TrainvicSegmentsApp" pc="268435538" symbol="getInitialView"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="5" lineNum="20" parent="globals/Trainvic/TrainvicSegmentsApp" pc="268435575" symbol="initialize"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="5" lineNum="21" parent="globals/Trainvic/TrainvicSegmentsApp" pc="268435577" symbol="initialize"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="6" lineNum="163" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435596" symbol="findNearestStart"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="6" lineNum="164" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435600" symbol="findNearestStart"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="6" lineNum="165" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435603" symbol="findNearestStart"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="6" lineNum="167" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435610" symbol="findNearestStart"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="6" lineNum="168" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435640" symbol="findNearestStart"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="6" lineNum="169" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435653" symbol="findNearestStart"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="6" lineNum="170" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435663" symbol="findNearestStart"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="6" lineNum="176" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435714" symbol="findNearestStart"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="6" lineNum="177" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435722" symbol="findNearestStart"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="6" lineNum="178" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435726" symbol="findNearestStart"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="6" lineNum="182" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435746" symbol="findNearestStart"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="6" lineNum="183" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435752" symbol="findNearestStart"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="6" lineNum="186" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435757" symbol="findNearestStart"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="7" lineNum="40" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435784" symbol="onShow"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="7" lineNum="41" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435786" symbol="onShow"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="7" lineNum="42" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435798" symbol="onShow"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="7" lineNum="43" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435832" symbol="onShow"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="8" lineNum="52" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435874" symbol="refreshSegments"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="8" lineNum="53" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435878" symbol="refreshSegments"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="8" lineNum="54" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435885" symbol="refreshSegments"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="8" lineNum="55" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435913" symbol="refreshSegments"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="8" lineNum="58" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435932" symbol="refreshSegments"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="8" lineNum="61" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435953" symbol="refreshSegments"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="64" parent="globals/Trainvic/TrainvicSegmentsField" pc="268435996" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="68" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436000" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="69" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436028" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="70" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436041" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="73" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436045" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="74" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436049" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="75" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436059" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="76" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436074" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="77" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436087" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="80" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436091" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="81" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436105" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="82" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436129" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="83" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436136" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="84" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436151" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="86" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436157" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="87" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436167" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="88" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436177" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="89" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436207" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="91" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436213" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="9" lineNum="94" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436246" symbol="onSegmentsResponse"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="10" lineNum="189" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436292" symbol="haversineMeters"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="10" lineNum="190" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436296" symbol="haversineMeters"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="10" lineNum="191" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436303" symbol="haversineMeters"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="10" lineNum="192" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436316" symbol="haversineMeters"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="10" lineNum="193" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436329" symbol="haversineMeters"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="10" lineNum="199" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436474" symbol="haversineMeters"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="10" lineNum="200" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436537" symbol="haversineMeters"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="11" lineNum="35" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436543" symbol="initialize"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="11" lineNum="36" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436545" symbol="initialize"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="11" lineNum="37" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436563" symbol="initialize"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="12" lineNum="46" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436596" symbol="onHide"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="12" lineNum="47" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436598" symbol="onHide"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="12" lineNum="48" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436611" symbol="onHide"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="13" lineNum="155" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436633" symbol="drawScreen"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="13" lineNum="156" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436637" symbol="drawScreen"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="13" lineNum="157" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436650" symbol="drawScreen"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="13" lineNum="158" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436672" symbol="drawScreen"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="13" lineNum="159" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436709" symbol="drawScreen"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="13" lineNum="160" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436746" symbol="drawScreen"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="14" lineNum="203" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436784" symbol="formatSeconds"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="14" lineNum="204" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436788" symbol="formatSeconds"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="14" lineNum="205" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436794" symbol="formatSeconds"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="14" lineNum="207" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436803" symbol="formatSeconds"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="14" lineNum="208" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436816" symbol="formatSeconds"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="14" lineNum="209" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436827" symbol="formatSeconds"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="14" lineNum="211" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436836" symbol="formatSeconds"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="14" lineNum="212" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436849" symbol="formatSeconds"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="14" lineNum="213" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436859" symbol="formatSeconds"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="14" lineNum="214" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436869" symbol="formatSeconds"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="97" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436909" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="98" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436913" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="100" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436925" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="101" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436942" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="102" parent="globals/Trainvic/TrainvicSegmentsField" pc="268436960" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="103" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437008" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="106" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437012" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="107" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437031" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="108" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437041" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="110" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437051" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="111" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437077" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="112" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437128" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="115" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437132" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="116" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437149" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="117" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437155" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="118" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437206" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="121" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437210" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="122" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437220" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="123" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437230" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="125" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437240" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="126" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437257" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="127" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437267" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="130" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437274" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="131" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437281" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="132" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437291" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="138" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437342" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="139" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437353" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="140" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437362" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="141" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437391" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="144" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437395" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="145" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437405" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="146" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437426" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="147" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437497" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="150" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437501" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="151" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437511" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-segments/source/TrainvicSegmentsApp.mc" id="15" lineNum="152" parent="globals/Trainvic/TrainvicSegmentsField" pc="268437541" symbol="onUpdate"/>
+    </pcToLineNum>
+    <symbolTable>
+        <entry id="8388639" module="true" symbol="Graphics"/>
+        <entry id="8" object="true" symbol="TrainvicSegmentsField"/>
+        <entry id="8388632" method="true" symbol="&lt;init&gt;"/>
+        <entry field="true" id="9" symbol="_activeSegment"/>
+        <entry id="7" object="true" symbol="TrainvicSegmentsApp"/>
+        <entry field="true" id="10" symbol="_refreshTimer"/>
+        <entry field="true" id="8388611" module="true" symbol="Toybox"/>
+        <entry field="true" id="11" symbol="_segments"/>
+        <entry id="6" module="true" symbol="Trainvic"/>
+        <entry field="true" id="20" symbol="AppName"/>
+        <entry id="4" module="true" symbol="globals/Rez/Strings"/>
+        <entry id="8388648" module="true" symbol="WatchUi"/>
+        <entry id="2" module="true" symbol="globals/Rez"/>
+        <entry id="8389124" method="true" symbol="onUpdate"/>
+        <entry id="18" method="true" symbol="refreshSegments"/>
+        <entry id="5" module="true" symbol="globals/Trainvic"/>
+        <entry id="8388771" module="true" object="true" symbol="Drawables"/>
+        <entry id="15" method="true" symbol="formatSeconds"/>
+        <entry id="16" method="true" symbol="haversineMeters"/>
+        <entry id="14" method="true" symbol="findNearestStart"/>
+        <entry id="17" method="true" symbol="onSegmentsResponse"/>
+        <entry field="true" id="22" symbol="NoSegment"/>
+        <entry id="8388637" module="true" symbol="Communications"/>
+        <entry id="3" module="true" symbol="globals/Rez/Drawables"/>
+        <entry id="8389844" symbol="responseType"/>
+        <entry field="true" id="23" symbol="SegmentLive"/>
+        <entry id="8388644" module="true" symbol="System"/>
+        <entry id="8388769" module="true" object="true" symbol="Rez"/>
+        <entry field="true" id="24" symbol="SegmentNear"/>
+        <entry field="true" id="12" symbol="_status"/>
+        <entry id="8388640" module="true" symbol="Lang"/>
+        <entry field="true" id="19" symbol="LauncherIcon"/>
+        <entry id="8388610" symbol="statics"/>
+        <entry id="8389123" method="true" symbol="onShow"/>
+        <entry id="8389350" module="true" symbol="globals"/>
+        <entry id="8388770" module="true" object="true" symbol="Strings"/>
+        <entry id="8389953" module="true" symbol="PersistedContent"/>
+        <entry id="8388702" method="true" symbol="initialize"/>
+        <entry id="8388641" module="true" symbol="Math"/>
+        <entry id="8389280" method="true" symbol="getInitialView"/>
+        <entry id="8388646" module="true" object="true" symbol="Timer"/>
+        <entry id="13" method="true" symbol="drawScreen"/>
+        <entry id="8388642" module="true" symbol="Position"/>
+        <entry field="true" id="21" symbol="Loading"/>
+        <entry id="8389125" method="true" symbol="onHide"/>
+        <entry id="8388635" module="true" symbol="Application"/>
+    </symbolTable>
+    <localVars>
+        <entry arg="true" endPc="268435783" name="lat" stackId="1" startPc="268435596"/>
+        <entry arg="true" endPc="268435783" name="lon" stackId="2" startPc="268435596"/>
+        <entry endPc="268435783" name="nearestSegment" stackId="3" startPc="268435600"/>
+        <entry endPc="268435783" name="nearestDistance" stackId="4" startPc="268435600"/>
+        <entry endPc="268435745" name="i" stackId="5" startPc="268435640"/>
+        <entry endPc="268435732" name="segment" stackId="6" startPc="268435640"/>
+        <entry endPc="268435732" name="startPoint" stackId="7" startPc="268435640"/>
+        <entry endPc="268435732" name="distance" stackId="8" startPc="268435640"/>
+        <entry endPc="268435994" name="url" stackId="1" startPc="268435878"/>
+        <entry endPc="268435994" name="options" stackId="2" startPc="268435878"/>
+        <entry arg="true" endPc="268436291" name="statusCode" stackId="1" startPc="268435996"/>
+        <entry arg="true" endPc="268436291" name="payload" stackId="2" startPc="268435996"/>
+        <entry endPc="268436290" name="data" stackId="3" startPc="268436000"/>
+        <entry endPc="268436290" name="segmentsRaw" stackId="4" startPc="268436000"/>
+        <entry endPc="268436245" name="i" stackId="5" startPc="268436129"/>
+        <entry endPc="268436232" name="item" stackId="6" startPc="268436129"/>
+        <entry endPc="268436232" name="start" stackId="7" startPc="268436129"/>
+        <entry endPc="268436232" name="ending" stackId="8" startPc="268436129"/>
+        <entry arg="true" endPc="268436542" name="lat1" stackId="1" startPc="268436292"/>
+        <entry arg="true" endPc="268436542" name="lon1" stackId="2" startPc="268436292"/>
+        <entry arg="true" endPc="268436542" name="lat2" stackId="3" startPc="268436292"/>
+        <entry arg="true" endPc="268436542" name="lon2" stackId="4" startPc="268436292"/>
+        <entry endPc="268436542" name="r" stackId="5" startPc="268436296"/>
+        <entry endPc="268436542" name="dLat" stackId="6" startPc="268436296"/>
+        <entry endPc="268436542" name="dLon" stackId="7" startPc="268436296"/>
+        <entry endPc="268436542" name="a" stackId="8" startPc="268436296"/>
+        <entry endPc="268436542" name="c" stackId="9" startPc="268436296"/>
+        <entry arg="true" endPc="268436783" name="dc" stackId="1" startPc="268436633"/>
+        <entry arg="true" endPc="268436783" name="header" stackId="2" startPc="268436633"/>
+        <entry arg="true" endPc="268436783" name="title" stackId="3" startPc="268436633"/>
+        <entry arg="true" endPc="268436783" name="footer" stackId="4" startPc="268436633"/>
+        <entry endPc="268436782" name="w" stackId="5" startPc="268436637"/>
+        <entry arg="true" endPc="268436908" name="value" stackId="1" startPc="268436784"/>
+        <entry endPc="268436908" name="n" stackId="2" startPc="268436788"/>
+        <entry endPc="268436908" name="total" stackId="3" startPc="268436788"/>
+        <entry endPc="268436908" name="mins" stackId="4" startPc="268436788"/>
+        <entry endPc="268436908" name="secs" stackId="5" startPc="268436788"/>
+        <entry arg="true" endPc="268437583" name="dc" stackId="1" startPc="268436909"/>
+        <entry endPc="268437582" name="posInfo" stackId="2" startPc="268436913"/>
+        <entry endPc="268437582" name="coord" stackId="3" startPc="268436913"/>
+        <entry endPc="268437582" name="lat" stackId="4" startPc="268436913"/>
+        <entry endPc="268437582" name="lon" stackId="5" startPc="268436913"/>
+        <entry endPc="268437582" name="nearest" stackId="6" startPc="268436913"/>
+        <entry endPc="268437582" name="nearestSegment" stackId="7" startPc="268436913"/>
+        <entry endPc="268437582" name="startDistance" stackId="8" startPc="268436913"/>
+        <entry endPc="268437582" name="active" stackId="9" startPc="268436913"/>
+        <entry endPc="268437497" name="endPoint" stackId="10" startPc="268437281"/>
+        <entry endPc="268437497" name="endDistance" stackId="11" startPc="268437281"/>
+        <entry endPc="268437497" name="label" stackId="12" startPc="268437281"/>
+        <entry endPc="268437497" name="best" stackId="13" startPc="268437281"/>
+        <entry endPc="268437582" name="name" stackId="14" startPc="268436913"/>
+        <entry endPc="268437582" name="suffix" stackId="15" startPc="268436913"/>
+    </localVars>
+    <deviceInfo deviceVersion="8fc30743a4191ec19bcafa28e3ffcc2b5a958a17" partNumber="006-B3122-00"/>
+    <annotations>
+        <annotationEntry annotation="initialized" class="Drawables" module="globals/Rez" symbol="LauncherIcon"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="SegmentLive"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Loading"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="SegmentNear"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="AppName"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="NoSegment"/>
+    </annotations>
+    <dataEntryOffsetMappings>
+        <dataEntry label="globals" offset="63" parentId="" symbolId="globals" type="module"/>
+        <dataEntry label="globals/Trainvic" offset="118" parentId="globals" symbolId="Trainvic" type="module"/>
+        <dataEntry label="globals/Rez" offset="165" parentId="globals" symbolId="Rez" type="module"/>
+        <dataEntry label="globals/Trainvic/TrainvicSegmentsApp" offset="212" parentId="Trainvic" symbolId="TrainvicSegmentsApp" type="class"/>
+        <dataEntry label="globals/Trainvic/TrainvicSegmentsField" offset="267" parentId="Trainvic" symbolId="TrainvicSegmentsField" type="class"/>
+        <dataEntry label="globals/Rez/Drawables" offset="418" parentId="Rez" symbolId="Drawables" type="module"/>
+        <dataEntry label="globals/Rez/Strings" offset="457" parentId="Rez" symbolId="Strings" type="module"/>
+    </dataEntryOffsetMappings>
+    <functions>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Trainvic">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435483" name="&lt;init&gt;" parent="Rez" startPc="268435460">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435502" name="&lt;init&gt;" parent="TrainvicSegmentsApp" startPc="268435484">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435535" name="&lt;init&gt;" parent="TrainvicSegmentsField" startPc="268435503">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Drawables">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Strings">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435574" name="getInitialView" parent="TrainvicSegmentsApp" startPc="268435536">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435595" name="initialize" parent="TrainvicSegmentsApp" startPc="268435575">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435783" name="findNearestStart" parent="TrainvicSegmentsField" startPc="268435596">
+            <param id="lat"/>
+            <param id="lon"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435873" name="onShow" parent="TrainvicSegmentsField" startPc="268435784">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435995" name="refreshSegments" parent="TrainvicSegmentsField" startPc="268435874">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436291" name="onSegmentsResponse" parent="TrainvicSegmentsField" startPc="268435996">
+            <param id="statusCode"/>
+            <param id="payload"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436542" name="haversineMeters" parent="TrainvicSegmentsField" startPc="268436292">
+            <param id="lat1"/>
+            <param id="lon1"/>
+            <param id="lat2"/>
+            <param id="lon2"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436595" name="initialize" parent="TrainvicSegmentsField" startPc="268436543">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436632" name="onHide" parent="TrainvicSegmentsField" startPc="268436596">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436783" name="drawScreen" parent="TrainvicSegmentsField" startPc="268436633">
+            <param id="dc"/>
+            <param id="header"/>
+            <param id="title"/>
+            <param id="footer"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436908" name="formatSeconds" parent="TrainvicSegmentsField" startPc="268436784">
+            <param id="value"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437583" name="onUpdate" parent="TrainvicSegmentsField" startPc="268436909">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+    </functions>
+</debugInfo>

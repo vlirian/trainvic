@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<debugInfo>
+    <manifest filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/manifest.xml"/>
+    <pcToLineNum>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/bin/gen/006-B4440-00/source/Rez.mcgen" id="1" lineNum="7" parent="globals/Rez" pc="268435460" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc" id="2" lineNum="5" parent="globals/TrainvicTest/TrainvicTestView" pc="268435480" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestApp.mc" id="3" lineNum="4" parent="globals/TrainvicTest/TrainvicTestApp" pc="268435492" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc" id="4" lineNum="6" parent="globals/TrainvicTest/TrainvicTestView" pc="268435504" symbol="initialize"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc" id="4" lineNum="7" parent="globals/TrainvicTest/TrainvicTestView" pc="268435506" symbol="initialize"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc" id="5" lineNum="10" parent="globals/TrainvicTest/TrainvicTestView" pc="268435519" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc" id="5" lineNum="11" parent="globals/TrainvicTest/TrainvicTestView" pc="268435522" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc" id="5" lineNum="12" parent="globals/TrainvicTest/TrainvicTestView" pc="268435538" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc" id="5" lineNum="14" parent="globals/TrainvicTest/TrainvicTestView" pc="268435546" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc" id="5" lineNum="15" parent="globals/TrainvicTest/TrainvicTestView" pc="268435555" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc" id="5" lineNum="16" parent="globals/TrainvicTest/TrainvicTestView" pc="268435564" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc" id="5" lineNum="17" parent="globals/TrainvicTest/TrainvicTestView" pc="268435596" symbol="onUpdate"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestApp.mc" id="6" lineNum="9" parent="globals/TrainvicTest/TrainvicTestApp" pc="268435629" symbol="getInitialView"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestApp.mc" id="6" lineNum="10" parent="globals/TrainvicTest/TrainvicTestApp" pc="268435631" symbol="getInitialView"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestApp.mc" id="7" lineNum="5" parent="globals/TrainvicTest/TrainvicTestApp" pc="268435657" symbol="initialize"/>
+        <entry filename="/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestApp.mc" id="7" lineNum="6" parent="globals/TrainvicTest/TrainvicTestApp" pc="268435659" symbol="initialize"/>
+    </pcToLineNum>
+    <symbolTable>
+        <entry id="8388639" module="true" symbol="Graphics"/>
+        <entry id="6" module="true" symbol="TrainvicTest"/>
+        <entry id="8388632" method="true" symbol="&lt;init&gt;"/>
+        <entry field="true" id="8388611" module="true" symbol="Toybox"/>
+        <entry field="true" id="10" symbol="AppName"/>
+        <entry id="4" module="true" symbol="globals/Rez/Strings"/>
+        <entry id="8388648" module="true" symbol="WatchUi"/>
+        <entry id="5" module="true" symbol="globals/TrainvicTest"/>
+        <entry id="2" module="true" symbol="globals/Rez"/>
+        <entry id="8389124" method="true" symbol="onUpdate"/>
+        <entry id="8388771" module="true" object="true" symbol="Drawables"/>
+        <entry id="3" module="true" symbol="globals/Rez/Drawables"/>
+        <entry id="8388769" module="true" object="true" symbol="Rez"/>
+        <entry id="8" object="true" symbol="TrainvicTestView"/>
+        <entry id="8388640" module="true" symbol="Lang"/>
+        <entry field="true" id="9" symbol="LauncherIcon"/>
+        <entry id="8388610" symbol="statics"/>
+        <entry id="8389350" module="true" symbol="globals"/>
+        <entry id="8388770" module="true" object="true" symbol="Strings"/>
+        <entry id="8388702" method="true" symbol="initialize"/>
+        <entry id="7" object="true" symbol="TrainvicTestApp"/>
+        <entry id="8389280" method="true" symbol="getInitialView"/>
+        <entry id="8388635" module="true" symbol="Application"/>
+    </symbolTable>
+    <localVars>
+        <entry arg="true" endPc="268435628" name="dc" stackId="1" startPc="268435519"/>
+        <entry endPc="268435627" name="w" stackId="2" startPc="268435522"/>
+        <entry endPc="268435627" name="h" stackId="3" startPc="268435522"/>
+    </localVars>
+    <deviceInfo deviceVersion="64e9a617e9472a32c43687e18cd12264b67a820e" partNumber="006-B4440-00"/>
+    <annotations>
+        <annotationEntry annotation="initialized" class="Drawables" module="globals/Rez" symbol="LauncherIcon"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="AppName"/>
+    </annotations>
+    <dataEntryOffsetMappings>
+        <dataEntry label="globals" offset="58" parentId="" symbolId="globals" type="module"/>
+        <dataEntry label="globals/TrainvicTest" offset="107" parentId="globals" symbolId="TrainvicTest" type="module"/>
+        <dataEntry label="globals/Rez" offset="151" parentId="globals" symbolId="Rez" type="module"/>
+        <dataEntry label="globals/TrainvicTest/TrainvicTestView" offset="195" parentId="TrainvicTest" symbolId="TrainvicTestView" type="class"/>
+        <dataEntry label="globals/TrainvicTest/TrainvicTestApp" offset="248" parentId="TrainvicTest" symbolId="TrainvicTestApp" type="class"/>
+        <dataEntry label="globals/Rez/Drawables" offset="301" parentId="Rez" symbolId="Drawables" type="module"/>
+        <dataEntry label="globals/Rez/Strings" offset="336" parentId="Rez" symbolId="Strings" type="module"/>
+    </dataEntryOffsetMappings>
+    <functions>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="TrainvicTest">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435479" name="&lt;init&gt;" parent="Rez" startPc="268435460">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435491" name="&lt;init&gt;" parent="TrainvicTestView" startPc="268435480">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435503" name="&lt;init&gt;" parent="TrainvicTestApp" startPc="268435492">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Drawables">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Strings">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435518" name="initialize" parent="TrainvicTestView" startPc="268435504">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435628" name="onUpdate" parent="TrainvicTestView" startPc="268435519">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435656" name="getInitialView" parent="TrainvicTestApp" startPc="268435629">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435671" name="initialize" parent="TrainvicTestApp" startPc="268435657">
+            <documentation/>
+        </functionEntry>
+    </functions>
+</debugInfo>

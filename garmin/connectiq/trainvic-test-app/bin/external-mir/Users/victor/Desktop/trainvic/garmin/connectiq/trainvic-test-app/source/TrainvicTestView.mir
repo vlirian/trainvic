@@ -1,0 +1,131 @@
+[ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc"; @line = 1; @symbol_usingdef<0> = [Toybox,1,6,12]; @symbol_usingdef<1> = [WatchUi,1,13,20]; ]
+using Toybox.WatchUi;
+[ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc"; @line = 2; @symbol_usingdef<0> = [Toybox,2,6,12]; @symbol_usingdef<1> = [Graphics,2,13,21]; ]
+using Toybox.Graphics;
+[ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc"; @line = 4; @symbol_moduledef = [TrainvicTest,4,7,19]; ]
+module TrainvicTest {
+    [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc"; @line = 4; ]
+    <init> {
+    }
+    [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc"; @line = 5; @symbol_classdef = [TrainvicTestView,5,8,24]; @symbol_extends<0> = [WatchUi,5,33,40]; @symbol_extends<1> = [View,5,41,45]; ]
+    class TrainvicTestView extends WatchUi.View {
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc"; @line = 5; ]
+        <init> {
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc"; @line = 5; ]
+        static
+        <init> {
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc"; @line = 6; @symbol_functiondef = [initialize,6,13,23]; ]
+        function initialize() as Void {
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_test_app_source_TrainvicTestView_mc_6_26_8_4_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc" 7 6 ]
+            symbol [ View %tmp.2 7 6 10 ];
+            %tmp.2 = getv ? :View;
+            symbol [ initialize %tmp.3 7 11 21 ];
+            %tmp.3 = getv function %tmp.2 :initialize;
+            invoke %tmp.2 %tmp.3();
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_test_app_source_TrainvicTestView_mc_6_26_8_4_stop:
+        }
+        [ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc"; @line = 10; @symbol_functiondef = [onUpdate,10,13,21]; @symbol_param<0> = [dc,10,22,24]; ]
+        function onUpdate(dc) {
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_test_app_source_TrainvicTestView_mc_10_26_18_4_start:
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc" 11 6 ]
+            %tmp.1 = lgetv %dc;
+            symbol [ dc %tmp.1 11 6 8 ];
+            symbol [ setColor %tmp.2 11 9 17 ];
+            %tmp.2 = getv function %tmp.1 :setColor;
+            symbol [ Graphics %tmp.3 11 18 26 ];
+            %tmp.3 = getm $.Toybox.Graphics;
+            symbol [ COLOR_WHITE %tmp.4 11 27 38 ];
+            %tmp.4 = getv %tmp.3 :COLOR_WHITE;
+            symbol [ Graphics %tmp.5 11 40 48 ];
+            %tmp.5 = getm $.Toybox.Graphics;
+            symbol [ COLOR_BLACK %tmp.6 11 49 60 ];
+            %tmp.6 = getv %tmp.5 :COLOR_BLACK;
+            invoke %tmp.1 %tmp.2(%tmp.4, %tmp.6);
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc" 12 6 ]
+            %tmp.7 = lgetv %dc;
+            symbol [ dc %tmp.7 12 6 8 ];
+            symbol [ clear %tmp.8 12 9 14 ];
+            %tmp.8 = getv function %tmp.7 :clear;
+            invoke %tmp.7 %tmp.8();
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc" 14 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_test_app_source_TrainvicTestView_mc_10_26_18_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_test_app_source_TrainvicTestView_mc_10_26_18_4_stop" ]
+            %w.1 = local;
+            symbol [ w %w.1 14 10 11 ];
+            %tmp.9 = lgetv %dc;
+            symbol [ dc %tmp.9 14 14 16 ];
+            symbol [ getWidth %tmp.10 14 17 25 ];
+            %tmp.10 = getv function %tmp.9 :getWidth;
+            %tmp.11 = invoke %tmp.9 %tmp.10();
+            lputv %w.1 %tmp.11;
+            symbol [ w %w.1 14 10 11 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc" 15 6 ]
+            [ "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_test_app_source_TrainvicTestView_mc_10_26_18_4_start" "_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_test_app_source_TrainvicTestView_mc_10_26_18_4_stop" ]
+            %h.2 = local;
+            symbol [ h %h.2 15 10 11 ];
+            %tmp.12 = lgetv %dc;
+            symbol [ dc %tmp.12 15 14 16 ];
+            symbol [ getHeight %tmp.13 15 17 26 ];
+            %tmp.13 = getv function %tmp.12 :getHeight;
+            %tmp.14 = invoke %tmp.12 %tmp.13();
+            lputv %h.2 %tmp.14;
+            symbol [ h %h.2 15 10 11 ];
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc" 16 6 ]
+            %tmp.15 = lgetv %dc;
+            symbol [ dc %tmp.15 16 6 8 ];
+            symbol [ drawText %tmp.16 16 9 17 ];
+            %tmp.16 = getv function %tmp.15 :drawText;
+            %tmp.17 = lgetv %w.1;
+            symbol [ w %tmp.17 16 18 19 ];
+            %tmp.18 = 2;
+            %tmp.19 = div %tmp.17 %tmp.18;
+            %tmp.20 = lgetv %h.2;
+            symbol [ h %tmp.20 16 25 26 ];
+            %tmp.21 = 2;
+            %tmp.22 = div %tmp.20 %tmp.21;
+            %tmp.23 = 20;
+            %tmp.24 = sub %tmp.22 %tmp.23;
+            symbol [ Graphics %tmp.25 16 37 45 ];
+            %tmp.25 = getm $.Toybox.Graphics;
+            symbol [ FONT_MEDIUM %tmp.26 16 46 57 ];
+            %tmp.26 = getv %tmp.25 :FONT_MEDIUM;
+            %tmp.27 = "TRAINVIC";
+            symbol [ Graphics %tmp.28 16 71 79 ];
+            %tmp.28 = getm $.Toybox.Graphics;
+            symbol [ TEXT_JUSTIFY_CENTER %tmp.29 16 80 99 ];
+            %tmp.29 = getv %tmp.28 :TEXT_JUSTIFY_CENTER;
+            invoke %tmp.15 %tmp.16(%tmp.19, %tmp.24, %tmp.26, %tmp.27, %tmp.29);
+[ "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc" 17 6 ]
+            %tmp.30 = lgetv %dc;
+            symbol [ dc %tmp.30 17 6 8 ];
+            symbol [ drawText %tmp.31 17 9 17 ];
+            %tmp.31 = getv function %tmp.30 :drawText;
+            %tmp.32 = lgetv %w.1;
+            symbol [ w %tmp.32 17 18 19 ];
+            %tmp.33 = 2;
+            %tmp.34 = div %tmp.32 %tmp.33;
+            %tmp.35 = lgetv %h.2;
+            symbol [ h %tmp.35 17 25 26 ];
+            %tmp.36 = 2;
+            %tmp.37 = div %tmp.35 %tmp.36;
+            %tmp.38 = 10;
+            %tmp.39 = add %tmp.37 %tmp.38;
+            symbol [ Graphics %tmp.40 17 37 45 ];
+            %tmp.40 = getm $.Toybox.Graphics;
+            symbol [ FONT_LARGE %tmp.41 17 46 56 ];
+            %tmp.41 = getv %tmp.40 :FONT_LARGE;
+            %tmp.42 = "OK";
+            symbol [ Graphics %tmp.43 17 64 72 ];
+            %tmp.43 = getm $.Toybox.Graphics;
+            symbol [ TEXT_JUSTIFY_CENTER %tmp.44 17 73 92 ];
+            %tmp.44 = getv %tmp.43 :TEXT_JUSTIFY_CENTER;
+            invoke %tmp.30 %tmp.31(%tmp.34, %tmp.39, %tmp.41, %tmp.42, %tmp.44);
+_Users_victor_Desktop_trainvic_garmin_connectiq_trainvic_test_app_source_TrainvicTestView_mc_10_26_18_4_stop:
+        }
+    }
+}
+[ @file = "/Users/victor/Desktop/trainvic/garmin/connectiq/trainvic-test-app/source/TrainvicTestView.mc"; @line = 1; ]
+<init> {
+}
