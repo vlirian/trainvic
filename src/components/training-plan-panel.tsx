@@ -4,35 +4,12 @@ import Image from "next/image";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 
 import styles from "./training-plan-panel.module.css";
-
-type Exercise = {
-  id: string;
-  name: string;
-  sets: string;
-  notes: string;
-  imageQuery: string;
-};
-
-type Session = {
-  id: string;
-  label: string;
-};
-
-type StrengthKey = "A" | "B" | "C" | "D";
-
-type DayPlan = {
-  id: string;
-  day: string;
-  focus: "Fuerza" | "Cardio" | "Mixto" | "Descanso";
-  sessions: Session[];
-  effort: string;
-  strengthKey?: StrengthKey;
-};
-
-type StrengthTemplate = {
-  title: string;
-  exercises: Exercise[];
-};
+import {
+  type DayPlan,
+  getPlanForDate,
+  strengthTemplates,
+  weekPlan,
+} from "@/lib/training-plan";
 
 type CalendarMode = "week" | "month";
 type WorkoutKind = "strength" | "cardio";
@@ -408,117 +385,6 @@ const dayPresets: DayPreset[] = [
   },
 ];
 
-const strengthTemplates: Record<StrengthKey, StrengthTemplate> = {
-  A: {
-    title: "Torso · Empuje (Fuerza)",
-    exercises: [
-      { id: "press-banca", name: "Press banca", sets: "3 x 6-8", notes: "Base de fuerza, RPE 7-8", imageQuery: "press banca tecnica" },
-      { id: "remo-barra", name: "Remo con barra", sets: "3 x 8-10", notes: "Espalda alta para silueta en V", imageQuery: "remo con barra tecnica" },
-      { id: "press-militar-mancuerna", name: "Press militar mancuernas", sets: "3 x 8-10", notes: "Hombros, sin arquear lumbar", imageQuery: "press militar mancuernas tecnica" },
-      { id: "jalon-pecho", name: "Jalon al pecho", sets: "3 x 10-12", notes: "Lleva codos abajo, dorsal ancho", imageQuery: "jalon al pecho polea tecnica" },
-      { id: "superserie-brazos", name: "Superserie biceps/triceps", sets: "3 x 12", notes: "Encadena sin descanso", imageQuery: "superserie biceps triceps tecnica" },
-    ],
-  },
-  B: {
-    title: "Pierna · Cuadriceps",
-    exercises: [
-      { id: "sentadilla-prensa", name: "Sentadilla o prensa", sets: "4 x 8-10", notes: "Profundidad controlada", imageQuery: "sentadilla prensa tecnica" },
-      { id: "peso-muerto-rumano", name: "Peso muerto rumano", sets: "3 x 10", notes: "Cadencia 3-1-1, femoral", imageQuery: "peso muerto rumano tecnica" },
-      { id: "extension-cuadriceps", name: "Extensiones de cuadriceps", sets: "3 x 12-15", notes: "Aprieta arriba 1s", imageQuery: "extension de cuadriceps maquina tecnica" },
-      { id: "gemelos-pie", name: "Gemelos de pie", sets: "4 x 15", notes: "Rango completo", imageQuery: "gemelos de pie maquina tecnica" },
-      { id: "plancha", name: "Plancha", sets: "3 x 45-60s", notes: "Core firme, sin caer cadera", imageQuery: "plancha abdominal tecnica" },
-    ],
-  },
-  C: {
-    title: "Torso · Tiron (Hipertrofia)",
-    exercises: [
-      { id: "press-inclinado-mancuerna", name: "Press inclinado mancuernas", sets: "3 x 10-12", notes: "Pecho superior", imageQuery: "press inclinado mancuernas tecnica" },
-      { id: "dominadas-supinas", name: "Dominadas o jalon supino", sets: "3 x 8-10", notes: "Recorrido completo, espalda", imageQuery: "dominadas supinas tecnica" },
-      { id: "elevaciones-laterales", name: "Elevaciones laterales", sets: "4 x 12-15", notes: "Deltoides para hombros anchos", imageQuery: "elevaciones laterales mancuernas tecnica" },
-      { id: "cruces-polea", name: "Cruces en polea", sets: "3 x 12", notes: "Aprieta pecho en el centro", imageQuery: "cruces en polea tecnica" },
-      { id: "pajaros-hombro", name: "Pajaros / hombro posterior", sets: "3 x 15", notes: "Postura y detalle trasero", imageQuery: "pajaros hombro posterior tecnica" },
-    ],
-  },
-  D: {
-    title: "Pierna · Femoral/Gluteo",
-    exercises: [
-      { id: "hip-thrust", name: "Hip thrust", sets: "3 x 10-12", notes: "Subida explosiva, aprieta gluteo", imageQuery: "hip thrust tecnica" },
-      { id: "zancadas-caminando", name: "Zancadas caminando", sets: "3 x 12 pasos/pierna", notes: "Tronco erguido", imageQuery: "zancadas caminando mancuernas tecnica" },
-      { id: "curl-femoral", name: "Curl femoral", sets: "3 x 12", notes: "Control en la bajada", imageQuery: "curl femoral maquina tecnica" },
-      { id: "gemelo-sentado", name: "Gemelo sentado", sets: "4 x 12", notes: "Soleo, pausa abajo", imageQuery: "gemelo sentado maquina tecnica" },
-      { id: "elevacion-piernas-abdomen", name: "Elevacion de piernas (abdomen)", sets: "3 x al fallo", notes: "Sin balanceo", imageQuery: "elevacion de piernas abdomen tecnica" },
-    ],
-  },
-};
-
-const weekPlan: DayPlan[] = [
-  {
-    id: "lunes",
-    day: "Lunes",
-    focus: "Mixto",
-    sessions: [
-      { id: "fuerza-a", label: "Fuerza Torso Empuje (45-60 min)" },
-      { id: "remate-a", label: "Remate post-pesas: bici 20-30 min ritmo moderado" },
-    ],
-    effort: "Fuerza + remate de cardio",
-    strengthKey: "A",
-  },
-  {
-    id: "martes",
-    day: "Martes",
-    focus: "Mixto",
-    sessions: [
-      { id: "fuerza-b", label: "Fuerza Pierna Cuadriceps (45-60 min)" },
-      { id: "remate-b", label: "Remate post-pesas: bici 20-30 min ritmo moderado" },
-    ],
-    effort: "Fuerza + remate de cardio",
-    strengthKey: "B",
-  },
-  {
-    id: "miercoles",
-    day: "Miercoles",
-    focus: "Cardio",
-    sessions: [{ id: "ruta-mier", label: "Ruta activa: bici 60-90 min (dia sin pesas)" }],
-    effort: "Cardio de volumen, sin impacto",
-  },
-  {
-    id: "jueves",
-    day: "Jueves",
-    focus: "Mixto",
-    sessions: [
-      { id: "fuerza-c", label: "Fuerza Torso Tiron (45-60 min)" },
-      { id: "remate-c", label: "Remate post-pesas: bici 20-30 min ritmo moderado" },
-    ],
-    effort: "Fuerza + remate de cardio",
-    strengthKey: "C",
-  },
-  {
-    id: "viernes",
-    day: "Viernes",
-    focus: "Mixto",
-    sessions: [
-      { id: "fuerza-d", label: "Fuerza Pierna Femoral/Gluteo (45-60 min)" },
-      { id: "remate-d", label: "Remate post-pesas: bici 20-30 min ritmo moderado" },
-    ],
-    effort: "Fuerza + remate de cardio",
-    strengthKey: "D",
-  },
-  {
-    id: "sabado",
-    day: "Sabado",
-    focus: "Cardio",
-    sessions: [{ id: "ruta-sab", label: "Ruta activa: bici 60-90 min (dia sin pesas)" }],
-    effort: "Cardio de volumen, sin impacto",
-  },
-  {
-    id: "domingo",
-    day: "Domingo",
-    focus: "Descanso",
-    sessions: [{ id: "descanso", label: "Descanso completo o paseo suave opcional 20-30 min" }],
-    effort: "Muy bajo",
-  },
-];
-
 function startOfWeek(date: Date): Date {
   const next = new Date(date);
   next.setHours(0, 0, 0, 0);
@@ -647,11 +513,6 @@ function buildCustomWorkoutKey(dateKey: string, workoutId: string): string {
 
 function buildStrengthLogKey(dateKey: string, exerciseId: string): string {
   return `${dateKey}:${exerciseId}`;
-}
-
-function getPlanForDate(date: Date): DayPlan {
-  const idx = (date.getDay() + 6) % 7;
-  return weekPlan[idx];
 }
 
 function completionForDate(

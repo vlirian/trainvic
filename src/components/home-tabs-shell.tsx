@@ -5,6 +5,7 @@ import { startTransition, useEffect, useMemo, useState, useTransition } from "re
 
 import styles from "@/app/page.module.css";
 import { formatDistance, formatDuration } from "@/lib/format";
+import { type DayFocus, getPlanForDate, getStrengthForPlan } from "@/lib/training-plan";
 import {
   BRAND_SETTINGS_STORAGE_KEY,
   DEFAULT_BRAND_SETTINGS,
@@ -195,55 +196,6 @@ function isHomeTab(value: string | null): value is HomeTab {
   return tabs.some((tab) => tab.value === value);
 }
 
-type DayTraining = {
-  title: string;
-  focus: "Fuerza" | "Cardio" | "Mixto" | "Descanso";
-  sessions: string[];
-};
-
-const dayPlanByIndex: DayTraining[] = [
-  {
-    title: "Lunes",
-    focus: "Mixto",
-    sessions: ["Fuerza Full Body A", "Cardio Z2 30-40 min"],
-  },
-  {
-    title: "Martes",
-    focus: "Cardio",
-    sessions: ["Cardio calidad 45-60 min"],
-  },
-  {
-    title: "Miercoles",
-    focus: "Mixto",
-    sessions: ["Fuerza Full Body B", "Cardio Z2 25-35 min"],
-  },
-  {
-    title: "Jueves",
-    focus: "Fuerza",
-    sessions: ["Fuerza Full Body C", "Movilidad 10-15 min"],
-  },
-  {
-    title: "Viernes",
-    focus: "Cardio",
-    sessions: ["Cardio tempo/intervalos 45-60 min + core"],
-  },
-  {
-    title: "Sabado",
-    focus: "Fuerza",
-    sessions: ["Fuerza Full Body D"],
-  },
-  {
-    title: "Domingo",
-    focus: "Descanso",
-    sessions: ["Descanso o paseo suave opcional"],
-  },
-];
-
-function getTodayTraining(): DayTraining {
-  const dayIndex = (new Date().getDay() + 6) % 7;
-  return dayPlanByIndex[dayIndex];
-}
-
 function localDateKey(value: Date): string {
   const year = value.getFullYear();
   const month = String(value.getMonth() + 1).padStart(2, "0");
@@ -302,7 +254,7 @@ function getCoachTip(input: {
   readiness: PremiumInsights["readinessLabel"];
   remainingMinutes: number;
   weeklyChallenges: number;
-  todayFocus: DayTraining["focus"];
+  todayFocus: DayFocus;
 }): string {
   if (input.todayFocus === "Descanso") {
     return "Día de descarga: movilidad suave, paseo y recuperación activa.";
@@ -397,7 +349,8 @@ export function HomeTabsShell({
     return parseBrandSettings(window.localStorage.getItem(BRAND_SETTINGS_STORAGE_KEY));
   });
   const activeLabel = tabs.find((tab) => tab.value === activeTab)?.label ?? "Resumen";
-  const todayTraining = useMemo(() => getTodayTraining(), []);
+  const todayPlan = useMemo(() => getPlanForDate(new Date()), []);
+  const todayStrength = useMemo(() => getStrengthForPlan(todayPlan), [todayPlan]);
   const weeklyChallenges = useMemo(
     () =>
       challenges.filter(
@@ -417,7 +370,7 @@ export function HomeTabsShell({
       ),
     [activities, todayKey],
   );
-  const dailyTargetMinutes = todayTraining.focus === "Descanso" ? 0 : 120;
+  const dailyTargetMinutes = todayPlan.focus === "Descanso" ? 0 : 120;
   const remainingMinutes = Math.max(dailyTargetMinutes - trainedTodayMinutes, 0);
   const progressRatio =
     dailyTargetMinutes > 0
@@ -427,7 +380,7 @@ export function HomeTabsShell({
     readiness: premiumInsights.readinessLabel,
     remainingMinutes,
     weeklyChallenges: weeklyChallenges.length,
-    todayFocus: todayTraining.focus,
+    todayFocus: todayPlan.focus,
   });
 
   useEffect(() => {
@@ -604,18 +557,56 @@ export function HomeTabsShell({
 
                 <section className={styles.focusGrid}>
                   <article className={styles.todayCard}>
-                    <p className={styles.eyebrow}>Entreno del Dia</p>
-                    <h3>
-                      {todayTraining.title} · {todayTraining.focus}
-                    </h3>
-                    <div className={styles.todayList}>
-                      {todayTraining.sessions.map((session) => (
-                        <p key={session}>
-                          <span>•</span>
-                          {session}
-                        </p>
-                      ))}
+                    <div className={styles.todayCardHead}>
+                      <p className={styles.eyebrow}>Entreno de hoy · {todayPlan.day}</p>
+                      <span className={styles.todayFocusBadge}>{todayPlan.focus}</span>
                     </div>
+                    <h3>
+                      {todayStrength
+                        ? todayStrength.title
+                        : todayPlan.focus === "Cardio"
+                          ? "Cardio en bici"
+                          : "Descanso"}
+                    </h3>
+
+                    {todayStrength ? (
+                      <>
+                        <ol className={styles.todayExercises}>
+                          {todayStrength.exercises.map((exercise) => (
+                            <li key={exercise.id} className={styles.todayExercise}>
+                              <span className={styles.todayExerciseName}>{exercise.name}</span>
+                              <span className={styles.todayExerciseSets}>{exercise.sets}</span>
+                            </li>
+                          ))}
+                        </ol>
+                        {todayPlan.sessions
+                          .filter((session) => !session.label.toLowerCase().startsWith("fuerza"))
+                          .map((session) => (
+                            <p key={session.id} className={styles.todayCardio}>
+                              🚴 {session.label}
+                            </p>
+                          ))}
+                      </>
+                    ) : (
+                      <div className={styles.todayList}>
+                        {todayPlan.sessions.map((session) => (
+                          <p key={session.id}>
+                            <span>•</span>
+                            {session.label}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+
+                    <button
+                      type="button"
+                      className={styles.todayCta}
+                      onClick={() => {
+                        beginTabTransition(() => setActiveTab("plan"));
+                      }}
+                    >
+                      {todayStrength ? "Abrir plan y registrar cargas →" : "Abrir plan semanal →"}
+                    </button>
                   </article>
 
                   <article className={styles.weeklyCard}>

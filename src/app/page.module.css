@@ -583,6 +583,92 @@
   font-size: 1.12rem;
 }
 
+.todayCardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.todayFocusBadge {
+  flex-shrink: 0;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand-1, #db2777), var(--brand-2, #fb7185));
+}
+
+.todayExercises {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: today-exercise;
+}
+
+.todayExercise {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.todayExercise::before {
+  counter-increment: today-exercise;
+  content: counter(today-exercise);
+  flex-shrink: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(219, 39, 119, 0.55);
+}
+
+.todayExerciseName {
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.todayExerciseSets {
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+.todayCardio {
+  display: flex;
+  gap: 0.4rem;
+  color: rgba(226, 232, 240, 0.86);
+  font-size: 0.86rem;
+}
+
+.todayCta {
+  justify-self: start;
+  border: none;
+  border-radius: 12px;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--brand-1, #db2777), var(--brand-2, #fb7185));
+}
+
 .todayList {
   display: grid;
   gap: 0.45rem;
