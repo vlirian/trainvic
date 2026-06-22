@@ -700,6 +700,21 @@
   color: rgba(226, 232, 240, 0.62);
 }
 
+.exerciseMuscleChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.exerciseMuscleChip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(219, 39, 119, 0.18);
+  color: #fbcfe8;
+  font-size: 12px;
+  font-weight: 500;
+}
+
 .exerciseDetailNote {
   font-size: 0.82rem;
   line-height: 1.45;

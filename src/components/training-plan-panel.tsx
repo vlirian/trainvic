@@ -1,12 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 
 import styles from "./training-plan-panel.module.css";
+import { ExerciseAnimation, MuscleMap } from "@/components/exercise-figure";
 import {
   type DayPlan,
   getPlanForDate,
+  MUSCLE_LABELS,
   strengthTemplates,
   weekPlan,
 } from "@/lib/training-plan";
@@ -458,47 +459,6 @@ function toGoogleImageSearch(query: string): string {
   return `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(query)}`;
 }
 
-function getExercisePreviewAsset(exerciseId: string): { src: string; alt: string } {
-  if (
-    exerciseId.includes("press") ||
-    exerciseId.includes("fondos") ||
-    exerciseId.includes("flexiones")
-  ) {
-    return {
-      src: "/exercise-previews/push.svg",
-      alt: "Guía visual de ejercicio de empuje",
-    };
-  }
-  if (exerciseId.includes("dominadas") || exerciseId.includes("remo")) {
-    return {
-      src: "/exercise-previews/pull.svg",
-      alt: "Guía visual de ejercicio de tracción",
-    };
-  }
-  if (exerciseId.includes("sentadilla") || exerciseId.includes("zancada") || exerciseId.includes("step")) {
-    return {
-      src: "/exercise-previews/legs.svg",
-      alt: "Guía visual de ejercicio de piernas",
-    };
-  }
-  if (exerciseId.includes("peso-muerto") || exerciseId.includes("hip-thrust") || exerciseId.includes("swing")) {
-    return {
-      src: "/exercise-previews/hinge.svg",
-      alt: "Guía visual de patrón bisagra de cadera",
-    };
-  }
-  if (exerciseId.includes("plancha") || exerciseId.includes("ab") || exerciseId.includes("core")) {
-    return {
-      src: "/exercise-previews/core.svg",
-      alt: "Guía visual de ejercicio de core",
-    };
-  }
-  return {
-    src: "/exercise-previews/general.svg",
-    alt: "Guía visual de técnica de ejercicio",
-  };
-}
-
 function buildSessionKey(dateKey: string, sessionId: string): string {
   return `session:${dateKey}:${sessionId}`;
 }
@@ -593,6 +553,7 @@ function DayDetail({
 }: DayDetailProps) {
   const dateKey = toDateKey(date);
   const previousWeekKey = toDateKey(addDays(date, -7));
+  const [openFigureId, setOpenFigureId] = useState<string | null>(null);
   const strength = plan.strengthKey ? strengthTemplates[plan.strengthKey] : null;
   const visibleSessions = plan.sessions.filter((session) => !removedSessionIds.has(session.id));
   const visibleExercises = (strength?.exercises ?? []).filter(
@@ -729,26 +690,49 @@ function DayDetail({
                       </div>
                     );
                   })()}
-                  <div className={styles.imagePreviewWrap}>
+                  <div className={styles.figureRow}>
+                    <button
+                      type="button"
+                      className={styles.figureToggle}
+                      aria-expanded={openFigureId === exercise.id}
+                      onClick={() => {
+                        setOpenFigureId((current) =>
+                          current === exercise.id ? null : exercise.id,
+                        );
+                      }}
+                    >
+                      {openFigureId === exercise.id ? "Ocultar" : "Ver movimiento y músculos"}
+                    </button>
                     <a
                       href={toGoogleImageSearch(exercise.imageQuery)}
                       target="_blank"
                       rel="noreferrer"
                       className={styles.imageLink}
                     >
-                      Ver técnica
+                      Fotos reales
                     </a>
-                    <div className={styles.imagePreviewPopup}>
-                      <Image
-                        src={getExercisePreviewAsset(exercise.id).src}
-                        alt={getExercisePreviewAsset(exercise.id).alt}
-                        width={220}
-                        height={124}
-                        className={styles.imagePreviewImage}
-                      />
-                      <p>{exercise.name}</p>
-                    </div>
                   </div>
+                  {openFigureId === exercise.id ? (
+                    <div className={styles.figureDetail}>
+                      <div className={styles.figureVisuals}>
+                        <div className={styles.figureBox}>
+                          <ExerciseAnimation pattern={exercise.pattern} />
+                          <span>Movimiento</span>
+                        </div>
+                        <div className={styles.figureBox}>
+                          <MuscleMap muscles={exercise.muscles} />
+                          <span>Músculos</span>
+                        </div>
+                      </div>
+                      <div className={styles.muscleChips}>
+                        {exercise.muscles.map((muscle) => (
+                          <span key={muscle} className={styles.muscleChip}>
+                            {MUSCLE_LABELS[muscle]}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
                 </div>
               );
             })}

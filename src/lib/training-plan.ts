@@ -174,6 +174,19 @@ export const weekPlan: DayPlan[] = [
   },
 ];
 
+export const MUSCLE_LABELS: Record<MuscleGroup, string> = {
+  chest: "Pecho",
+  shoulders: "Hombros",
+  back: "Espalda",
+  biceps: "Bíceps",
+  triceps: "Tríceps",
+  abs: "Abdomen",
+  quads: "Cuádriceps",
+  hamstrings: "Femoral",
+  glutes: "Glúteo",
+  calves: "Gemelos",
+};
+
 export function getPlanForDate(date: Date): DayPlan {
   const index = (date.getDay() + 6) % 7;
   return weekPlan[index];

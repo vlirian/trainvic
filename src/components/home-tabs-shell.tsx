@@ -5,7 +5,7 @@ import { startTransition, useEffect, useMemo, useState, useTransition } from "re
 
 import styles from "@/app/page.module.css";
 import { formatDistance, formatDuration } from "@/lib/format";
-import { type DayFocus, getPlanForDate, getStrengthForPlan } from "@/lib/training-plan";
+import { type DayFocus, getPlanForDate, getStrengthForPlan, MUSCLE_LABELS } from "@/lib/training-plan";
 import { ExerciseAnimation, MuscleMap } from "@/components/exercise-figure";
 import {
   BRAND_SETTINGS_STORAGE_KEY,
@@ -605,6 +605,13 @@ export function HomeTabsShell({
                                         <MuscleMap muscles={exercise.muscles} />
                                         <figcaption>Músculos trabajados</figcaption>
                                       </figure>
+                                    </div>
+                                    <div className={styles.exerciseMuscleChips}>
+                                      {exercise.muscles.map((muscle) => (
+                                        <span key={muscle} className={styles.exerciseMuscleChip}>
+                                          {MUSCLE_LABELS[muscle]}
+                                        </span>
+                                      ))}
                                     </div>
                                     <p className={styles.exerciseDetailNote}>{exercise.notes}</p>
                                   </div>
