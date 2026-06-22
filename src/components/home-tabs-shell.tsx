@@ -6,6 +6,7 @@ import { startTransition, useEffect, useMemo, useState, useTransition } from "re
 import styles from "@/app/page.module.css";
 import { formatDistance, formatDuration } from "@/lib/format";
 import { type DayFocus, getPlanForDate, getStrengthForPlan } from "@/lib/training-plan";
+import { ExerciseAnimation, MuscleMap } from "@/components/exercise-figure";
 import {
   BRAND_SETTINGS_STORAGE_KEY,
   DEFAULT_BRAND_SETTINGS,
@@ -351,6 +352,7 @@ export function HomeTabsShell({
   const activeLabel = tabs.find((tab) => tab.value === activeTab)?.label ?? "Resumen";
   const todayPlan = useMemo(() => getPlanForDate(new Date()), []);
   const todayStrength = useMemo(() => getStrengthForPlan(todayPlan), [todayPlan]);
+  const [openExerciseId, setOpenExerciseId] = useState<string | null>(null);
   const weeklyChallenges = useMemo(
     () =>
       challenges.filter(
@@ -572,12 +574,44 @@ export function HomeTabsShell({
                     {todayStrength ? (
                       <>
                         <ol className={styles.todayExercises}>
-                          {todayStrength.exercises.map((exercise) => (
-                            <li key={exercise.id} className={styles.todayExercise}>
-                              <span className={styles.todayExerciseName}>{exercise.name}</span>
-                              <span className={styles.todayExerciseSets}>{exercise.sets}</span>
-                            </li>
-                          ))}
+                          {todayStrength.exercises.map((exercise) => {
+                            const open = openExerciseId === exercise.id;
+                            return (
+                              <li key={exercise.id} className={styles.todayExerciseItem}>
+                                <button
+                                  type="button"
+                                  className={`${styles.todayExercise} ${open ? styles.todayExerciseOpen : ""}`}
+                                  aria-expanded={open}
+                                  onClick={() => {
+                                    setOpenExerciseId((current) =>
+                                      current === exercise.id ? null : exercise.id,
+                                    );
+                                  }}
+                                >
+                                  <span className={styles.todayExerciseName}>{exercise.name}</span>
+                                  <span className={styles.todayExerciseSets}>{exercise.sets}</span>
+                                  <span className={styles.todayExerciseChevron} aria-hidden="true">
+                                    {open ? "▾" : "▸"}
+                                  </span>
+                                </button>
+                                {open ? (
+                                  <div className={styles.exerciseDetail}>
+                                    <div className={styles.exerciseDetailVisuals}>
+                                      <figure className={styles.exerciseVisual}>
+                                        <ExerciseAnimation pattern={exercise.pattern} />
+                                        <figcaption>Movimiento</figcaption>
+                                      </figure>
+                                      <figure className={styles.exerciseVisual}>
+                                        <MuscleMap muscles={exercise.muscles} />
+                                        <figcaption>Músculos trabajados</figcaption>
+                                      </figure>
+                                    </div>
+                                    <p className={styles.exerciseDetailNote}>{exercise.notes}</p>
+                                  </div>
+                                ) : null}
+                              </li>
+                            );
+                          })}
                         </ol>
                         {todayPlan.sessions
                           .filter((session) => !session.label.toLowerCase().startsWith("fuerza"))

@@ -1,0 +1,215 @@
+.animationSvg,
+.muscleSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---- figura ---- */
+.limb {
+  fill: none;
+  stroke: var(--brand-2, #fb7185);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.head {
+  fill: var(--brand-2, #fb7185);
+}
+
+.bar {
+  stroke: #fbbf24;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.plate {
+  fill: #fbbf24;
+}
+
+.floor {
+  stroke: rgba(148, 163, 184, 0.22);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* ---- animaciones por arquetipo ---- */
+.pressX,
+.ohpY,
+.rowX,
+.pullY,
+.curlL,
+.curlR,
+.raiseL,
+.raiseR,
+.squatY,
+.hinge,
+.hipY,
+.legExt,
+.calfY,
+.plank {
+  transform-box: view-box;
+}
+
+.pressX {
+  animation: ef-pressX 1.7s ease-in-out infinite;
+}
+.ohpY {
+  animation: ef-ohpY 1.7s ease-in-out infinite;
+}
+.rowX {
+  animation: ef-rowX 1.6s ease-in-out infinite;
+}
+.pullY {
+  animation: ef-pullY 1.7s ease-in-out infinite;
+}
+.curlL {
+  animation: ef-curlL 1.5s ease-in-out infinite;
+}
+.curlR {
+  animation: ef-curlR 1.5s ease-in-out infinite;
+}
+.raiseL {
+  animation: ef-raiseL 1.7s ease-in-out infinite;
+}
+.raiseR {
+  animation: ef-raiseR 1.7s ease-in-out infinite;
+}
+.squatY {
+  animation: ef-squatY 1.8s ease-in-out infinite;
+}
+.hinge {
+  animation: ef-hinge 1.9s ease-in-out infinite;
+}
+.hipY {
+  animation: ef-hipY 1.6s ease-in-out infinite;
+}
+.legExt {
+  animation: ef-legExt 1.5s ease-in-out infinite;
+}
+.calfY {
+  animation: ef-calfY 1.2s ease-in-out infinite;
+}
+.plank {
+  animation: ef-plank 2.6s ease-in-out infinite;
+}
+.corePulse {
+  fill: #fbbf24;
+  animation: ef-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes ef-pressX {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(12px); }
+}
+@keyframes ef-ohpY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+@keyframes ef-rowX {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-12px); }
+}
+@keyframes ef-pullY {
+  0%, 100% { transform: translateY(-14px); }
+  50% { transform: translateY(2px); }
+}
+@keyframes ef-curlL {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-95deg); }
+}
+@keyframes ef-curlR {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(95deg); }
+}
+@keyframes ef-raiseL {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-65deg); }
+}
+@keyframes ef-raiseR {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(65deg); }
+}
+@keyframes ef-squatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+@keyframes ef-hinge {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(58deg); }
+}
+@keyframes ef-hipY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes ef-legExt {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-72deg); }
+}
+@keyframes ef-calfY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes ef-plank {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes ef-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ---- mapa muscular ---- */
+.bodyNeutral {
+  fill: rgba(148, 163, 184, 0.2);
+  stroke: rgba(148, 163, 184, 0.28);
+  stroke-width: 0.6;
+}
+
+.muscleIdle {
+  fill: rgba(148, 163, 184, 0.16);
+  stroke: rgba(148, 163, 184, 0.24);
+  stroke-width: 0.6;
+}
+
+.muscleActive {
+  fill: var(--brand-1, #db2777);
+  stroke: var(--brand-2, #fb7185);
+  stroke-width: 1;
+  filter: drop-shadow(0 0 3px rgba(219, 39, 119, 0.75));
+  animation: ef-musclePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes ef-musclePulse {
+  0%, 100% { opacity: 0.82; }
+  50% { opacity: 1; }
+}
+
+.bodyLabel {
+  fill: var(--muted-text, rgba(226, 232, 240, 0.72));
+  font-size: 9px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressX,
+  .ohpY,
+  .rowX,
+  .pullY,
+  .curlL,
+  .curlR,
+  .raiseL,
+  .raiseR,
+  .squatY,
+  .hinge,
+  .hipY,
+  .legExt,
+  .calfY,
+  .plank,
+  .corePulse,
+  .muscleActive {
+    animation: none;
+  }
+}
