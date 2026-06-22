@@ -7,6 +7,7 @@ import { ExerciseAnimation, MuscleMap } from "@/components/exercise-figure";
 import {
   type DayPlan,
   getPlanForDate,
+  getWeeklyMuscleVolume,
   MUSCLE_LABELS,
   strengthTemplates,
   weekPlan,
@@ -1206,6 +1207,9 @@ export function TrainingPlanPanel() {
   const adherencePercent =
     weekSummary.total > 0 ? Math.round((weekSummary.done / weekSummary.total) * 100) : 0;
 
+  const weeklyVolume = useMemo(() => getWeeklyMuscleVolume(), []);
+  const maxWeeklyVolume = Math.max(...weeklyVolume.map((item) => item.sets), 1);
+
   const normalizedCatalogQuery = deferredCatalogQuery.trim().toLowerCase();
   const filteredCatalog = workoutCatalog.filter((item) => {
     if (catalogFilter !== "all" && item.kind !== catalogFilter) {
@@ -1794,6 +1798,28 @@ export function TrainingPlanPanel() {
             </div>
           )}
         </section>
+      </article>
+
+      <article className={styles.block}>
+        <h3>Volumen semanal por grupo muscular</h3>
+        <p className={styles.volumeHint}>
+          Series planificadas por semana. Para hipertrofia, ~10-20 por grupo suele ser un buen
+          rango; vigila que hombros y espalda lideren para tu silueta en V.
+        </p>
+        <div className={styles.volumeList}>
+          {weeklyVolume.map(({ muscle, sets }) => (
+            <div key={muscle} className={styles.volumeRow}>
+              <span className={styles.volumeLabel}>{MUSCLE_LABELS[muscle]}</span>
+              <div className={styles.volumeTrack}>
+                <div
+                  className={styles.volumeFill}
+                  style={{ width: `${Math.max((sets / maxWeeklyVolume) * 100, 6)}%` }}
+                />
+              </div>
+              <span className={styles.volumeValue}>{sets}</span>
+            </div>
+          ))}
+        </div>
       </article>
 
       <article className={styles.block}>

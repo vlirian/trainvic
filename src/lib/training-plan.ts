@@ -195,3 +195,29 @@ export function getPlanForDate(date: Date): DayPlan {
 export function getStrengthForPlan(plan: DayPlan): StrengthTemplate | null {
   return plan.strengthKey ? strengthTemplates[plan.strengthKey] : null;
 }
+
+// Numero de series desde un texto tipo "3 x 8-10" o "4 x 15".
+function parseSetCount(sets: string): number {
+  const match = sets.match(/^\s*(\d+)/);
+  return match ? Number(match[1]) : 0;
+}
+
+// Volumen semanal planificado por grupo muscular (series/semana), la metrica
+// habitual para valorar el estimulo de hipertrofia de un programa.
+export function getWeeklyMuscleVolume(): { muscle: MuscleGroup; sets: number }[] {
+  const totals = new Map<MuscleGroup, number>();
+  for (const day of weekPlan) {
+    if (!day.strengthKey) {
+      continue;
+    }
+    for (const exercise of strengthTemplates[day.strengthKey].exercises) {
+      const count = parseSetCount(exercise.sets);
+      for (const muscle of exercise.muscles) {
+        totals.set(muscle, (totals.get(muscle) ?? 0) + count);
+      }
+    }
+  }
+  return [...totals.entries()]
+    .map(([muscle, sets]) => ({ muscle, sets }))
+    .sort((left, right) => right.sets - left.sets);
+}
