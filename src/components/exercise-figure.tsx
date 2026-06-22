@@ -4,213 +4,232 @@ import type { MovementPattern, MuscleGroup } from "@/lib/training-plan";
 
 import styles from "./exercise-figure.module.css";
 
-// Iconos animados por arquetipo de movimiento. Son esquematicos (un monigote
-// con la parte clave en movimiento), no reproducciones anatomicas exactas.
+// Iconos animados por arquetipo de movimiento. Cada figura es un esqueleto
+// articulado: los huesos se animan por sus extremos (SMIL) entre dos poses,
+// de modo que las articulaciones quedan siempre conectadas y la repeticion se
+// lee con claridad (la sentadilla baja, el press sube, la bisagra se inclina...).
 
-const FLOOR = <line x1={16} y1={96} x2={84} y2={96} className={styles.floor} />;
+const DUR = 1.7;
 
-function Barbell({ className }: { className?: string }) {
+// Joint con dos poses: [xInicio, yInicio, xFin, yFin].
+type J = [number, number, number, number];
+
+// Joint estatico (misma pose) y joint en movimiento.
+const s = (x: number, y: number): J => [x, y, x, y];
+const m = (xa: number, ya: number, xb: number, yb: number): J => [xa, ya, xb, yb];
+
+function Anim({ attr, from, to, dur }: { attr: string; from: number; to: number; dur: number }) {
   return (
-    <g className={className}>
-      <line x1={28} y1={0} x2={72} y2={0} className={styles.bar} />
-      <circle cx={28} cy={0} r={5} className={styles.plate} />
-      <circle cx={72} cy={0} r={5} className={styles.plate} />
-    </g>
+    <animate
+      attributeName={attr}
+      values={`${from};${to};${from}`}
+      dur={`${dur}s`}
+      calcMode="spline"
+      keyTimes="0;0.5;1"
+      keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
+      repeatCount="indefinite"
+    />
   );
 }
+
+function Bone({ a, b, dur = DUR }: { a: J; b: J; dur?: number }) {
+  return (
+    <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} className={styles.limb}>
+      <Anim attr="x1" from={a[0]} to={a[2]} dur={dur} />
+      <Anim attr="y1" from={a[1]} to={a[3]} dur={dur} />
+      <Anim attr="x2" from={b[0]} to={b[2]} dur={dur} />
+      <Anim attr="y2" from={b[1]} to={b[3]} dur={dur} />
+    </line>
+  );
+}
+
+function Plate({ p, r = 4.5, dur = DUR }: { p: J; r?: number; dur?: number }) {
+  return (
+    <circle cx={p[0]} cy={p[1]} r={r} className={styles.plate}>
+      <Anim attr="cx" from={p[0]} to={p[2]} dur={dur} />
+      <Anim attr="cy" from={p[1]} to={p[3]} dur={dur} />
+    </circle>
+  );
+}
+
+function Head({ p, r = 6, dur = DUR }: { p: J; r?: number; dur?: number }) {
+  return (
+    <circle cx={p[0]} cy={p[1]} r={r} className={styles.head}>
+      <Anim attr="cx" from={p[0]} to={p[2]} dur={dur} />
+      <Anim attr="cy" from={p[1]} to={p[3]} dur={dur} />
+    </circle>
+  );
+}
+
+const FLOOR = <line x1={14} y1={94} x2={86} y2={94} className={styles.floor} />;
 
 function scene(pattern: MovementPattern) {
   switch (pattern) {
     case "press":
-      // Press horizontal: empuje del torso, la barra va y vuelve al frente.
+      // Press banca: tumbado, la barra sube y baja sobre el pecho.
       return (
         <>
           {FLOOR}
-          <circle cx={50} cy={20} r={8} className={styles.head} />
-          <line x1={50} y1={28} x2={50} y2={60} className={styles.limb} />
-          <line x1={50} y1={60} x2={40} y2={92} className={styles.limb} />
-          <line x1={50} y1={60} x2={60} y2={92} className={styles.limb} />
-          <g className={styles.pressX} style={{ transformOrigin: "50px 38px" }}>
-            <line x1={50} y1={38} x2={68} y2={42} className={styles.limb} />
-            <line x1={50} y1={38} x2={68} y2={34} className={styles.limb} />
-            <g transform="translate(68 38) rotate(90)">
-              <Barbell />
-            </g>
-          </g>
+          <line x1={26} y1={74} x2={74} y2={74} className={styles.bench} />
+          <line x1={34} y1={74} x2={34} y2={88} className={styles.bench} />
+          <line x1={66} y1={74} x2={66} y2={88} className={styles.bench} />
+          <Head p={s(22, 66)} />
+          <Bone a={s(28, 67)} b={s(58, 67)} />
+          <Bone a={s(58, 67)} b={s(70, 74)} />
+          <Bone a={s(70, 74)} b={s(70, 88)} />
+          <Bone a={s(34, 66)} b={m(40, 62, 40, 52)} />
+          <Bone a={m(40, 62, 40, 52)} b={m(46, 58, 46, 36)} />
+          <Plate p={m(46, 58, 46, 36)} r={5} />
         </>
       );
     case "overheadPress":
+      // Press militar: de pie, la barra sube de los hombros a encima de la cabeza.
       return (
         <>
           {FLOOR}
-          <circle cx={50} cy={30} r={8} className={styles.head} />
-          <line x1={50} y1={38} x2={50} y2={66} className={styles.limb} />
-          <line x1={50} y1={66} x2={40} y2={92} className={styles.limb} />
-          <line x1={50} y1={66} x2={60} y2={92} className={styles.limb} />
-          <g className={styles.ohpY}>
-            <line x1={50} y1={42} x2={36} y2={18} className={styles.limb} />
-            <line x1={50} y1={42} x2={64} y2={18} className={styles.limb} />
-            <g transform="translate(0 18)">
-              <Barbell />
-            </g>
-          </g>
+          <Head p={s(46, 28)} />
+          <Bone a={s(46, 38)} b={s(48, 62)} />
+          <Bone a={s(48, 62)} b={s(43, 92)} />
+          <Bone a={s(48, 62)} b={s(53, 92)} />
+          <Bone a={s(46, 40)} b={m(39, 44, 45, 26)} />
+          <Bone a={m(39, 44, 45, 26)} b={m(47, 40, 49, 13)} />
+          <Plate p={m(47, 40, 49, 13)} r={5} />
         </>
       );
     case "row":
+      // Remo: tronco inclinado, la barra se tira hacia el abdomen.
       return (
         <>
           {FLOOR}
-          <circle cx={40} cy={26} r={8} className={styles.head} />
-          <line x1={40} y1={34} x2={56} y2={56} className={styles.limb} />
-          <line x1={56} y1={56} x2={50} y2={92} className={styles.limb} />
-          <line x1={56} y1={56} x2={64} y2={92} className={styles.limb} />
-          <g className={styles.rowX}>
-            <line x1={48} y1={44} x2={60} y2={64} className={styles.limb} />
-            <g transform="translate(60 66) rotate(90)">
-              <Barbell />
-            </g>
-          </g>
+          <Head p={s(28, 44)} />
+          <Bone a={s(34, 48)} b={s(56, 58)} />
+          <Bone a={s(56, 58)} b={s(58, 74)} />
+          <Bone a={s(58, 74)} b={s(58, 92)} />
+          <Bone a={s(36, 49)} b={m(35, 62, 44, 53)} />
+          <Bone a={m(35, 62, 44, 53)} b={m(38, 74, 48, 56)} />
+          <Plate p={m(38, 74, 48, 56)} />
         </>
       );
     case "pulldown":
+      // Jalon: sentado, la barra baja desde arriba hasta el pecho.
       return (
         <>
           {FLOOR}
-          <circle cx={50} cy={40} r={8} className={styles.head} />
-          <line x1={50} y1={48} x2={50} y2={74} className={styles.limb} />
-          <line x1={50} y1={74} x2={42} y2={92} className={styles.limb} />
-          <line x1={50} y1={74} x2={58} y2={92} className={styles.limb} />
-          <g className={styles.pullY} style={{ transformOrigin: "50px 30px" }}>
-            <line x1={50} y1={44} x2={36} y2={22} className={styles.limb} />
-            <line x1={50} y1={44} x2={64} y2={22} className={styles.limb} />
-            <g transform="translate(0 18)">
-              <Barbell />
-            </g>
-          </g>
+          <Head p={s(50, 34)} />
+          <Bone a={s(50, 44)} b={s(50, 66)} />
+          <Bone a={s(50, 66)} b={s(70, 66)} />
+          <Bone a={s(70, 66)} b={s(70, 86)} />
+          <Bone a={s(50, 46)} b={m(45, 30, 43, 46)} />
+          <Bone a={m(45, 30, 43, 46)} b={m(50, 15, 53, 49)} />
+          <Plate p={m(50, 15, 53, 49)} r={5} />
         </>
       );
     case "curl":
+      // Curl: de pie, el antebrazo sube hacia el hombro.
       return (
         <>
           {FLOOR}
-          <circle cx={50} cy={20} r={8} className={styles.head} />
-          <line x1={50} y1={28} x2={50} y2={62} className={styles.limb} />
-          <line x1={50} y1={62} x2={42} y2={92} className={styles.limb} />
-          <line x1={50} y1={62} x2={58} y2={92} className={styles.limb} />
-          {/* brazos: el antebrazo gira en el codo */}
-          <line x1={50} y1={34} x2={38} y2={54} className={styles.limb} />
-          <line x1={50} y1={34} x2={62} y2={54} className={styles.limb} />
-          <g className={styles.curlL} style={{ transformOrigin: "38px 54px" }}>
-            <line x1={38} y1={54} x2={44} y2={40} className={styles.limb} />
-            <circle cx={44} cy={40} r={4} className={styles.plate} />
-          </g>
-          <g className={styles.curlR} style={{ transformOrigin: "62px 54px" }}>
-            <line x1={62} y1={54} x2={56} y2={40} className={styles.limb} />
-            <circle cx={56} cy={40} r={4} className={styles.plate} />
-          </g>
+          <Head p={s(50, 24)} />
+          <Bone a={s(50, 34)} b={s(50, 60)} />
+          <Bone a={s(50, 60)} b={s(44, 92)} />
+          <Bone a={s(50, 60)} b={s(56, 92)} />
+          <Bone a={s(50, 36)} b={s(52, 54)} />
+          <Bone a={s(52, 54)} b={m(60, 66, 58, 40)} />
+          <Plate p={m(60, 66, 58, 40)} />
         </>
       );
     case "lateralRaise":
+      // Elevacion lateral: de frente, los brazos suben a los lados.
       return (
         <>
           {FLOOR}
-          <circle cx={50} cy={20} r={8} className={styles.head} />
-          <line x1={50} y1={28} x2={50} y2={62} className={styles.limb} />
-          <line x1={50} y1={62} x2={42} y2={92} className={styles.limb} />
-          <line x1={50} y1={62} x2={58} y2={92} className={styles.limb} />
-          <g className={styles.raiseL} style={{ transformOrigin: "50px 34px" }}>
-            <line x1={50} y1={34} x2={30} y2={46} className={styles.limb} />
-            <circle cx={30} cy={46} r={4} className={styles.plate} />
-          </g>
-          <g className={styles.raiseR} style={{ transformOrigin: "50px 34px" }}>
-            <line x1={50} y1={34} x2={70} y2={46} className={styles.limb} />
-            <circle cx={70} cy={46} r={4} className={styles.plate} />
-          </g>
+          <Head p={s(50, 24)} />
+          <Bone a={s(50, 34)} b={s(50, 62)} />
+          <Bone a={s(50, 62)} b={s(44, 92)} />
+          <Bone a={s(50, 62)} b={s(56, 92)} />
+          <Bone a={s(50, 38)} b={m(43, 50, 36, 39)} />
+          <Bone a={m(43, 50, 36, 39)} b={m(40, 62, 25, 39)} />
+          <Plate p={m(40, 62, 25, 39)} />
+          <Bone a={s(50, 38)} b={m(57, 50, 64, 39)} />
+          <Bone a={m(57, 50, 64, 39)} b={m(60, 62, 75, 39)} />
+          <Plate p={m(60, 62, 75, 39)} />
         </>
       );
     case "squat":
+      // Sentadilla: el cuerpo baja flexionando cadera y rodillas.
       return (
         <>
           {FLOOR}
-          <g className={styles.squatY}>
-            <circle cx={50} cy={26} r={8} className={styles.head} />
-            <line x1={50} y1={34} x2={50} y2={58} className={styles.limb} />
-            <line x1={36} y1={36} x2={64} y2={36} className={styles.bar} />
-            <line x1={50} y1={58} x2={40} y2={74} className={styles.limb} />
-            <line x1={40} y1={74} x2={42} y2={92} className={styles.limb} />
-            <line x1={50} y1={58} x2={60} y2={74} className={styles.limb} />
-            <line x1={60} y1={74} x2={58} y2={92} className={styles.limb} />
-          </g>
+          <Head p={m(50, 26, 47, 40)} />
+          <Bone a={m(50, 36, 47, 50)} b={m(50, 60, 50, 70)} />
+          <Bone a={m(50, 60, 50, 70)} b={m(50, 76, 61, 74)} />
+          <Bone a={m(50, 76, 61, 74)} b={s(50, 92)} />
+          <Plate p={m(50, 36, 47, 50)} r={4} />
         </>
       );
     case "hinge":
+      // Peso muerto rumano: la cadera se echa atras y el tronco se inclina.
       return (
         <>
           {FLOOR}
-          <line x1={50} y1={58} x2={44} y2={92} className={styles.limb} />
-          <line x1={50} y1={58} x2={56} y2={92} className={styles.limb} />
-          <g className={styles.hinge} style={{ transformOrigin: "50px 58px" }}>
-            <circle cx={50} cy={22} r={8} className={styles.head} />
-            <line x1={50} y1={30} x2={50} y2={58} className={styles.limb} />
-            <line x1={50} y1={40} x2={50} y2={64} className={styles.limb} />
-            <g transform="translate(50 66) rotate(90)">
-              <Barbell />
-            </g>
-          </g>
+          <Head p={m(50, 26, 72, 44)} />
+          <Bone a={m(50, 36, 66, 48)} b={s(50, 60)} />
+          <Bone a={s(50, 60)} b={s(50, 76)} />
+          <Bone a={s(50, 76)} b={s(48, 92)} />
+          <Bone a={m(50, 38, 64, 50)} b={m(56, 58, 60, 76)} />
+          <Plate p={m(56, 58, 60, 76)} />
         </>
       );
     case "hipThrust":
+      // Hip thrust: hombros apoyados, la cadera sube en puente.
       return (
         <>
           {FLOOR}
-          {/* puente de gluteo: hombros fijos, la cadera sube */}
-          <circle cx={24} cy={64} r={7} className={styles.head} />
-          <g className={styles.hipY}>
-            <line x1={24} y1={66} x2={56} y2={62} className={styles.limb} />
-            <line x1={56} y1={62} x2={62} y2={84} className={styles.limb} />
-            <line x1={62} y1={84} x2={72} y2={84} className={styles.limb} />
-            <line x1={40} y1={56} x2={56} y2={56} className={styles.bar} />
-          </g>
+          <line x1={16} y1={56} x2={34} y2={56} className={styles.bench} />
+          <Head p={s(20, 53)} />
+          <Bone a={s(27, 56)} b={m(48, 78, 48, 58)} />
+          <Bone a={m(48, 78, 48, 58)} b={m(60, 76, 60, 66)} />
+          <Bone a={m(60, 76, 60, 66)} b={s(64, 86)} />
+          <Plate p={m(48, 78, 48, 58)} r={5} />
         </>
       );
     case "legExtension":
+      // Extension de cuadriceps: sentado, la parte baja de la pierna sube.
       return (
         <>
           {FLOOR}
-          {/* sentado: la parte baja de la pierna sube */}
-          <circle cx={30} cy={46} r={8} className={styles.head} />
-          <line x1={30} y1={54} x2={30} y2={70} className={styles.limb} />
-          <line x1={30} y1={70} x2={52} y2={70} className={styles.limb} />
-          <g className={styles.legExt} style={{ transformOrigin: "52px 70px" }}>
-            <line x1={52} y1={70} x2={52} y2={92} className={styles.limb} />
-            <circle cx={52} cy={92} r={4} className={styles.plate} />
-          </g>
+          <Head p={s(32, 34)} />
+          <Bone a={s(32, 44)} b={s(32, 60)} />
+          <Bone a={s(32, 60)} b={s(56, 60)} />
+          <Bone a={s(56, 60)} b={m(56, 84, 82, 58)} />
+          <Plate p={m(56, 84, 82, 58)} />
         </>
       );
     case "calfRaise":
+      // Gemelos: el cuerpo sube sobre las puntas de los pies.
       return (
         <>
           {FLOOR}
-          <g className={styles.calfY}>
-            <circle cx={50} cy={22} r={8} className={styles.head} />
-            <line x1={50} y1={30} x2={50} y2={60} className={styles.limb} />
-            <line x1={50} y1={60} x2={44} y2={88} className={styles.limb} />
-            <line x1={50} y1={60} x2={56} y2={88} className={styles.limb} />
-          </g>
+          <Head p={m(50, 24, 50, 18)} dur={1.2} />
+          <Bone a={m(50, 34, 50, 28)} b={m(50, 58, 50, 52)} dur={1.2} />
+          <Bone a={m(50, 58, 50, 52)} b={m(50, 76, 50, 70)} dur={1.2} />
+          <Bone a={m(50, 76, 50, 70)} b={m(50, 92, 50, 86)} dur={1.2} />
+          <Bone a={m(50, 92, 50, 86)} b={s(60, 94)} dur={1.2} />
         </>
       );
     case "core":
-      // Plancha: cuerpo horizontal sostenido con leve oscilacion.
+      // Plancha: cuerpo recto sobre los antebrazos, sostenido.
       return (
         <>
           {FLOOR}
-          <g className={styles.plank}>
-            <circle cx={26} cy={64} r={7} className={styles.head} />
-            <line x1={32} y1={66} x2={72} y2={74} className={styles.limb} />
-            <line x1={36} y1={67} x2={34} y2={88} className={styles.limb} />
-            <line x1={72} y1={74} x2={70} y2={88} className={styles.limb} />
-            <circle cx={50} cy={70} r={3.2} className={styles.corePulse} />
-          </g>
+          <Head p={m(24, 62, 24, 60)} dur={2.6} />
+          <Bone a={m(32, 65, 32, 63)} b={m(62, 73, 62, 71)} dur={2.6} />
+          <Bone a={m(62, 73, 62, 71)} b={s(82, 88)} dur={2.6} />
+          <Bone a={m(32, 65, 32, 63)} b={s(30, 84)} dur={2.6} />
+          <Bone a={s(30, 84)} b={s(40, 84)} dur={2.6} />
+          <circle cx={47} cy={69} r={3.2} className={styles.corePulse}>
+            <Anim attr="opacity" from={0.3} to={1} dur={1.4} />
+          </circle>
         </>
       );
     default:
@@ -253,24 +272,17 @@ export function MuscleMap({ muscles }: { muscles: MuscleGroup[] }) {
           Frente
         </text>
         <circle cx={36} cy={13} r={9} className={styles.bodyNeutral} />
-        {/* hombros */}
         <ellipse cx={22} cy={30} rx={7} ry={5} className={regionClass(has("shoulders"))} />
         <ellipse cx={50} cy={30} rx={7} ry={5} className={regionClass(has("shoulders"))} />
-        {/* pecho */}
         <ellipse cx={29} cy={41} rx={7} ry={6} className={regionClass(has("chest"))} />
         <ellipse cx={43} cy={41} rx={7} ry={6} className={regionClass(has("chest"))} />
-        {/* biceps */}
         <ellipse cx={15} cy={45} rx={4.5} ry={9} className={regionClass(has("biceps"))} />
         <ellipse cx={57} cy={45} rx={4.5} ry={9} className={regionClass(has("biceps"))} />
-        {/* antebrazos (neutro) */}
         <ellipse cx={12} cy={62} rx={3.6} ry={8} className={styles.bodyNeutral} />
         <ellipse cx={60} cy={62} rx={3.6} ry={8} className={styles.bodyNeutral} />
-        {/* abdomen */}
         <rect x={30} y={49} width={12} height={24} rx={4} className={regionClass(has("abs"))} />
-        {/* cuadriceps */}
         <ellipse cx={29} cy={92} rx={6.5} ry={16} className={regionClass(has("quads"))} />
         <ellipse cx={43} cy={92} rx={6.5} ry={16} className={regionClass(has("quads"))} />
-        {/* gemelos (frente) */}
         <ellipse cx={29} cy={122} rx={4.6} ry={12} className={regionClass(has("calves"))} />
         <ellipse cx={43} cy={122} rx={4.6} ry={12} className={regionClass(has("calves"))} />
       </g>
@@ -281,24 +293,17 @@ export function MuscleMap({ muscles }: { muscles: MuscleGroup[] }) {
           Espalda
         </text>
         <circle cx={36} cy={13} r={9} className={styles.bodyNeutral} />
-        {/* hombros (post.) */}
         <ellipse cx={22} cy={30} rx={7} ry={5} className={regionClass(has("shoulders"))} />
         <ellipse cx={50} cy={30} rx={7} ry={5} className={regionClass(has("shoulders"))} />
-        {/* espalda */}
         <rect x={26} y={34} width={20} height={24} rx={6} className={regionClass(has("back"))} />
-        {/* triceps */}
         <ellipse cx={15} cy={45} rx={4.5} ry={9} className={regionClass(has("triceps"))} />
         <ellipse cx={57} cy={45} rx={4.5} ry={9} className={regionClass(has("triceps"))} />
-        {/* antebrazos (neutro) */}
         <ellipse cx={12} cy={62} rx={3.6} ry={8} className={styles.bodyNeutral} />
         <ellipse cx={60} cy={62} rx={3.6} ry={8} className={styles.bodyNeutral} />
-        {/* gluteos */}
         <ellipse cx={29} cy={64} rx={7} ry={6} className={regionClass(has("glutes"))} />
         <ellipse cx={43} cy={64} rx={7} ry={6} className={regionClass(has("glutes"))} />
-        {/* femoral */}
         <ellipse cx={29} cy={92} rx={6.5} ry={16} className={regionClass(has("hamstrings"))} />
         <ellipse cx={43} cy={92} rx={6.5} ry={16} className={regionClass(has("hamstrings"))} />
-        {/* gemelos */}
         <ellipse cx={29} cy={122} rx={4.6} ry={12} className={regionClass(has("calves"))} />
         <ellipse cx={43} cy={122} rx={4.6} ry={12} className={regionClass(has("calves"))} />
       </g>
