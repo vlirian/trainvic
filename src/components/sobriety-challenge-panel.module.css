@@ -306,6 +306,31 @@
   stroke-linejoin: round;
 }
 
+.moodLine {
+  fill: none;
+  stroke: #34d399;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.legendRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  font-size: 0.72rem;
+}
+
+.legendMood {
+  color: #34d399;
+  font-weight: 600;
+}
+
+.legendCraving {
+  color: #f59e0b;
+  font-weight: 600;
+}
+
 .sparkEmpty {
   color: rgba(226, 232, 240, 0.68);
   text-align: center;

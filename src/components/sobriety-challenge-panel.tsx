@@ -330,32 +330,41 @@ function formatMetric(value: number | null, digits = 1): string {
   return value === null ? "Sin dato" : value.toFixed(digits);
 }
 
-function buildSparklinePath(values: number[], width: number, height: number): string {
+// Variante con dominio fijo 1-5, para que mood y craving compartan eje.
+function buildFixedSparklinePath(values: number[], width: number, height: number): string {
   if (values.length < 2) {
     return "";
   }
-
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const range = Math.max(1, max - min);
+  const min = 1;
+  const max = 5;
+  const range = max - min;
 
   return values
     .map((value, index) => {
+      const clamped = Math.min(max, Math.max(min, value));
       const x = (index / Math.max(1, values.length - 1)) * (width - 8) + 4;
-      const y = (1 - (value - min) / range) * (height - 8) + 4;
+      const y = (1 - (clamped - min) / range) * (height - 8) + 4;
       return `${index === 0 ? "M" : "L"} ${x.toFixed(2)} ${y.toFixed(2)}`;
     })
     .join(" ");
 }
 
-function readCravingSeries(data?: SobrietyData): number[] {
+function readSeries(field: "craving" | "mood", data?: SobrietyData): number[] {
   const source = data ?? readSobrietyData();
 
   return [...source.logs]
     .sort((left, right) => (left.date > right.date ? 1 : -1))
     .slice(-12)
-    .map((log) => Number(log.craving))
+    .map((log) => Number(log[field]))
     .filter((value) => Number.isFinite(value));
+}
+
+function readCravingSeries(data?: SobrietyData): number[] {
+  return readSeries("craving", data);
+}
+
+function readMoodSeries(data?: SobrietyData): number[] {
+  return readSeries("mood", data);
 }
 
 function buildDraft(log?: SobrietyLog | null): CheckinDraft {
@@ -468,6 +477,7 @@ export function SobrietyChallengePanel() {
   });
   const [summary, setSummary] = useState<SummaryState>(EMPTY_SUMMARY);
   const [cravingSeries, setCravingSeries] = useState<number[]>([]);
+  const [moodSeries, setMoodSeries] = useState<number[]>([]);
   const [message, setMessage] = useState(
     "Resumen integrado de tu app para dejar el alcohol, con acceso directo a la experiencia completa.",
   );
@@ -487,6 +497,7 @@ export function SobrietyChallengePanel() {
       setData(latestData);
       setSummary(readSummary(latestData));
       setCravingSeries(readCravingSeries(latestData));
+      setMoodSeries(readMoodSeries(latestData));
       setSettingsDraft(buildSettingsDraft(latestData.settings));
       setCheckinDraft(buildDraft(getLogForDate(latestData, selectedDate)));
       void syncSobrietyToHabitsApi();
@@ -530,7 +541,9 @@ export function SobrietyChallengePanel() {
     return Math.min(100, Math.round((summary.streak / summary.targetDays) * 100));
   }, [summary.streak, summary.targetDays]);
 
-  const cravingPath = buildSparklinePath(cravingSeries, 220, 70);
+  const cravingPath = buildFixedSparklinePath(cravingSeries, 220, 70);
+  const moodPath = buildFixedSparklinePath(moodSeries, 220, 70);
+  const hasTrend = cravingSeries.length >= 2 || moodSeries.length >= 2;
   const selectedLog = useMemo(() => getLogForDate(data, selectedDate), [data, selectedDate]);
   const calendarCells = useMemo(
     () => buildCalendarCells(calendarCursor, data.logs),
@@ -550,6 +563,7 @@ export function SobrietyChallengePanel() {
     setData(nextData);
     setSummary(readSummary(nextData));
     setCravingSeries(readCravingSeries(nextData));
+    setMoodSeries(readMoodSeries(nextData));
     setCheckinDraft(buildDraft(getLogForDate(nextData, selectedDate)));
     setSettingsDraft(buildSettingsDraft(nextData.settings));
     setMessage(nextMessage);
@@ -621,6 +635,7 @@ export function SobrietyChallengePanel() {
               setData(latestData);
               setSummary(readSummary(latestData));
               setCravingSeries(readCravingSeries(latestData));
+      setMoodSeries(readMoodSeries(latestData));
               setMessage(`Resumen actualizado a ${new Date().toLocaleTimeString("es-ES")}.`);
             }}
           >
@@ -718,18 +733,27 @@ export function SobrietyChallengePanel() {
           <div className={styles.cardHeader}>
             <div>
               <p className={styles.cardEyebrow}>Estado semanal</p>
-              <h3>Craving y estabilidad</h3>
+              <h3>Ánimo y craving</h3>
             </div>
             <span className={styles.badgeChip}>{summary.weeklyConsistency}% limpio</span>
           </div>
           <div className={styles.sparkWrap}>
-            {cravingSeries.length >= 2 ? (
-              <svg viewBox="0 0 220 70" className={styles.sparkSvg} aria-label="Tendencia de craving">
-                <path d={cravingPath} className={styles.sparkLine} />
+            {hasTrend ? (
+              <svg
+                viewBox="0 0 220 70"
+                className={styles.sparkSvg}
+                aria-label="Tendencia de animo y craving (escala 1 a 5)"
+              >
+                {moodPath ? <path d={moodPath} className={styles.moodLine} /> : null}
+                {cravingPath ? <path d={cravingPath} className={styles.sparkLine} /> : null}
               </svg>
             ) : (
-              <div className={styles.sparkEmpty}>Aun no hay suficiente historico de craving.</div>
+              <div className={styles.sparkEmpty}>Aun no hay suficiente historico todavia.</div>
             )}
+          </div>
+          <div className={styles.legendRow}>
+            <span className={styles.legendMood}>● Ánimo (sube = mejor)</span>
+            <span className={styles.legendCraving}>● Craving (baja = mejor)</span>
           </div>
           <div className={styles.metricRow}>
             <p>

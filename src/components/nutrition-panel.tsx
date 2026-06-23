@@ -56,7 +56,22 @@ type NutritionStore = {
   settings: NutritionSettings;
   days: Record<string, FoodEntry[]>;
   water: Record<string, number>;
+  favorites: FoodEntry[];
 };
+
+function sanitizeFoodEntry(value: unknown): FoodEntry | null {
+  const candidate = value as Partial<FoodEntry>;
+  if (typeof candidate?.id !== "string" || typeof candidate?.name !== "string") {
+    return null;
+  }
+  return {
+    id: candidate.id,
+    name: candidate.name,
+    proteinG: typeof candidate.proteinG === "number" ? candidate.proteinG : 0,
+    carbsG: typeof candidate.carbsG === "number" ? candidate.carbsG : 0,
+    fatG: typeof candidate.fatG === "number" ? candidate.fatG : 0,
+  } satisfies FoodEntry;
+}
 
 // Hidratacion: objetivo de vasos al dia (1 vaso ~= 250 ml).
 const WATER_GOAL_GLASSES = 8;
@@ -154,7 +169,12 @@ function readWeightPanelProfile(): { weightKg: number | null; heightCm: number |
 }
 
 function readStore(): NutritionStore {
-  const base: NutritionStore = { settings: { ...DEFAULT_SETTINGS }, days: {}, water: {} };
+  const base: NutritionStore = {
+    settings: { ...DEFAULT_SETTINGS },
+    days: {},
+    water: {},
+    favorites: [],
+  };
   if (typeof window === "undefined") {
     return base;
   }
@@ -232,7 +252,13 @@ function readStore(): NutritionStore {
       }
     }
 
-    return { settings, days, water };
+    const favorites = Array.isArray(parsed.favorites)
+      ? parsed.favorites
+          .map(sanitizeFoodEntry)
+          .filter((entry): entry is FoodEntry => entry !== null)
+      : [];
+
+    return { settings, days, water, favorites };
   } catch {
     return base;
   }
@@ -322,6 +348,7 @@ export function NutritionPanel() {
     "Ajusta tu deficit y registra lo que comes para sostener la proteina alta.",
   );
   const [foodForm, setFoodForm] = useState({ name: "", proteinG: "", carbsG: "", fatG: "" });
+  const [saveFav, setSaveFav] = useState(false);
 
   useEffect(() => {
     window.localStorage.setItem(NUTRITION_STORAGE_KEY, JSON.stringify(store));
@@ -429,20 +456,51 @@ export function NutritionPanel() {
       setMessage("Indica al menos un macro.");
       return;
     }
-    addFoodEntry({
+    const entry: FoodEntry = {
       id: globalThis.crypto.randomUUID(),
       name,
       proteinG: clampNonNegative(proteinG),
       carbsG: clampNonNegative(carbsG),
       fatG: clampNonNegative(fatG),
-    });
+    };
+    addFoodEntry(entry);
+    if (saveFav) {
+      saveFavorite(entry);
+    }
     setFoodForm({ name: "", proteinG: "", carbsG: "", fatG: "" });
-    setMessage(`Anadido: ${name}.`);
+    setMessage(saveFav ? `Anadido y guardado en favoritos: ${name}.` : `Anadido: ${name}.`);
   }
 
   function addQuickFood(preset: FoodEntry) {
     addFoodEntry({ ...preset, id: globalThis.crypto.randomUUID() });
     setMessage(`Anadido: ${preset.name}.`);
+  }
+
+  function saveFavorite(entry: FoodEntry) {
+    setStore((current) => {
+      const exists = current.favorites.some(
+        (favorite) => favorite.name.toLowerCase() === entry.name.toLowerCase(),
+      );
+      if (exists) {
+        return current;
+      }
+      return {
+        ...current,
+        favorites: [...current.favorites, { ...entry, id: globalThis.crypto.randomUUID() }],
+      };
+    });
+  }
+
+  function removeFavorite(id: string) {
+    setStore((current) => ({
+      ...current,
+      favorites: current.favorites.filter((favorite) => favorite.id !== id),
+    }));
+  }
+
+  function saveEntryAsFavorite(entry: FoodEntry) {
+    saveFavorite(entry);
+    setMessage(`Guardado en favoritos: ${entry.name}.`);
   }
 
   function removeFoodEntry(id: string) {
@@ -709,6 +767,34 @@ export function NutritionPanel() {
             </div>
           </div>
 
+          {store.favorites.length > 0 ? (
+            <div className={styles.quickFoods}>
+              <p className={styles.subLabel}>Tus favoritos</p>
+              <div className={styles.quickChips}>
+                {store.favorites.map((favorite) => (
+                  <span key={favorite.id} className={styles.favChip}>
+                    <button
+                      type="button"
+                      className={styles.favChipAdd}
+                      onClick={() => addQuickFood(favorite)}
+                    >
+                      {favorite.name}
+                      <small>{Math.round(entryKcal(favorite))} kcal</small>
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.favChipRemove}
+                      aria-label={`Quitar favorito ${favorite.name}`}
+                      onClick={() => removeFavorite(favorite.id)}
+                    >
+                      ×
+                    </button>
+                  </span>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
           <div className={styles.quickFoods}>
             <p className={styles.subLabel}>Anadir rapido</p>
             <div className={styles.quickChips}>
@@ -759,6 +845,14 @@ export function NutritionPanel() {
                 Anadir
               </button>
             </div>
+            <label className={styles.favCheck}>
+              <input
+                type="checkbox"
+                checked={saveFav}
+                onChange={(event) => setSaveFav(event.currentTarget.checked)}
+              />
+              <span>Guardar como favorito al añadir</span>
+            </label>
           </div>
 
           <div className={styles.foodList}>
@@ -774,13 +868,24 @@ export function NutritionPanel() {
                       {Math.round(entry.fatG)} · {Math.round(entryKcal(entry))} kcal
                     </small>
                   </div>
-                  <button
-                    type="button"
-                    className={styles.removeButton}
-                    onClick={() => removeFoodEntry(entry.id)}
-                  >
-                    Quitar
-                  </button>
+                  <div className={styles.foodItemActions}>
+                    <button
+                      type="button"
+                      className={styles.favSaveButton}
+                      aria-label={`Guardar ${entry.name} en favoritos`}
+                      title="Guardar en favoritos"
+                      onClick={() => saveEntryAsFavorite(entry)}
+                    >
+                      ★
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.removeButton}
+                      onClick={() => removeFoodEntry(entry.id)}
+                    >
+                      Quitar
+                    </button>
+                  </div>
                 </div>
               ))
             )}

@@ -398,6 +398,71 @@
   font-size: 0.66rem;
 }
 
+.favChip {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.favChipAdd {
+  display: grid;
+  gap: 0.1rem;
+  border: none;
+  background: transparent;
+  color: var(--foreground);
+  padding: 0.42rem 0.55rem;
+  font-size: 0.78rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.favChipAdd small {
+  color: var(--muted-text);
+  font-size: 0.66rem;
+}
+
+.favChipRemove {
+  border: none;
+  border-left: 1px solid rgba(251, 191, 36, 0.3);
+  background: transparent;
+  color: var(--danger-2);
+  padding: 0 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.favCheck {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted-text);
+  font-size: 0.76rem;
+}
+
+.favCheck input {
+  width: auto;
+}
+
+.foodItemActions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.favSaveButton {
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  background: transparent;
+  color: #fbbf24;
+  border-radius: 10px;
+  padding: 0.32rem 0.5rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
 .foodForm {
   display: grid;
   gap: 0.45rem;
