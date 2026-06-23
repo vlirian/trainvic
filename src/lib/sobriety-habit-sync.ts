@@ -112,6 +112,67 @@ export function syncSobrietyFromHabit(date: string, completed: boolean) {
   });
 }
 
+// Reconciliacion inversa: vuelca al Reto los dias en que el habito "Sin Alcohol"
+// esta marcado como cumplido, para no tener que repetir el registro. Solo anade
+// (drank = "no") en dias sin entrada o con estado sin definir; nunca pisa un
+// "yes" registrado explicitamente en el Reto.
+export async function syncSobrietyFromHabitsApi() {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  let payload: {
+    habits?: Array<{ id: string; logs?: Array<{ date: string; completed: boolean }> }>;
+  };
+  try {
+    const response = await fetch(`/api/habits?days=365&t=${Date.now()}`, { cache: "no-store" });
+    if (!response.ok) {
+      return;
+    }
+    payload = await response.json();
+  } catch {
+    return;
+  }
+
+  const habit = payload.habits?.find((entry) => entry.id === SOBRIETY_HABIT_ID);
+  if (!habit?.logs) {
+    return;
+  }
+
+  const data = readSobrietyData();
+  const logs = Array.isArray(data.logs) ? [...data.logs] : [];
+  const byDate = new Map(logs.map((log) => [log.date, log] as const));
+  let changed = false;
+
+  for (const log of habit.logs) {
+    if (!log.completed) {
+      continue;
+    }
+    const existing = byDate.get(log.date);
+    if (!existing) {
+      const entry: SobrietyLog = {
+        date: log.date,
+        drank: "no",
+        mood: 3,
+        craving: 3,
+        trigger: "",
+        helped: "",
+        note: "",
+      };
+      logs.push(entry);
+      byDate.set(log.date, entry);
+      changed = true;
+    } else if (existing.drank !== "no" && existing.drank !== "yes") {
+      existing.drank = "no";
+      changed = true;
+    }
+  }
+
+  if (changed) {
+    writeSobrietyData({ ...data, logs });
+  }
+}
+
 export async function syncSobrietyToHabitsApi() {
   if (typeof window === "undefined") {
     return;

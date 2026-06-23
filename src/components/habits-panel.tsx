@@ -332,7 +332,11 @@ export function HabitsPanel({ habits: initialHabits }: HabitsPanelProps) {
       startTransition(() => {
         setHabits(latestHabits);
       });
-      syncSobrietyFromHabit(selectedDateKey, completed);
+      // Marcar todos incluye "Sin Alcohol" (dia sin beber); pero limpiar el dia
+      // no debe registrar una recaida en el Reto.
+      if (completed) {
+        syncSobrietyFromHabit(selectedDateKey, true);
+      }
       setMessage(
         completed
           ? `Todos los hábitos marcados para ${selectedDateLabel}.`

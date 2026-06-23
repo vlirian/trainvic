@@ -3,7 +3,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./sobriety-challenge-panel.module.css";
-import { syncSobrietyToHabitsApi, SOBRIETY_UPDATED_EVENT } from "@/lib/sobriety-habit-sync";
+import {
+  syncSobrietyFromHabitsApi,
+  syncSobrietyToHabitsApi,
+  SOBRIETY_UPDATED_EVENT,
+} from "@/lib/sobriety-habit-sync";
 
 const STORAGE_KEY = "retoSinAlcoholData";
 const LEGACY_APP_URL = "/legacy/mireto/";
@@ -539,6 +543,11 @@ export function SobrietyChallengePanel() {
   const [settingsDraft, setSettingsDraft] = useState<SettingsDraft>(
     buildSettingsDraft(DEFAULT_SOBRIETY_SETTINGS),
   );
+
+  useEffect(() => {
+    // Al abrir el Reto, importa los dias de "Sin Alcohol" marcados en Habitos.
+    void syncSobrietyFromHabitsApi();
+  }, []);
 
   useEffect(() => {
     const refresh = () => {
