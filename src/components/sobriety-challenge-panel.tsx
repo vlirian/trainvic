@@ -52,6 +52,8 @@ type SobrietyData = {
 type SummaryState = {
   challengeName: string;
   streak: number;
+  bestStreak: number;
+  targetDays: number;
   dryDays: number;
   moneySaved: number;
   currencyCode: string;
@@ -95,6 +97,8 @@ type CalendarCell = {
 const EMPTY_SUMMARY: SummaryState = {
   challengeName: "Reto sin alcohol",
   streak: 0,
+  bestStreak: 0,
+  targetDays: 90,
   dryDays: 0,
   moneySaved: 0,
   currencyCode: "EUR",
@@ -214,6 +218,23 @@ function getCurrencySymbol(code: string): string {
   return upper;
 }
 
+// Mejor racha historica: tramo mas largo de dias naturales consecutivos
+// marcados como "sin beber".
+function computeBestStreak(logs: SobrietyLog[]): number {
+  const dryDates = [...new Set(logs.filter((log) => log.drank === "no").map((log) => log.date))]
+    .sort();
+  let best = 0;
+  let run = 0;
+  let prev: number | null = null;
+  for (const date of dryDates) {
+    const time = new Date(`${date}T00:00:00`).getTime();
+    run = prev !== null && time - prev === 86400000 ? run + 1 : 1;
+    best = Math.max(best, run);
+    prev = time;
+  }
+  return best;
+}
+
 function computeStreak(logs: SobrietyLog[]): number {
   const sorted = [...logs]
     .filter((log) => typeof log.date === "string")
@@ -241,6 +262,8 @@ function readSummary(data?: SobrietyData): SummaryState {
       .sort((left, right) => (left.date < right.date ? 1 : -1));
     const dryDays = sortedLogs.filter((log) => log.drank === "no").length;
     const streak = computeStreak(sortedLogs);
+    const bestStreak = Math.max(computeBestStreak(sortedLogs), streak);
+    const targetDays = Math.max(7, Number(settings.targetDays ?? 90) || 90);
     const dailySpendEstimate = Number(settings.dailySpendEstimate ?? 0);
     const moneySaved = dryDays * (Number.isFinite(dailySpendEstimate) ? dailySpendEstimate : 0);
     const last7 = sortedLogs.slice(0, 7);
@@ -275,6 +298,8 @@ function readSummary(data?: SobrietyData): SummaryState {
     return {
       challengeName: settings.challengeName?.trim() || "Reto sin alcohol",
       streak,
+      bestStreak,
+      targetDays,
       dryDays,
       moneySaved,
       currencyCode: settings.currencyCode?.trim() || "EUR",
@@ -488,6 +513,13 @@ export function SobrietyChallengePanel() {
     return Math.min(100, Math.round((summary.streak / summary.nextBadgeDays) * 100));
   }, [summary.nextBadgeDays, summary.streak]);
 
+  const targetProgress = useMemo(() => {
+    if (summary.targetDays <= 0) {
+      return 0;
+    }
+    return Math.min(100, Math.round((summary.streak / summary.targetDays) * 100));
+  }, [summary.streak, summary.targetDays]);
+
   const cravingPath = buildSparklinePath(cravingSeries, 220, 70);
   const selectedLog = useMemo(() => getLogForDate(data, selectedDate), [data, selectedDate]);
   const calendarCells = useMemo(
@@ -624,6 +656,17 @@ export function SobrietyChallengePanel() {
           <p>Calculado con tu gasto diario medio configurado.</p>
         </article>
         <article className={styles.kpiCard}>
+          <span>Mejor racha</span>
+          <strong>{summary.bestStreak} dias</strong>
+          <p>
+            {summary.bestStreak > summary.streak
+              ? "Tu record a batir"
+              : summary.bestStreak > 0
+                ? "Estas en tu mejor racha"
+                : "Aun sin racha registrada"}
+          </p>
+        </article>
+        <article className={styles.kpiCard}>
           <span>Riesgo actual</span>
           <strong>{summary.riskLabel}</strong>
           <p>Basado en craving reciente y consistencia semanal.</p>
@@ -647,6 +690,18 @@ export function SobrietyChallengePanel() {
               ? "Ya superaste todos los hitos definidos en la app original."
               : `Vas ${summary.streak}/${summary.nextBadgeDays} dias hacia la siguiente insignia.`}
           </p>
+
+          <div className={styles.targetBlock}>
+            <div className={styles.targetHead}>
+              <span>Objetivo del reto</span>
+              <span className={styles.badgeChip}>
+                {summary.streak}/{summary.targetDays} dias · {targetProgress}%
+              </span>
+            </div>
+            <div className={styles.track}>
+              <div className={styles.fill} style={{ width: `${Math.max(4, targetProgress)}%` }} />
+            </div>
+          </div>
         </article>
 
         <article className={styles.sparkCard}>

@@ -117,8 +117,29 @@
   gap: 0.72rem;
 }
 
+.kpiGrid {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
 .insightGrid {
   grid-template-columns: 1fr 1fr;
+}
+
+.targetBlock {
+  margin-top: 0.7rem;
+}
+
+.targetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.targetHead span:first-child {
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .kpiCard,

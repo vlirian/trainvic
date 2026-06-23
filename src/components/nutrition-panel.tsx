@@ -13,6 +13,8 @@ const KCAL_PER_G_PROTEIN = 4;
 const KCAL_PER_G_CARB = 4;
 const KCAL_PER_G_FAT = 9;
 
+const WEEKDAY_INITIALS = ["D", "L", "M", "X", "J", "V", "S"];
+
 type Sex = "male" | "female";
 
 type ActivityLevel = {
@@ -338,19 +340,31 @@ export function NutritionPanel() {
   );
   const todayTotals = useMemo(() => sumEntries(todayEntries), [todayEntries]);
 
-  const last7 = useMemo(() => {
+  const week = useMemo(() => {
     const today = new Date(`${selectedDate}T00:00:00`);
-    const values: number[] = [];
+    const days: { key: string; label: string; kcal: number; proteinG: number }[] = [];
     for (let offset = 6; offset >= 0; offset -= 1) {
       const date = new Date(today);
       date.setDate(date.getDate() - offset);
-      const entries = store.days[toDateKey(date)] ?? [];
-      values.push(sumEntries(entries).kcal);
+      const totals = sumEntries(store.days[toDateKey(date)] ?? []);
+      days.push({
+        key: toDateKey(date),
+        label: WEEKDAY_INITIALS[date.getDay()],
+        kcal: totals.kcal,
+        proteinG: totals.proteinG,
+      });
     }
-    return values;
+    return days;
   }, [selectedDate, store.days]);
-  const trackedDays = last7.filter((value) => value > 0).length;
-  const avgKcal = trackedDays > 0 ? Math.round(last7.reduce((a, b) => a + b, 0) / trackedDays) : 0;
+  const trackedDays = week.filter((day) => day.kcal > 0).length;
+  const avgKcal =
+    trackedDays > 0
+      ? Math.round(week.reduce((sum, day) => sum + day.kcal, 0) / trackedDays)
+      : 0;
+  const proteinDaysHit = week.filter(
+    (day) => day.proteinG > 0 && day.proteinG >= settings.proteinTargetG * 0.9,
+  ).length;
+  const weekChartMax = Math.max(targetKcal, ...week.map((day) => day.kcal), 1) * 1.12;
 
   function updateSetting<Key extends keyof NutritionSettings>(
     key: Key,
@@ -717,6 +731,77 @@ export function NutritionPanel() {
             <small>{trackedDays}/7 dias registrados</small>
           </div>
         </article>
+      </section>
+
+      <section className={styles.weekCard}>
+        <div className={styles.weekHead}>
+          <div>
+            <p className={styles.cardEyebrow}>Tendencia</p>
+            <h3>Calorías de los últimos 7 días</h3>
+          </div>
+          <div className={styles.adherenceRow}>
+            <span className={styles.adherencePill}>Proteína {proteinDaysHit}/7 días</span>
+            <span className={styles.adherencePill}>
+              Media {avgKcal > 0 ? `${avgKcal} kcal` : "—"}
+            </span>
+          </div>
+        </div>
+
+        <div className={styles.chartWrap}>
+          <svg
+            viewBox="0 0 240 104"
+            className={styles.kcalChart}
+            role="img"
+            aria-label="Calorias de los ultimos 7 dias frente al objetivo"
+          >
+            {(() => {
+              const baseY = 86;
+              const topY = 8;
+              const h = baseY - topY;
+              const slot = 240 / 7;
+              const barWidth = 20;
+              const targetY = baseY - Math.min(targetKcal / weekChartMax, 1) * h;
+              return (
+                <>
+                  <line
+                    x1={0}
+                    y1={targetY}
+                    x2={240}
+                    y2={targetY}
+                    className={styles.chartTargetLine}
+                  />
+                  {week.map((day, index) => {
+                    const x = index * slot + (slot - barWidth) / 2;
+                    const barHeight = day.kcal > 0 ? Math.max((day.kcal / weekChartMax) * h, 2) : 0;
+                    const over = day.kcal > targetKcal * 1.02;
+                    const fill =
+                      day.kcal === 0 ? "rgba(148,163,184,0.22)" : over ? "#f87171" : "#34d399";
+                    return (
+                      <g key={day.key}>
+                        <rect
+                          x={x}
+                          y={baseY - barHeight}
+                          width={barWidth}
+                          height={barHeight}
+                          rx={3}
+                          fill={fill}
+                        />
+                        <text x={x + barWidth / 2} y={100} className={styles.chartDayLabel}>
+                          {day.label}
+                        </text>
+                      </g>
+                    );
+                  })}
+                </>
+              );
+            })()}
+          </svg>
+          <p className={styles.chartLegend}>
+            <span className={styles.legendDot} data-tone="ok" /> En/bajo objetivo
+            <span className={styles.legendDot} data-tone="over" /> Pasado
+            <span className={styles.legendTarget} /> Objetivo {Math.round(targetKcal)} kcal
+          </p>
+        </div>
       </section>
     </section>
   );
