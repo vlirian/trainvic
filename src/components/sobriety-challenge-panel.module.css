@@ -286,6 +286,10 @@
   flex-wrap: wrap;
 }
 
+.hiddenInput {
+  display: none;
+}
+
 .analyticsGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;

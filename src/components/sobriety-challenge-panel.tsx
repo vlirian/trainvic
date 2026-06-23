@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import styles from "./sobriety-challenge-panel.module.css";
 import { syncSobrietyToHabitsApi, SOBRIETY_UPDATED_EVENT } from "@/lib/sobriety-habit-sync";
@@ -526,6 +526,7 @@ export function SobrietyChallengePanel() {
   const [summary, setSummary] = useState<SummaryState>(EMPTY_SUMMARY);
   const [cravingSeries, setCravingSeries] = useState<number[]>([]);
   const [moodSeries, setMoodSeries] = useState<number[]>([]);
+  const importInputRef = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState(
     "Resumen integrado de tu app para dejar el alcohol, con acceso directo a la experiencia completa.",
   );
@@ -655,6 +656,37 @@ export function SobrietyChallengePanel() {
       "application/json",
     );
     setMessage("Progreso exportado como JSON.");
+  }
+
+  async function handleImportFile(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) {
+      return;
+    }
+    try {
+      const parsed = JSON.parse(await file.text()) as Partial<SobrietyData>;
+      const importedLogs = Array.isArray(parsed.logs) ? parsed.logs.map(normalizeLog) : [];
+      if (importedLogs.length === 0 && !parsed.settings) {
+        setMessage("El archivo no contiene datos del reto.");
+        return;
+      }
+      // Fusion por fecha: los registros importados sustituyen a los del mismo dia.
+      const byDate = new Map<string, SobrietyLog>();
+      for (const log of data.logs) {
+        byDate.set(log.date, log);
+      }
+      for (const log of importedLogs) {
+        byDate.set(log.date, log);
+      }
+      const nextData: SobrietyData = {
+        settings: { ...DEFAULT_SOBRIETY_SETTINGS, ...data.settings, ...(parsed.settings ?? {}) },
+        logs: [...byDate.values()],
+      };
+      await persist(nextData, `Importados ${importedLogs.length} registros del archivo.`);
+    } catch {
+      setMessage("No se pudo leer el archivo JSON.");
+    }
   }
 
   function exportCsv() {
@@ -1392,6 +1424,20 @@ export function SobrietyChallengePanel() {
             <button type="button" className={styles.ghostButton} onClick={exportJson}>
               Exportar JSON
             </button>
+            <button
+              type="button"
+              className={styles.ghostButton}
+              onClick={() => importInputRef.current?.click()}
+            >
+              Importar JSON
+            </button>
+            <input
+              ref={importInputRef}
+              type="file"
+              accept="application/json"
+              className={styles.hiddenInput}
+              onChange={handleImportFile}
+            />
           </div>
         </div>
 
