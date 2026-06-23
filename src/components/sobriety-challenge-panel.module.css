@@ -210,11 +210,82 @@
   color: #86efac;
 }
 
+.patternsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  margin-top: 0.7rem;
+}
+
+.patternsTitle {
+  font-size: 0.84rem;
+  margin-bottom: 0.5rem;
+}
+
+.patternList {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.patternRow {
+  display: grid;
+  gap: 0.28rem;
+}
+
+.patternHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.patternLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.patternCount {
+  font-size: 0.74rem;
+  color: rgba(226, 232, 240, 0.7);
+  white-space: nowrap;
+}
+
+.patternRelapse {
+  color: #f87171;
+  font-style: normal;
+}
+
+.patternTrack {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.patternFillRisk {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f59e0b, #f87171);
+}
+
+.patternFillGood {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22c55e, #34d399);
+}
+
+@media (max-width: 640px) {
+  .patternsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .kpiCard,
 .progressCard,
 .sparkCard,
 .notesCard,
 .healthCard,
+.patternsCard,
 .embedCard,
 .nativeCard,
 .formCard,

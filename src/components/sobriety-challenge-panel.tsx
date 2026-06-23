@@ -245,6 +245,27 @@ function computeBestStreak(logs: SobrietyLog[]): number {
   return best;
 }
 
+type PatternStat = { label: string; count: number; drinkCount: number };
+
+// Agrupa por el texto de un campo libre (trigger / helped) para ver patrones.
+function analyzeField(logs: SobrietyLog[], field: "trigger" | "helped"): PatternStat[] {
+  const map = new Map<string, PatternStat>();
+  for (const log of logs) {
+    const raw = String(log[field] ?? "").trim();
+    if (!raw) {
+      continue;
+    }
+    const key = raw.toLowerCase();
+    const existing = map.get(key) ?? { label: raw, count: 0, drinkCount: 0 };
+    existing.count += 1;
+    if (log.drank === "yes") {
+      existing.drinkCount += 1;
+    }
+    map.set(key, existing);
+  }
+  return [...map.values()].sort((left, right) => right.count - left.count).slice(0, 5);
+}
+
 function computeStreak(logs: SobrietyLog[]): number {
   const sorted = [...logs]
     .filter((log) => typeof log.date === "string")
@@ -557,6 +578,10 @@ export function SobrietyChallengePanel() {
     () => [...data.logs].sort((left, right) => (left.date < right.date ? 1 : -1)).slice(0, 6),
     [data.logs],
   );
+  const triggerStats = useMemo(() => analyzeField(data.logs, "trigger"), [data.logs]);
+  const helperStats = useMemo(() => analyzeField(data.logs, "helped"), [data.logs]);
+  const maxTriggerCount = Math.max(...triggerStats.map((item) => item.count), 1);
+  const maxHelperCount = Math.max(...helperStats.map((item) => item.count), 1);
 
   async function persist(nextData: SobrietyData, nextMessage: string) {
     writeSobrietyData(nextData);
@@ -1186,6 +1211,74 @@ export function SobrietyChallengePanel() {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      <section className={styles.patternsCard}>
+        <div className={styles.cardHeader}>
+          <div>
+            <p className={styles.cardEyebrow}>Patrones</p>
+            <h3>Disparadores y apoyos</h3>
+          </div>
+          <span className={styles.message}>Aprende de tus check-ins para anticiparte.</span>
+        </div>
+        <div className={styles.patternsGrid}>
+          <article>
+            <h4 className={styles.patternsTitle}>Disparadores más frecuentes</h4>
+            {triggerStats.length === 0 ? (
+              <p className={styles.emptyState}>
+                Anota el campo &quot;Trigger&quot; en tus check-ins para detectar patrones.
+              </p>
+            ) : (
+              <div className={styles.patternList}>
+                {triggerStats.map((stat) => (
+                  <div key={stat.label} className={styles.patternRow}>
+                    <div className={styles.patternHead}>
+                      <span className={styles.patternLabel}>{stat.label}</span>
+                      <span className={styles.patternCount}>
+                        {stat.count}×
+                        {stat.drinkCount > 0 ? (
+                          <em className={styles.patternRelapse}> · {stat.drinkCount} con consumo</em>
+                        ) : null}
+                      </span>
+                    </div>
+                    <div className={styles.patternTrack}>
+                      <div
+                        className={styles.patternFillRisk}
+                        style={{ width: `${Math.max(8, (stat.count / maxTriggerCount) * 100)}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </article>
+
+          <article>
+            <h4 className={styles.patternsTitle}>Lo que más te ayuda</h4>
+            {helperStats.length === 0 ? (
+              <p className={styles.emptyState}>
+                Anota el campo &quot;Qué te ayudó&quot; para reforzar lo que funciona.
+              </p>
+            ) : (
+              <div className={styles.patternList}>
+                {helperStats.map((stat) => (
+                  <div key={stat.label} className={styles.patternRow}>
+                    <div className={styles.patternHead}>
+                      <span className={styles.patternLabel}>{stat.label}</span>
+                      <span className={styles.patternCount}>{stat.count}×</span>
+                    </div>
+                    <div className={styles.patternTrack}>
+                      <div
+                        className={styles.patternFillGood}
+                        style={{ width: `${Math.max(8, (stat.count / maxHelperCount) * 100)}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </article>
         </div>
       </section>
 
