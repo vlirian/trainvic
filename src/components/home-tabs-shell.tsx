@@ -8,6 +8,12 @@ import { formatDistance, formatDuration } from "@/lib/format";
 import { type DayFocus, getPlanForDate, getStrengthForPlan, MUSCLE_LABELS } from "@/lib/training-plan";
 import { ExerciseAnimation, MuscleMap } from "@/components/exercise-figure";
 import {
+  getNutritionDaySummary,
+  type NutritionDaySummary,
+  nutritionDateKey,
+  readNutritionStore,
+} from "@/lib/nutrition";
+import {
   BRAND_SETTINGS_STORAGE_KEY,
   DEFAULT_BRAND_SETTINGS,
   normalizeBrandSettings,
@@ -353,6 +359,13 @@ export function HomeTabsShell({
   const todayPlan = useMemo(() => getPlanForDate(new Date()), []);
   const todayStrength = useMemo(() => getStrengthForPlan(todayPlan), [todayPlan]);
   const [openExerciseId, setOpenExerciseId] = useState<string | null>(null);
+  const [nutritionSummary, setNutritionSummary] = useState<NutritionDaySummary | null>(null);
+
+  useEffect(() => {
+    setNutritionSummary(
+      getNutritionDaySummary(readNutritionStore(), nutritionDateKey(new Date())),
+    );
+  }, [activeTab]);
   const weeklyChallenges = useMemo(
     () =>
       challenges.filter(
@@ -710,6 +723,71 @@ export function HomeTabsShell({
                     </p>
                   </article>
                 </section>
+
+                {nutritionSummary ? (
+                  <section className={styles.nutritionCard}>
+                    <div className={styles.nutritionHead}>
+                      <div>
+                        <p className={styles.eyebrow}>Nutrición de hoy</p>
+                        <h3>
+                          {Math.round(nutritionSummary.kcal)} /{" "}
+                          {Math.round(nutritionSummary.targetKcal)} kcal
+                        </h3>
+                        <p className={styles.nutritionRemaining}>
+                          {nutritionSummary.kcal <= nutritionSummary.targetKcal
+                            ? `Te quedan ${Math.round(nutritionSummary.targetKcal - nutritionSummary.kcal)} kcal · Agua ${nutritionSummary.glasses}/${nutritionSummary.waterGoalGlasses} vasos`
+                            : `Pasado ${Math.round(nutritionSummary.kcal - nutritionSummary.targetKcal)} kcal · Agua ${nutritionSummary.glasses}/${nutritionSummary.waterGoalGlasses} vasos`}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        className={styles.nutritionCta}
+                        onClick={() => {
+                          beginTabTransition(() => setActiveTab("nutricion"));
+                        }}
+                      >
+                        Registrar comida →
+                      </button>
+                    </div>
+                    <div className={styles.nutritionBars}>
+                      {[
+                        {
+                          label: "Proteína",
+                          current: nutritionSummary.proteinG,
+                          target: nutritionSummary.proteinTargetG,
+                        },
+                        {
+                          label: "Carbos",
+                          current: nutritionSummary.carbsG,
+                          target: nutritionSummary.carbsTargetG,
+                        },
+                        {
+                          label: "Grasas",
+                          current: nutritionSummary.fatG,
+                          target: nutritionSummary.fatTargetG,
+                        },
+                      ].map((macro) => {
+                        const ratio = macro.target > 0 ? macro.current / macro.target : 0;
+                        return (
+                          <div key={macro.label} className={styles.nutritionBar}>
+                            <div className={styles.nutritionBarTop}>
+                              <span>{macro.label}</span>
+                              <strong>
+                                {Math.round(macro.current)}/{Math.round(macro.target)} g
+                              </strong>
+                            </div>
+                            <div className={styles.nutritionTrack}>
+                              <div
+                                className={styles.nutritionFill}
+                                style={{ width: `${Math.min(ratio, 1) * 100}%` }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </section>
+                ) : null}
 
                 <section className={styles.premiumQuickBar}>
                   <article className={styles.coachCard}>
