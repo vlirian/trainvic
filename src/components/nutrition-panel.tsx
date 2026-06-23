@@ -55,7 +55,12 @@ type FoodEntry = {
 type NutritionStore = {
   settings: NutritionSettings;
   days: Record<string, FoodEntry[]>;
+  water: Record<string, number>;
 };
+
+// Hidratacion: objetivo de vasos al dia (1 vaso ~= 250 ml).
+const WATER_GOAL_GLASSES = 8;
+const ML_PER_GLASS = 250;
 
 // Perfil inicial del usuario (spec): 1.73 m, 95 kg, recomposicion agresiva,
 // alta proteina (~190 g), ciclismo como cardio.
@@ -149,7 +154,7 @@ function readWeightPanelProfile(): { weightKg: number | null; heightCm: number |
 }
 
 function readStore(): NutritionStore {
-  const base: NutritionStore = { settings: { ...DEFAULT_SETTINGS }, days: {} };
+  const base: NutritionStore = { settings: { ...DEFAULT_SETTINGS }, days: {}, water: {} };
   if (typeof window === "undefined") {
     return base;
   }
@@ -219,7 +224,15 @@ function readStore(): NutritionStore {
       settings.heightCm = fromWeightPanel.heightCm;
     }
 
-    return { settings, days };
+    const water: Record<string, number> = {};
+    const rawWater = parsed.water ?? {};
+    for (const [dateKey, glasses] of Object.entries(rawWater)) {
+      if (typeof glasses === "number" && glasses > 0) {
+        water[dateKey] = Math.round(glasses);
+      }
+    }
+
+    return { settings, days, water };
   } catch {
     return base;
   }
@@ -442,8 +455,23 @@ export function NutritionPanel() {
     }));
   }
 
+  function changeWater(delta: number) {
+    setStore((current) => {
+      const next = Math.max(0, (current.water[selectedDate] ?? 0) + delta);
+      const water = { ...current.water };
+      if (next === 0) {
+        delete water[selectedDate];
+      } else {
+        water[selectedDate] = next;
+      }
+      return { ...current, water };
+    });
+  }
+
   const kcalRatio = targetKcal > 0 ? todayTotals.kcal / targetKcal : 0;
   const kcalRemaining = Math.round(targetKcal - todayTotals.kcal);
+  const glasses = store.water[selectedDate] ?? 0;
+  const waterLiters = (glasses * ML_PER_GLASS) / 1000;
 
   return (
     <section className={styles.panel}>
@@ -646,6 +674,39 @@ export function NutritionPanel() {
             <MacroBar label="Proteina" current={todayTotals.proteinG} target={settings.proteinTargetG} unit="g" />
             <MacroBar label="Carbohidratos" current={todayTotals.carbsG} target={carbsTargetG} unit="g" />
             <MacroBar label="Grasas" current={todayTotals.fatG} target={settings.fatTargetG} unit="g" />
+          </div>
+
+          <div className={styles.hydration}>
+            <div className={styles.hydrationTop}>
+              <span className={styles.subLabel}>Hidratación</span>
+              <strong>
+                {glasses}/{WATER_GOAL_GLASSES} vasos · {waterLiters.toFixed(2)} L
+              </strong>
+            </div>
+            <div className={styles.glassRow}>
+              {Array.from({ length: WATER_GOAL_GLASSES }).map((_, index) => (
+                <span
+                  key={index}
+                  className={index < glasses ? styles.glassFull : styles.glassEmpty}
+                  aria-hidden="true"
+                />
+              ))}
+              {glasses > WATER_GOAL_GLASSES ? (
+                <span className={styles.glassExtra}>+{glasses - WATER_GOAL_GLASSES}</span>
+              ) : null}
+            </div>
+            <div className={styles.hydrationActions}>
+              <button type="button" className={styles.waterButton} onClick={() => changeWater(-1)}>
+                −
+              </button>
+              <button
+                type="button"
+                className={styles.waterButtonPrimary}
+                onClick={() => changeWater(1)}
+              >
+                + vaso (250 ml)
+              </button>
+            </div>
           </div>
 
           <div className={styles.quickFoods}>

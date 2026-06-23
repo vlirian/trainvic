@@ -8,6 +8,16 @@ import { syncSobrietyToHabitsApi, SOBRIETY_UPDATED_EVENT } from "@/lib/sobriety-
 const STORAGE_KEY = "retoSinAlcoholData";
 const LEGACY_APP_URL = "/legacy/mireto/";
 const BADGE_DAYS = [1, 3, 7, 14, 30, 90, 180, 365, 730, 1825];
+const HEALTH_MILESTONES: { days: number; title: string; detail: string }[] = [
+  { days: 1, title: "Primer día", detail: "El cuerpo empieza a eliminar el alcohol y mejora la hidratación." },
+  { days: 3, title: "72 horas", detail: "Suele mejorar el sueño y baja el pico de ansiedad inicial." },
+  { days: 7, title: "1 semana", detail: "Energía más estable y mejor aspecto de la piel." },
+  { days: 14, title: "2 semanas", detail: "Mejor digestión y menos calorías líquidas: ayuda a tu déficit." },
+  { days: 30, title: "1 mes", detail: "La grasa del hígado se reduce y mejora la concentración." },
+  { days: 90, title: "3 meses", detail: "Sueño profundo más estable y mejor salud cardiovascular." },
+  { days: 180, title: "6 meses", detail: "Energía y estado de ánimo notablemente mejores." },
+  { days: 365, title: "1 año", detail: "Reducción significativa de riesgos a largo plazo." },
+];
 const MONTH_NAMES = [
   "Enero",
   "Febrero",
@@ -1123,6 +1133,36 @@ export function SobrietyChallengePanel() {
             </div>
           </form>
         ) : null}
+      </section>
+
+      <section className={styles.healthCard}>
+        <div className={styles.cardHeader}>
+          <div>
+            <p className={styles.cardEyebrow}>Beneficios por tiempo</p>
+            <h3>Hitos de salud sin alcohol</h3>
+          </div>
+          <span className={styles.badgeChip}>{summary.streak} dias de racha</span>
+        </div>
+        <div className={styles.milestoneList}>
+          {HEALTH_MILESTONES.map((milestone) => {
+            const unlocked = summary.streak >= milestone.days;
+            return (
+              <article
+                key={milestone.days}
+                className={unlocked ? styles.milestoneUnlocked : styles.milestoneLocked}
+              >
+                <div className={styles.milestoneIcon}>{unlocked ? "✓" : milestone.days}</div>
+                <div>
+                  <strong>{milestone.title}</strong>
+                  <p>{milestone.detail}</p>
+                </div>
+                <span className={styles.milestoneStatus}>
+                  {unlocked ? "Logrado" : `en ${milestone.days - summary.streak} dias`}
+                </span>
+              </article>
+            );
+          })}
+        </div>
       </section>
 
       <section className={styles.notesCard}>
