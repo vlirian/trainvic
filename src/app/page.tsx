@@ -7,6 +7,7 @@ import {
   getChallenges,
   getHabitsOverview,
   getSavedRoutes,
+  syncStepHabitFromActivities,
 } from "@/lib/db";
 import { getStravaStatus } from "@/lib/strava";
 
@@ -153,6 +154,8 @@ export default async function Home({
     summariseStats();
   const stravaStatus = getStravaStatus();
   const challenges = getChallenges();
+  // Refleja en el habito de pasos los dias que alcanzan la distancia objetivo.
+  syncStepHabitFromActivities();
   const habits = getHabitsOverview({ days: 365 });
   const savedRoutes = getSavedRoutes();
   const analytics = getDistanceAnalytics(activities);

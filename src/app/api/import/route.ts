@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { importActivityFromFile } from "@/lib/activity-import";
-import { saveImportedActivity } from "@/lib/db";
+import { saveImportedActivity, syncStepHabitFromActivities } from "@/lib/db";
 
 export const runtime = "nodejs";
 
@@ -39,6 +39,11 @@ export async function POST(request: Request) {
         reason: error instanceof Error ? error.message : "Error desconocido",
       });
     }
+  }
+
+  if (imported.length > 0) {
+    // Marca el habito de pasos en los dias que alcanzan la distancia objetivo.
+    syncStepHabitFromActivities();
   }
 
   return NextResponse.json({

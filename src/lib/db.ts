@@ -1983,6 +1983,53 @@ export function setHabitCompletion(input: {
   return getHabitsOverview();
 }
 
+// El habito "Caminar 8k pasos" no tiene un recuento real de pasos (Strava/Garmin
+// solo aportan entrenos), asi que lo aproximamos por distancia total del dia
+// (a pie + bici). 8000 pasos ~= 6 km a pie equivalente. Solo marca cumplido los
+// dias que alcanzan el umbral; nunca desmarca (no pisa registros manuales).
+const STEP_HABIT_ID = "caminar";
+const STEP_HABIT_MIN_METERS = 6000;
+
+function toLocalDateKey(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+export function syncStepHabitFromActivities(): number {
+  const habit = selectHabitByIdStatement.get(STEP_HABIT_ID);
+  if (!habit) {
+    return 0;
+  }
+
+  const metersByDay = new Map<string, number>();
+  for (const activity of getActivitiesLite()) {
+    if (!activity.startedAt || !activity.distanceMeters) {
+      continue;
+    }
+    const date = new Date(activity.startedAt);
+    if (Number.isNaN(date.getTime())) {
+      continue;
+    }
+    const key = toLocalDateKey(date);
+    metersByDay.set(key, (metersByDay.get(key) ?? 0) + activity.distanceMeters);
+  }
+
+  let marked = 0;
+  const applyMarks = db.transaction(() => {
+    for (const [day, meters] of metersByDay.entries()) {
+      if (meters >= STEP_HABIT_MIN_METERS && isValidDateKey(day)) {
+        upsertHabitLogStatement.run({ habit_id: STEP_HABIT_ID, day_date: day, completed: 1 });
+        marked += 1;
+      }
+    }
+  });
+  applyMarks();
+
+  return marked;
+}
+
 export function getSavedRoutes(): SavedRouteSummary[] {
   const grouped = new Map<string, SavedRouteSummary>();
 
