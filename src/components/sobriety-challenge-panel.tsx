@@ -220,6 +220,33 @@ function writeSobrietyData(data: SobrietyData) {
   window.dispatchEvent(new CustomEvent(SOBRIETY_UPDATED_EVENT));
 }
 
+function monthShortLabel(ym: string): string {
+  try {
+    const [year, month] = ym.split("-").map(Number);
+    return new Intl.DateTimeFormat("es-ES", { month: "short", year: "2-digit" }).format(
+      new Date(year, (month ?? 1) - 1, 1),
+    );
+  } catch {
+    return ym;
+  }
+}
+
+function csvEscape(value: unknown): string {
+  return `"${String(value ?? "").replace(/"/g, '""')}"`;
+}
+
+function downloadFile(filename: string, content: string, mime: string) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  URL.revokeObjectURL(url);
+}
+
 function getCurrencySymbol(code: string): string {
   const upper = code.toUpperCase();
   if (upper === "EUR") return "EUR";
@@ -582,6 +609,76 @@ export function SobrietyChallengePanel() {
   const helperStats = useMemo(() => analyzeField(data.logs, "helped"), [data.logs]);
   const maxTriggerCount = Math.max(...triggerStats.map((item) => item.count), 1);
   const maxHelperCount = Math.max(...helperStats.map((item) => item.count), 1);
+
+  const weekdayStats = useMemo(() => {
+    const stats = WEEKDAY_LABELS.map((label) => ({ label, dry: 0, drink: 0 }));
+    for (const log of data.logs) {
+      if (!log.drank) {
+        continue;
+      }
+      const index = (new Date(`${log.date}T00:00:00`).getDay() + 6) % 7;
+      if (log.drank === "no") {
+        stats[index].dry += 1;
+      } else {
+        stats[index].drink += 1;
+      }
+    }
+    return stats;
+  }, [data.logs]);
+
+  const moneyByMonth = useMemo(() => {
+    const spend = Number(data.settings.dailySpendEstimate ?? 0) || 0;
+    const dryByMonth = new Map<string, number>();
+    for (const log of data.logs) {
+      if (log.drank !== "no") {
+        continue;
+      }
+      const ym = log.date.slice(0, 7);
+      dryByMonth.set(ym, (dryByMonth.get(ym) ?? 0) + 1);
+    }
+    return [...dryByMonth.entries()]
+      .sort(([left], [right]) => left.localeCompare(right))
+      .slice(-6)
+      .map(([ym, dryDays]) => ({
+        ym,
+        label: monthShortLabel(ym),
+        dryDays,
+        money: dryDays * spend,
+      }));
+  }, [data.logs, data.settings.dailySpendEstimate]);
+  const maxMonthMoney = Math.max(...moneyByMonth.map((item) => item.money), 1);
+
+  function exportJson() {
+    downloadFile(
+      `reto-sin-alcohol-${getTodayKey()}.json`,
+      JSON.stringify(data, null, 2),
+      "application/json",
+    );
+    setMessage("Progreso exportado como JSON.");
+  }
+
+  function exportCsv() {
+    const header = ["fecha", "estado", "mood", "craving", "trigger", "que_ayudo", "nota"];
+    const rows = [...data.logs]
+      .sort((left, right) => (left.date < right.date ? -1 : 1))
+      .map((log) =>
+        [
+          log.date,
+          log.drank ?? "",
+          log.mood ?? "",
+          log.craving ?? "",
+          csvEscape(log.trigger),
+          csvEscape(log.helped),
+          csvEscape(log.note),
+        ].join(","),
+      );
+    downloadFile(
+      `reto-sin-alcohol-${getTodayKey()}.csv`,
+      [header.join(","), ...rows].join("\n"),
+      "text/csv;charset=utf-8",
+    );
+    setMessage("Progreso exportado como CSV.");
+  }
 
   async function persist(nextData: SobrietyData, nextMessage: string) {
     writeSobrietyData(nextData);
@@ -1277,6 +1374,143 @@ export function SobrietyChallengePanel() {
                   </div>
                 ))}
               </div>
+            )}
+          </article>
+        </div>
+      </section>
+
+      <section className={styles.analyticsCard}>
+        <div className={styles.cardHeader}>
+          <div>
+            <p className={styles.cardEyebrow}>Análisis</p>
+            <h3>Riesgo por día y ahorro</h3>
+          </div>
+          <div className={styles.exportRow}>
+            <button type="button" className={styles.ghostButton} onClick={exportCsv}>
+              Exportar CSV
+            </button>
+            <button type="button" className={styles.ghostButton} onClick={exportJson}>
+              Exportar JSON
+            </button>
+          </div>
+        </div>
+
+        <div className={styles.analyticsGrid}>
+          <article>
+            <h4 className={styles.patternsTitle}>Riesgo por día de la semana</h4>
+            {weekdayStats.some((day) => day.dry + day.drink > 0) ? (
+              <>
+                <svg
+                  viewBox="0 0 220 92"
+                  className={styles.analyticsChart}
+                  role="img"
+                  aria-label="Registros por dia de la semana, parte verde sin beber y roja con consumo"
+                >
+                  {(() => {
+                    const baseY = 72;
+                    const topY = 10;
+                    const h = baseY - topY;
+                    const slot = 220 / 7;
+                    const barWidth = 16;
+                    const maxTotal = Math.max(
+                      ...weekdayStats.map((day) => day.dry + day.drink),
+                      1,
+                    );
+                    return weekdayStats.map((day, index) => {
+                      const x = index * slot + (slot - barWidth) / 2;
+                      const dryH = (day.dry / maxTotal) * h;
+                      const drinkH = (day.drink / maxTotal) * h;
+                      return (
+                        <g key={day.label}>
+                          {dryH > 0 ? (
+                            <rect
+                              x={x}
+                              y={baseY - dryH}
+                              width={barWidth}
+                              height={dryH}
+                              rx={2}
+                              fill="#34d399"
+                            />
+                          ) : null}
+                          {drinkH > 0 ? (
+                            <rect
+                              x={x}
+                              y={baseY - dryH - drinkH}
+                              width={barWidth}
+                              height={drinkH}
+                              rx={2}
+                              fill="#f87171"
+                            />
+                          ) : null}
+                          <text x={x + barWidth / 2} y={86} className={styles.chartAxisLabel}>
+                            {day.label}
+                          </text>
+                        </g>
+                      );
+                    });
+                  })()}
+                </svg>
+                <div className={styles.legendRow}>
+                  <span className={styles.legendMood}>● Sin beber</span>
+                  <span className={styles.legendCraving} style={{ color: "#f87171" }}>
+                    ● Con consumo
+                  </span>
+                </div>
+              </>
+            ) : (
+              <p className={styles.emptyState}>Registra algunos días para ver tu patrón semanal.</p>
+            )}
+          </article>
+
+          <article>
+            <h4 className={styles.patternsTitle}>
+              Ahorro por mes ({getCurrencySymbol(summary.currencyCode)})
+            </h4>
+            {moneyByMonth.length > 0 ? (
+              <svg
+                viewBox="0 0 220 100"
+                className={styles.analyticsChart}
+                role="img"
+                aria-label="Ahorro estimado por mes"
+              >
+                {(() => {
+                  const baseY = 74;
+                  const topY = 24;
+                  const h = baseY - topY;
+                  const slot = 220 / moneyByMonth.length;
+                  const barWidth = Math.min(30, slot - 10);
+                  return moneyByMonth.map((month, index) => {
+                    const x = index * slot + (slot - barWidth) / 2;
+                    const barHeight = Math.max((month.money / maxMonthMoney) * h, 2);
+                    return (
+                      <g key={month.ym}>
+                        <text
+                          x={x + barWidth / 2}
+                          y={baseY - barHeight - 4}
+                          className={styles.chartValueLabel}
+                        >
+                          {Math.round(month.money)}
+                        </text>
+                        <rect
+                          x={x}
+                          y={baseY - barHeight}
+                          width={barWidth}
+                          height={barHeight}
+                          rx={3}
+                          fill="#22d3ee"
+                        />
+                        <text x={x + barWidth / 2} y={90} className={styles.chartAxisLabel}>
+                          {month.label}
+                        </text>
+                      </g>
+                    );
+                  });
+                })()}
+              </svg>
+            ) : (
+              <p className={styles.emptyState}>
+                Marca días sin beber y configura tu gasto diario para ver el ahorro.
+              </p>
             )}
           </article>
         </div>

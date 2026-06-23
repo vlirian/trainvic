@@ -280,12 +280,50 @@
   }
 }
 
+.exportRow {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.analyticsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  margin-top: 0.7rem;
+}
+
+.analyticsChart {
+  width: 100%;
+  height: auto;
+}
+
+.chartAxisLabel {
+  fill: rgba(226, 232, 240, 0.6);
+  font-size: 9px;
+  text-anchor: middle;
+}
+
+.chartValueLabel {
+  fill: rgba(226, 232, 240, 0.78);
+  font-size: 9px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+@media (max-width: 640px) {
+  .analyticsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .kpiCard,
 .progressCard,
 .sparkCard,
 .notesCard,
 .healthCard,
 .patternsCard,
+.analyticsCard,
 .embedCard,
 .nativeCard,
 .formCard,
