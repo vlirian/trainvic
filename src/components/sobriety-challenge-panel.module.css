@@ -534,6 +534,62 @@
   background: transparent;
 }
 
+.soberSince {
+  color: rgba(226, 232, 240, 0.6);
+  font-size: 0.78rem;
+}
+
+.breathCircle span {
+  transition: opacity 0.4s ease;
+}
+
+.breathCircle[data-phase="manten"] {
+  background: radial-gradient(circle, #818cf8, #6366f1);
+}
+
+.breathCircle[data-phase="exhala"] {
+  background: radial-gradient(circle, #34d399, #10b981);
+}
+
+.projectionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+
+.projectionItem {
+  display: grid;
+  gap: 0.16rem;
+  padding: 0.6rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  text-align: center;
+}
+
+.projectionItem span {
+  color: rgba(226, 232, 240, 0.66);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.projectionItem strong {
+  font-size: 1rem;
+}
+
+.projectionItem small {
+  color: #86efac;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .projectionGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 640px) {
   .analyticsGrid {
     grid-template-columns: 1fr;
@@ -550,6 +606,7 @@
 .counterCard,
 .sosCard,
 .rewardsCard,
+.projectionCard,
 .heatmapCard,
 .embedCard,
 .nativeCard,

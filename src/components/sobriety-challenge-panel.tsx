@@ -37,6 +37,8 @@ const MONTH_NAMES = [
   "Diciembre",
 ];
 const WEEKDAY_LABELS = ["L", "M", "X", "J", "V", "S", "D"];
+const BREATH_LABELS = { inhala: "Inhala", manten: "Mantén", exhala: "Exhala" } as const;
+const PROJECTION_HORIZONS = [30, 90, 365];
 
 type SobrietyLog = {
   date: string;
@@ -581,6 +583,7 @@ export function SobrietyChallengePanel() {
   );
   const [now, setNow] = useState<Date | null>(null);
   const [sosOpen, setSosOpen] = useState(false);
+  const [breathPhase, setBreathPhase] = useState<"inhala" | "manten" | "exhala">("inhala");
   const [reasonInput, setReasonInput] = useState("");
   const [rewardForm, setRewardForm] = useState({ label: "", amount: "" });
 
@@ -598,6 +601,25 @@ export function SobrietyChallengePanel() {
       window.clearInterval(intervalId);
     };
   }, []);
+
+  useEffect(() => {
+    if (!sosOpen) {
+      return;
+    }
+    // Ciclo de respiracion 4-4-4 sincronizado con la animacion del circulo.
+    const phases = ["inhala", "manten", "exhala"] as const;
+    let index = 0;
+    const apply = () => setBreathPhase(phases[index % phases.length]);
+    const immediate = window.setTimeout(apply, 0);
+    const intervalId = window.setInterval(() => {
+      index += 1;
+      apply();
+    }, 4000);
+    return () => {
+      window.clearTimeout(immediate);
+      window.clearInterval(intervalId);
+    };
+  }, [sosOpen]);
 
   useEffect(() => {
     const refresh = () => {
@@ -759,6 +781,13 @@ export function SobrietyChallengePanel() {
     return cells;
   }, [data.logs]);
   const heatmapDryDays = heatmap.filter((cell) => cell.drank === "no").length;
+
+  const dailySpend = Number(data.settings.dailySpendEstimate ?? 0) || 0;
+  const projection = PROJECTION_HORIZONS.map((horizon) => ({
+    horizon,
+    dryDays: summary.streak + horizon,
+    savings: summary.moneySaved + horizon * dailySpend,
+  }));
 
   function exportJson() {
     downloadFile(
@@ -999,6 +1028,11 @@ export function SobrietyChallengePanel() {
               Marca un día sin beber o define la fecha de inicio para arrancar el contador.
             </p>
           )}
+          {counter && soberSince ? (
+            <p className={styles.soberSince}>
+              Sin beber desde el {formatDisplayDate(getTodayKey(soberSince))}
+            </p>
+          ) : null}
         </div>
         <button
           type="button"
@@ -1020,8 +1054,8 @@ export function SobrietyChallengePanel() {
           </div>
           <div className={styles.sosGrid}>
             <div className={styles.breathBox}>
-              <div className={styles.breathCircle}>
-                <span>Respira</span>
+              <div className={styles.breathCircle} data-phase={breathPhase}>
+                <span>{BREATH_LABELS[breathPhase]}</span>
               </div>
               <p className={styles.helperText}>
                 Inhala 4s · mantén 4s · exhala 4s. El antojo es una ola: sube y baja en pocos
@@ -1258,6 +1292,27 @@ export function SobrietyChallengePanel() {
           <button type="button" className={styles.primaryButton} onClick={() => void addRewardGoal()}>
             Añadir meta
           </button>
+        </div>
+      </section>
+
+      <section className={styles.projectionCard}>
+        <div className={styles.cardHeader}>
+          <div>
+            <p className={styles.cardEyebrow}>Proyección</p>
+            <h3>Si mantienes el ritmo</h3>
+          </div>
+          <span className={styles.message}>Días secos y ahorro estimados a futuro.</span>
+        </div>
+        <div className={styles.projectionGrid}>
+          {projection.map((item) => (
+            <article key={item.horizon} className={styles.projectionItem}>
+              <span>En {item.horizon} días</span>
+              <strong>{item.dryDays} días secos</strong>
+              <small>
+                {Math.round(item.savings)} {getCurrencySymbol(summary.currencyCode)} ahorrados
+              </small>
+            </article>
+          ))}
         </div>
       </section>
 
