@@ -539,6 +539,26 @@
   font-size: 0.78rem;
 }
 
+.nextMilestone {
+  color: #99f6e4;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.milestoneCelebrate {
+  color: #fbbf24;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.counterCelebrate {
+  border-color: rgba(251, 191, 36, 0.6);
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35) inset;
+  background:
+    radial-gradient(circle at top right, rgba(251, 191, 36, 0.18), transparent 42%),
+    rgba(8, 13, 22, 0.84);
+}
+
 .breathCircle span {
   transition: opacity 0.4s ease;
 }

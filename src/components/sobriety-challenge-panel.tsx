@@ -789,6 +789,9 @@ export function SobrietyChallengePanel() {
     savings: summary.moneySaved + horizon * dailySpend,
   }));
 
+  const milestoneToday = counter ? BADGE_DAYS.includes(counter.days) : false;
+  const nextMilestone = counter ? (BADGE_DAYS.find((days) => days > counter.days) ?? null) : null;
+
   function exportJson() {
     downloadFile(
       `reto-sin-alcohol-${getTodayKey()}.json`,
@@ -1001,7 +1004,9 @@ export function SobrietyChallengePanel() {
         </div>
       </header>
 
-      <section className={styles.counterCard}>
+      <section
+        className={milestoneToday ? `${styles.counterCard} ${styles.counterCelebrate}` : styles.counterCard}
+      >
         <div className={styles.counterMain}>
           <p className={styles.cardEyebrow}>Tiempo sin beber</p>
           {counter ? (
@@ -1031,6 +1036,13 @@ export function SobrietyChallengePanel() {
           {counter && soberSince ? (
             <p className={styles.soberSince}>
               Sin beber desde el {formatDisplayDate(getTodayKey(soberSince))}
+            </p>
+          ) : null}
+          {counter && milestoneToday ? (
+            <p className={styles.milestoneCelebrate}>🎉 ¡Hito de {counter.days} días alcanzado!</p>
+          ) : counter && nextMilestone ? (
+            <p className={styles.nextMilestone}>
+              Próximo hito: {nextMilestone} días · faltan {nextMilestone - counter.days}
             </p>
           ) : null}
         </div>
@@ -1243,6 +1255,11 @@ export function SobrietyChallengePanel() {
             {rewardGoals.map((goal) => {
               const ratio = goal.amount > 0 ? Math.min(summary.moneySaved / goal.amount, 1) : 0;
               const reached = summary.moneySaved >= goal.amount;
+              const remaining = goal.amount - summary.moneySaved;
+              const daysToGo =
+                !reached && dailySpend > 0 && remaining > 0
+                  ? Math.ceil(remaining / dailySpend)
+                  : null;
               return (
                 <div key={goal.id} className={styles.rewardRow}>
                   <div className={styles.rewardHead}>
@@ -1253,7 +1270,7 @@ export function SobrietyChallengePanel() {
                       {reached ? (
                         <em className={styles.rewardDone}> · ¡conseguido!</em>
                       ) : (
-                        ` · ${Math.round(ratio * 100)}%`
+                        `${` · ${Math.round(ratio * 100)}%`}${daysToGo !== null ? ` · en ~${daysToGo} días` : ""}`
                       )}
                     </span>
                     <button
