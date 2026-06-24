@@ -13,6 +13,7 @@ import {
   nutritionDateKey,
   readNutritionStore,
 } from "@/lib/nutrition";
+import type { StoicQuote } from "@/lib/stoic-quotes";
 import {
   BRAND_SETTINGS_STORAGE_KEY,
   DEFAULT_BRAND_SETTINGS,
@@ -284,6 +285,7 @@ function getCoachTip(input: {
 
 type HomeTabsShellProps = {
   initialTab: HomeTab;
+  dailyQuote: StoicQuote;
   stravaMessage: string | null;
   stravaStatus: StravaStatus;
   activities: ActivityRecord[];
@@ -302,6 +304,7 @@ type HomeTabsShellProps = {
 
 export function HomeTabsShell({
   initialTab,
+  dailyQuote,
   stravaMessage,
   stravaStatus,
   activities,
@@ -537,6 +540,14 @@ export function HomeTabsShell({
           <section className={`${styles.tabContent} ${isPending ? styles.tabContentPending : ""}`}>
             {activeTab === "resumen" ? (
               <>
+                <section className={styles.stoicCard}>
+                  <p className={styles.stoicEyebrow}>Estoicismo · Frase del día</p>
+                  <blockquote className={styles.stoicQuote}>
+                    “{dailyQuote.text}”
+                  </blockquote>
+                  <p className={styles.stoicAuthor}>— {dailyQuote.author}</p>
+                </section>
+
                 <section className={styles.statsRow}>
                   <article className={styles.statCard}>
                     <span className={styles.cardTopLabel}>

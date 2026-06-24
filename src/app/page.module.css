@@ -524,6 +524,40 @@
   background: rgba(7, 13, 22, 0.8);
 }
 
+.stoicCard {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(244, 114, 182, 0.22);
+  border-left: 3px solid var(--brand-2, #fb7185);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at top right, rgba(219, 39, 119, 0.14), transparent 52%),
+    rgba(7, 13, 22, 0.82);
+}
+
+.stoicEyebrow {
+  color: #99f6e4;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.stoicQuote {
+  margin: 0;
+  font-style: italic;
+  font-size: clamp(0.98rem, 2.2vw, 1.18rem);
+  line-height: 1.5;
+  color: rgba(255, 247, 251, 0.95);
+}
+
+.stoicAuthor {
+  color: rgba(226, 232, 240, 0.74);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
 .nutritionHead {
   display: flex;
   align-items: flex-start;

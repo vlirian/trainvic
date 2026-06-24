@@ -10,6 +10,7 @@ import {
   syncStepHabitFromActivities,
 } from "@/lib/db";
 import { getStravaStatus } from "@/lib/strava";
+import { getDailyQuote } from "@/lib/stoic-quotes";
 
 export const dynamic = "force-dynamic";
 
@@ -167,6 +168,7 @@ export default async function Home({
       <div className={styles.shell}>
         <HomeTabsShell
           initialTab={activeTab}
+          dailyQuote={getDailyQuote()}
           stravaMessage={getStravaMessage(params.strava)}
           stravaStatus={stravaStatus}
           activities={recentActivities}
