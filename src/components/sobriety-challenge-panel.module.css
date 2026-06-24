@@ -315,6 +315,225 @@
   text-anchor: middle;
 }
 
+/* ---- Contador en vivo + SOS ---- */
+.counterCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.counterMain {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.counterDigits {
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.counterDigits span {
+  display: grid;
+  justify-items: center;
+}
+
+.counterDigits strong {
+  font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.counterDigits small {
+  color: rgba(226, 232, 240, 0.6);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sosButton {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 999px;
+  padding: 0.66rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ef4444, #fb7185);
+}
+
+.sosGrid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 0.9rem;
+  margin: 0.7rem 0;
+}
+
+.breathBox {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: center;
+  align-content: start;
+}
+
+.breathCircle {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #04212f;
+  font-weight: 700;
+  background: radial-gradient(circle, #38bdf8, #0ea5e9);
+  animation: breathe 12s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(0.7); opacity: 0.75; }
+  33% { transform: scale(1); opacity: 1; }
+  66% { transform: scale(1); opacity: 1; }
+}
+
+.reasonsBox {
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+}
+
+.reasonList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.reasonList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.84rem;
+}
+
+.reasonRemove {
+  border: none;
+  background: transparent;
+  color: #f87171;
+  font-size: 1.05rem;
+  cursor: pointer;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.reasonForm,
+.rewardForm {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.reasonForm input {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breathCircle {
+    animation: none;
+  }
+}
+
+/* ---- Recompensas ---- */
+.rewardList {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.7rem 0;
+}
+
+.rewardRow {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.rewardHead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.rewardHead strong {
+  font-size: 0.9rem;
+}
+
+.rewardMeta {
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 0.76rem;
+}
+
+.rewardDone {
+  color: #86efac;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.rewardForm input[type="number"] {
+  width: 5.5rem;
+  flex: none;
+}
+
+.rewardForm input[type="text"] {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- Heatmap anual ---- */
+.heatmapScroll {
+  overflow-x: auto;
+  margin: 0.7rem 0 0.5rem;
+  padding-bottom: 0.3rem;
+}
+
+.heatmapGrid {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  gap: 2px;
+  width: max-content;
+}
+
+.heatDry,
+.heatDrink,
+.heatEmpty,
+.heatFuture {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+}
+
+.heatDry {
+  background: #22c55e;
+}
+
+.heatDrink {
+  background: #f87171;
+}
+
+.heatEmpty {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.heatFuture {
+  background: transparent;
+}
+
 @media (max-width: 640px) {
   .analyticsGrid {
     grid-template-columns: 1fr;
@@ -328,6 +547,10 @@
 .healthCard,
 .patternsCard,
 .analyticsCard,
+.counterCard,
+.sosCard,
+.rewardsCard,
+.heatmapCard,
 .embedCard,
 .nativeCard,
 .formCard,

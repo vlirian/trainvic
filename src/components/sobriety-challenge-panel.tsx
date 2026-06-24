@@ -48,6 +48,12 @@ type SobrietyLog = {
   note?: string | null;
 };
 
+type RewardGoal = {
+  id: string;
+  label: string;
+  amount: number;
+};
+
 type SobrietySettings = {
   dailySpendEstimate?: number;
   challengeName?: string;
@@ -56,6 +62,9 @@ type SobrietySettings = {
   showMoney?: boolean;
   targetDays?: number;
   weekStartsMonday?: boolean;
+  reasons?: string[];
+  cravingsResisted?: number;
+  rewardGoals?: RewardGoal[];
 };
 
 type SobrietyData = {
@@ -295,6 +304,33 @@ function analyzeField(logs: SobrietyLog[], field: "trigger" | "helped"): Pattern
     map.set(key, existing);
   }
   return [...map.values()].sort((left, right) => right.count - left.count).slice(0, 5);
+}
+
+function parseDateAtStart(dateKey: string): Date {
+  return new Date(`${dateKey}T00:00:00`);
+}
+
+// Momento desde el que llevas sin beber: el dia siguiente a la ultima recaida,
+// o el inicio del reto, o tu primer dia seco registrado.
+function computeSoberSince(logs: SobrietyLog[], settings: SobrietySettings): Date | null {
+  const lastRelapse = logs
+    .filter((log) => log.drank === "yes")
+    .map((log) => log.date)
+    .sort()
+    .at(-1);
+  if (lastRelapse) {
+    const next = parseDateAtStart(lastRelapse);
+    next.setDate(next.getDate() + 1);
+    return next;
+  }
+  if (settings.challengeStartDate) {
+    return parseDateAtStart(settings.challengeStartDate);
+  }
+  const firstDry = logs
+    .filter((log) => log.drank === "no")
+    .map((log) => log.date)
+    .sort()[0];
+  return firstDry ? parseDateAtStart(firstDry) : null;
 }
 
 function computeStreak(logs: SobrietyLog[]): number {
@@ -543,10 +579,24 @@ export function SobrietyChallengePanel() {
   const [settingsDraft, setSettingsDraft] = useState<SettingsDraft>(
     buildSettingsDraft(DEFAULT_SOBRIETY_SETTINGS),
   );
+  const [now, setNow] = useState<Date | null>(null);
+  const [sosOpen, setSosOpen] = useState(false);
+  const [reasonInput, setReasonInput] = useState("");
+  const [rewardForm, setRewardForm] = useState({ label: "", amount: "" });
 
   useEffect(() => {
     // Al abrir el Reto, importa los dias de "Sin Alcohol" marcados en Habitos.
     void syncSobrietyFromHabitsApi();
+  }, []);
+
+  useEffect(() => {
+    const tick = () => setNow(new Date());
+    const immediate = window.setTimeout(tick, 0);
+    const intervalId = window.setInterval(tick, 1000);
+    return () => {
+      window.clearTimeout(immediate);
+      window.clearInterval(intervalId);
+    };
   }, []);
 
   useEffect(() => {
@@ -658,6 +708,58 @@ export function SobrietyChallengePanel() {
   }, [data.logs, data.settings.dailySpendEstimate]);
   const maxMonthMoney = Math.max(...moneyByMonth.map((item) => item.money), 1);
 
+  const soberSince = useMemo(
+    () => computeSoberSince(data.logs, data.settings),
+    [data.logs, data.settings],
+  );
+  const elapsed = now && soberSince ? Math.max(0, now.getTime() - soberSince.getTime()) : null;
+  const counter = useMemo(() => {
+    if (elapsed === null) {
+      return null;
+    }
+    const totalSeconds = Math.floor(elapsed / 1000);
+    return {
+      days: Math.floor(totalSeconds / 86400),
+      hours: Math.floor((totalSeconds % 86400) / 3600),
+      minutes: Math.floor((totalSeconds % 3600) / 60),
+      seconds: totalSeconds % 60,
+    };
+  }, [elapsed]);
+
+  const reasons = data.settings.reasons ?? [];
+  const cravingsResisted = data.settings.cravingsResisted ?? 0;
+  const rewardGoals = useMemo(
+    () => [...(data.settings.rewardGoals ?? [])].sort((left, right) => left.amount - right.amount),
+    [data.settings.rewardGoals],
+  );
+
+  const heatmap = useMemo(() => {
+    const byDate = new Map(
+      data.logs.filter((log) => log.drank).map((log) => [log.date, log.drank] as const),
+    );
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const todayIndex = (today.getDay() + 6) % 7;
+    const lastMonday = new Date(today);
+    lastMonday.setDate(today.getDate() - todayIndex);
+    const startMonday = new Date(lastMonday);
+    startMonday.setDate(lastMonday.getDate() - 52 * 7);
+
+    const cells: Array<{ date: string; drank: "yes" | "no" | null; future: boolean }> = [];
+    for (let index = 0; index < 53 * 7; index += 1) {
+      const date = new Date(startMonday);
+      date.setDate(startMonday.getDate() + index);
+      const key = getTodayKey(date);
+      cells.push({
+        date: key,
+        drank: byDate.get(key) ?? null,
+        future: date.getTime() > today.getTime(),
+      });
+    }
+    return cells;
+  }, [data.logs]);
+  const heatmapDryDays = heatmap.filter((cell) => cell.drank === "no").length;
+
   function exportJson() {
     downloadFile(
       `reto-sin-alcohol-${getTodayKey()}.json`,
@@ -731,6 +833,59 @@ export function SobrietyChallengePanel() {
     setSettingsDraft(buildSettingsDraft(nextData.settings));
     setMessage(nextMessage);
     await syncSobrietyToHabitsApi();
+  }
+
+  async function updateSettings(patch: Partial<SobrietySettings>, nextMessage: string) {
+    await persist({ ...data, settings: { ...data.settings, ...patch } }, nextMessage);
+  }
+
+  async function addReason() {
+    const text = reasonInput.trim();
+    if (!text) {
+      return;
+    }
+    await updateSettings({ reasons: [...reasons, text] }, "Motivo añadido.");
+    setReasonInput("");
+  }
+
+  async function removeReason(index: number) {
+    await updateSettings(
+      { reasons: reasons.filter((_, position) => position !== index) },
+      "Motivo eliminado.",
+    );
+  }
+
+  async function resolveCraving() {
+    await updateSettings(
+      { cravingsResisted: cravingsResisted + 1 },
+      "¡Antojo superado! Cada vez que lo cruzas, eres más fuerte.",
+    );
+  }
+
+  async function addRewardGoal() {
+    const label = rewardForm.label.trim();
+    const amount = Number(rewardForm.amount);
+    if (!label || !Number.isFinite(amount) || amount <= 0) {
+      setMessage("Indica nombre e importe (€) de la meta.");
+      return;
+    }
+    await updateSettings(
+      {
+        rewardGoals: [
+          ...rewardGoals,
+          { id: globalThis.crypto.randomUUID(), label, amount: Math.round(amount) },
+        ],
+      },
+      "Meta de recompensa añadida.",
+    );
+    setRewardForm({ label: "", amount: "" });
+  }
+
+  async function removeRewardGoal(id: string) {
+    await updateSettings(
+      { rewardGoals: rewardGoals.filter((goal) => goal.id !== id) },
+      "Meta eliminada.",
+    );
   }
 
   async function handleQuickMark(drank: "yes" | "no") {
@@ -816,6 +971,112 @@ export function SobrietyChallengePanel() {
           </button>
         </div>
       </header>
+
+      <section className={styles.counterCard}>
+        <div className={styles.counterMain}>
+          <p className={styles.cardEyebrow}>Tiempo sin beber</p>
+          {counter ? (
+            <div className={styles.counterDigits}>
+              <span>
+                <strong>{counter.days}</strong>
+                <small>días</small>
+              </span>
+              <span>
+                <strong>{String(counter.hours).padStart(2, "0")}</strong>
+                <small>h</small>
+              </span>
+              <span>
+                <strong>{String(counter.minutes).padStart(2, "0")}</strong>
+                <small>min</small>
+              </span>
+              <span>
+                <strong>{String(counter.seconds).padStart(2, "0")}</strong>
+                <small>s</small>
+              </span>
+            </div>
+          ) : (
+            <p className={styles.helperText}>
+              Marca un día sin beber o define la fecha de inicio para arrancar el contador.
+            </p>
+          )}
+        </div>
+        <button
+          type="button"
+          className={styles.sosButton}
+          onClick={() => setSosOpen((current) => !current)}
+        >
+          {sosOpen ? "Cerrar SOS" : "Tengo antojo · SOS"}
+        </button>
+      </section>
+
+      {sosOpen ? (
+        <section className={styles.sosCard}>
+          <div className={styles.cardHeader}>
+            <div>
+              <p className={styles.cardEyebrow}>Gestión de antojo</p>
+              <h3>Respira, recuerda por qué, y deja pasar la ola</h3>
+            </div>
+            <span className={styles.badgeChip}>{cravingsResisted} superados</span>
+          </div>
+          <div className={styles.sosGrid}>
+            <div className={styles.breathBox}>
+              <div className={styles.breathCircle}>
+                <span>Respira</span>
+              </div>
+              <p className={styles.helperText}>
+                Inhala 4s · mantén 4s · exhala 4s. El antojo es una ola: sube y baja en pocos
+                minutos.
+              </p>
+            </div>
+            <div className={styles.reasonsBox}>
+              <p className={styles.formEyebrow}>Tus motivos para dejarlo</p>
+              {reasons.length === 0 ? (
+                <p className={styles.emptyState}>
+                  Añade motivos personales para recordarlos justo en estos momentos.
+                </p>
+              ) : (
+                <ul className={styles.reasonList}>
+                  {reasons.map((reason, index) => (
+                    <li key={`${reason}-${index}`}>
+                      <span>{reason}</span>
+                      <button
+                        type="button"
+                        className={styles.reasonRemove}
+                        onClick={() => void removeReason(index)}
+                        aria-label="Quitar motivo"
+                      >
+                        ×
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className={styles.reasonForm}>
+                <input
+                  type="text"
+                  value={reasonInput}
+                  placeholder="Ej: dormir mejor, ahorrar, mi familia..."
+                  onChange={(event) => setReasonInput(event.target.value)}
+                />
+                <button
+                  type="button"
+                  className={styles.ghostButton}
+                  onClick={() => void addReason()}
+                >
+                  Añadir
+                </button>
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            className={styles.successButton}
+            onClick={() => void resolveCraving()}
+          >
+            Antojo superado ✓
+          </button>
+        </section>
+      ) : null}
 
       <section className={styles.kpiGrid}>
         <article className={styles.kpiCard}>
@@ -927,6 +1188,77 @@ export function SobrietyChallengePanel() {
             </p>
           </div>
         </article>
+      </section>
+
+      <section className={styles.rewardsCard}>
+        <div className={styles.cardHeader}>
+          <div>
+            <p className={styles.cardEyebrow}>Recompensas</p>
+            <h3>Metas con tu ahorro</h3>
+          </div>
+          <span className={styles.badgeChip}>
+            {summary.moneySaved.toFixed(0)} {getCurrencySymbol(summary.currencyCode)} ahorrados
+          </span>
+        </div>
+        {rewardGoals.length === 0 ? (
+          <p className={styles.emptyState}>
+            Crea metas (p. ej. unos auriculares) y observa cómo tu ahorro avanza hacia ellas.
+          </p>
+        ) : (
+          <div className={styles.rewardList}>
+            {rewardGoals.map((goal) => {
+              const ratio = goal.amount > 0 ? Math.min(summary.moneySaved / goal.amount, 1) : 0;
+              const reached = summary.moneySaved >= goal.amount;
+              return (
+                <div key={goal.id} className={styles.rewardRow}>
+                  <div className={styles.rewardHead}>
+                    <strong>{goal.label}</strong>
+                    <span className={styles.rewardMeta}>
+                      {Math.min(summary.moneySaved, goal.amount).toFixed(0)}/{goal.amount}{" "}
+                      {getCurrencySymbol(summary.currencyCode)}
+                      {reached ? (
+                        <em className={styles.rewardDone}> · ¡conseguido!</em>
+                      ) : (
+                        ` · ${Math.round(ratio * 100)}%`
+                      )}
+                    </span>
+                    <button
+                      type="button"
+                      className={styles.reasonRemove}
+                      onClick={() => void removeRewardGoal(goal.id)}
+                      aria-label="Quitar meta"
+                    >
+                      ×
+                    </button>
+                  </div>
+                  <div className={styles.track}>
+                    <div className={styles.fill} style={{ width: `${Math.max(4, ratio * 100)}%` }} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+        <div className={styles.rewardForm}>
+          <input
+            type="text"
+            placeholder="Recompensa (ej: auriculares)"
+            value={rewardForm.label}
+            onChange={(event) => setRewardForm((current) => ({ ...current, label: event.target.value }))}
+          />
+          <input
+            type="number"
+            min="1"
+            placeholder="€"
+            value={rewardForm.amount}
+            onChange={(event) =>
+              setRewardForm((current) => ({ ...current, amount: event.target.value }))
+            }
+          />
+          <button type="button" className={styles.primaryButton} onClick={() => void addRewardGoal()}>
+            Añadir meta
+          </button>
+        </div>
       </section>
 
       <section className={styles.nativeCard}>
@@ -1568,6 +1900,46 @@ export function SobrietyChallengePanel() {
               </p>
             )}
           </article>
+        </div>
+      </section>
+
+      <section className={styles.heatmapCard}>
+        <div className={styles.cardHeader}>
+          <div>
+            <p className={styles.cardEyebrow}>Año</p>
+            <h3>Mapa de días secos (último año)</h3>
+          </div>
+          <span className={styles.badgeChip}>{heatmapDryDays} días limpios</span>
+        </div>
+        <div className={styles.heatmapScroll}>
+          <div className={styles.heatmapGrid}>
+            {heatmap.map((cell) => (
+              <span
+                key={cell.date}
+                className={
+                  cell.future
+                    ? styles.heatFuture
+                    : cell.drank === "no"
+                      ? styles.heatDry
+                      : cell.drank === "yes"
+                        ? styles.heatDrink
+                        : styles.heatEmpty
+                }
+                title={`${cell.date}${
+                  cell.drank === "no"
+                    ? " · sin beber"
+                    : cell.drank === "yes"
+                      ? " · con consumo"
+                      : ""
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+        <div className={styles.legendRow}>
+          <span className={styles.legendMood}>● Sin beber</span>
+          <span style={{ color: "#f87171", fontWeight: 600 }}>● Con consumo</span>
+          <span style={{ color: "rgba(226, 232, 240, 0.5)", fontWeight: 600 }}>● Sin registro</span>
         </div>
       </section>
 
