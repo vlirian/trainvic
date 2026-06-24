@@ -537,6 +537,13 @@ export function HomeTabsShell({
             </button>
           </header>
 
+          {activeTab !== "resumen" ? (
+            <div className={styles.stoicBar} title={`${dailyQuote.text} — ${dailyQuote.author}`}>
+              <span className={styles.stoicBarText}>“{dailyQuote.text}”</span>
+              <span className={styles.stoicBarAuthor}>— {dailyQuote.author}</span>
+            </div>
+          ) : null}
+
           <section className={`${styles.tabContent} ${isPending ? styles.tabContentPending : ""}`}>
             {activeTab === "resumen" ? (
               <>

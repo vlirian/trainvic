@@ -558,6 +558,40 @@
   font-weight: 600;
 }
 
+.stoicBar {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 12px;
+  border: 1px solid rgba(244, 114, 182, 0.18);
+  border-left: 3px solid var(--brand-2, #fb7185);
+  background: rgba(219, 39, 119, 0.08);
+}
+
+.stoicBarText {
+  flex: 1;
+  min-width: 0;
+  font-style: italic;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: rgba(255, 247, 251, 0.9);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.stoicBarAuthor {
+  flex-shrink: 0;
+  color: var(--brand-2, #fb7185);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .nutritionHead {
   display: flex;
   align-items: flex-start;
