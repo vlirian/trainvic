@@ -283,6 +283,36 @@ function getCoachTip(input: {
   return "Readiness alta: día ideal para trabajo de calidad controlada.";
 }
 
+type Achievement = {
+  id: string;
+  icon: string;
+  title: string;
+  detail: string;
+  unlocked: boolean;
+};
+
+function getAchievements(input: {
+  sessions: number;
+  totalKm: number;
+  streak: number;
+  weeklyXp: number;
+  cycling: number;
+}): Achievement[] {
+  const { sessions, totalKm, streak, weeklyXp, cycling } = input;
+  return [
+    { id: "first", icon: "🎯", title: "Primer entreno", detail: "Registra tu primera sesión", unlocked: sessions >= 1 },
+    { id: "s10", icon: "🔥", title: "10 sesiones", detail: "Acumula 10 entrenos", unlocked: sessions >= 10 },
+    { id: "s50", icon: "💪", title: "50 sesiones", detail: "Acumula 50 entrenos", unlocked: sessions >= 50 },
+    { id: "km100", icon: "🚴", title: "100 km", detail: "Suma 100 km en total", unlocked: totalKm >= 100 },
+    { id: "km500", icon: "🏔️", title: "500 km", detail: "Suma 500 km en total", unlocked: totalKm >= 500 },
+    { id: "km1000", icon: "🌍", title: "1.000 km", detail: "Suma 1.000 km en total", unlocked: totalKm >= 1000 },
+    { id: "streak7", icon: "⚡", title: "Racha de 7", detail: "7 días seguidos activo", unlocked: streak >= 7 },
+    { id: "streak30", icon: "🏆", title: "Racha de 30", detail: "30 días seguidos activo", unlocked: streak >= 30 },
+    { id: "cycling25", icon: "🚵", title: "Ciclista", detail: "25 salidas en bici", unlocked: cycling >= 25 },
+    { id: "xp500", icon: "✨", title: "500 XP", detail: "Gana 500 XP en una semana", unlocked: weeklyXp >= 500 },
+  ];
+}
+
 type HomeTabsShellProps = {
   initialTab: HomeTab;
   dailyQuote: StoicQuote;
@@ -369,6 +399,25 @@ export function HomeTabsShell({
       getNutritionDaySummary(readNutritionStore(), nutritionDateKey(new Date())),
     );
   }, [activeTab]);
+
+  const achievements = useMemo(
+    () =>
+      getAchievements({
+        sessions: totalActivitiesCount,
+        totalKm: totalDistance / 1000,
+        streak: premiumInsights.consistencyStreakDays,
+        weeklyXp: premiumInsights.weeklyXp,
+        cycling: cyclingCount,
+      }),
+    [
+      totalActivitiesCount,
+      totalDistance,
+      premiumInsights.consistencyStreakDays,
+      premiumInsights.weeklyXp,
+      cyclingCount,
+    ],
+  );
+  const unlockedAchievements = achievements.filter((item) => item.unlocked).length;
   const weeklyChallenges = useMemo(
     () =>
       challenges.filter(
@@ -881,6 +930,30 @@ export function HomeTabsShell({
                       {Math.round(premiumInsights.progressToNextLevel * 100)}%
                     </p>
                   </article>
+                </section>
+
+                <section className={styles.achievementsCard}>
+                  <div className={styles.achievementsHead}>
+                    <p className={styles.eyebrow}>Logros</p>
+                    <span className={styles.achievementsCount}>
+                      {unlockedAchievements}/{achievements.length} desbloqueados
+                    </span>
+                  </div>
+                  <div className={styles.achievementsGrid}>
+                    {achievements.map((badge) => (
+                      <article
+                        key={badge.id}
+                        className={badge.unlocked ? styles.badgeUnlocked : styles.badgeLocked}
+                        title={badge.detail}
+                      >
+                        <span className={styles.badgeIcon}>{badge.unlocked ? badge.icon : "🔒"}</span>
+                        <div>
+                          <strong>{badge.title}</strong>
+                          <small>{badge.detail}</small>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
                 </section>
 
                 <AnalyticsPanel analytics={analytics} />

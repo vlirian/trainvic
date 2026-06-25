@@ -558,6 +558,72 @@
   font-weight: 600;
 }
 
+.achievementsCard {
+  display: grid;
+  gap: 0.8rem;
+  padding: 0.95rem;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 18px;
+  background: rgba(7, 13, 22, 0.8);
+}
+
+.achievementsHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.achievementsCount {
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.achievementsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.5rem;
+}
+
+.badgeUnlocked,
+.badgeLocked {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.badgeUnlocked {
+  border-color: rgba(251, 191, 36, 0.4);
+  background: rgba(251, 191, 36, 0.1);
+}
+
+.badgeLocked {
+  opacity: 0.6;
+}
+
+.badgeIcon {
+  font-size: 1.3rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.badgeUnlocked strong,
+.badgeLocked strong {
+  display: block;
+  font-size: 0.86rem;
+}
+
+.badgeUnlocked small,
+.badgeLocked small {
+  color: rgba(226, 232, 240, 0.64);
+  font-size: 0.72rem;
+}
+
 .stoicBar {
   display: flex;
   align-items: baseline;
