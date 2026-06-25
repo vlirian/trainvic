@@ -1,0 +1,32 @@
+# Fly.io. Pasos:
+#   fly launch --no-deploy    (acepta este fly.toml; ajusta "app" si el nombre existe)
+#   fly volumes create trainvic_data --size 1 --region mad
+#   fly secrets set APP_PASSWORD=... APP_URL=https://<app>.fly.dev \
+#       STRAVA_CLIENT_ID=... STRAVA_CLIENT_SECRET=...
+#   fly deploy
+app = "trainvic"
+primary_region = "mad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  TRAINVIC_DATA_DIR = "/data"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[http_service.checks]]
+  path = "/api/health"
+  interval = "30s"
+  timeout = "5s"
+  grace_period = "15s"
+
+[mounts]
+  source = "trainvic_data"
+  destination = "/data"

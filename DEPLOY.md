@@ -5,6 +5,10 @@ La app usa **better-sqlite3** (SQLite en un archivo local), así que necesita un
 No funciona en Vercel/Netlify (serverless: el disco es efímero y se perderían
 los datos).
 
+El repo ya incluye configuración lista para cada host: `railway.json`,
+`render.yaml` y `fly.toml` (más el `Dockerfile`). El host hace el health check
+en `/api/health`, que está exento del gate de contraseña.
+
 ## Antes de empezar
 
 - El acceso está protegido por contraseña (Basic Auth). **Define `APP_PASSWORD`**

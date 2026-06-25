@@ -34,6 +34,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Protege todo menos los assets estáticos de Next.
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  // Protege todo menos los assets estáticos y el health check del host.
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|api/health).*)"],
 };
