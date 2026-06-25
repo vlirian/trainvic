@@ -19,7 +19,11 @@ import type {
   StravaConnection,
 } from "@/lib/types";
 
-const dataDirectory = path.join(process.cwd(), "data");
+// En producción, apunta TRAINVIC_DATA_DIR a un volumen persistente (p. ej. /data)
+// para que la base de datos sobreviva a reinicios y despliegues.
+const dataDirectory = process.env.TRAINVIC_DATA_DIR
+  ? path.resolve(process.env.TRAINVIC_DATA_DIR)
+  : path.join(process.cwd(), "data");
 const databasePath = path.join(dataDirectory, "trainvic.sqlite");
 
 fs.mkdirSync(dataDirectory, { recursive: true });
